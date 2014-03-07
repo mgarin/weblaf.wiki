@@ -1,3 +1,5 @@
+***
+
 Fast and convenient way to use WebLaF as your application L&F:
 ```java
 WebLookAndFeel.install ();
