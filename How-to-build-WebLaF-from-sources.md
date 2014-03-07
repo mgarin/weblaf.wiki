@@ -1,3 +1,5 @@
+***
+
 ### Step 1: Download source code
 
 First of all you will need to get WebLaF sources - you can do that using various GitHub features or by downloading sources ZIP archive from the latest release: https://github.com/mgarin/weblaf/releases
