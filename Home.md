@@ -9,6 +9,9 @@ Short guide how you should install WebLaF
 2. [How to build WebLaF from sources](https://github.com/mgarin/weblaf/wiki/How-to-build-WebLaF-from-sources)<br>
 Short guide about building WebLaF using ANT
 
+3. [How to use WebAsyncTree](https://github.com/mgarin/weblaf/wiki/How-to-use-WebAsyncTree)<br>
+WebAsyncTree component usage guide
+
 ***
 
 P.S.
