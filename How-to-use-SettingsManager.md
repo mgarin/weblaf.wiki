@@ -27,7 +27,7 @@ This is where WebLaF SettingsManager comes to save the day!
 
 ***
 
-### How to use SettingsManager
+### How to use
 
 ##### Configure SettingsManager
 
