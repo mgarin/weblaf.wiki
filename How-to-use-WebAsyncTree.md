@@ -60,9 +60,9 @@ By the way, you can find this interface implementation examples here: [Sample tr
 
 ***
 
-### How to use WebAsyncTree
+### How to use
 
-You already know the basics required to use WebAsyncTree, let's try it out!
+You already know the basics required to use WebAsyncTree, let's try it out!<br>
 And don't panic! There is a lot of comments in the code below, but the code itself is really small.
 
 First of all, let's make a custom node for your new tree:
