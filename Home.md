@@ -30,7 +30,7 @@ SettingsManager usage guide
 2. [How to use LanguageManager](https://github.com/mgarin/weblaf/wiki/How-to-use-LanguageManager)<br>
 LanguageManager usage and language file creation guide
 
-3. How to use StyleManager<br>
+3. [How to use StyleManager](https://github.com/mgarin/weblaf/wiki/How-to-use-StyleManager)<br>
 StyleManager usage and skins creation guide
 
 4. How to use FocusManager<br>
