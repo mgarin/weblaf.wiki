@@ -1,6 +1,6 @@
 ***
 
-### What is it?
+### What for
 
 Asynchronous tree is an extension for `WebTree` (or `JTree`) component that allows you to load tree data asynchronously (in a separate non-EDT thread) without blocking the UI updates. This tree is very useful for cases when you cannot load tree data right away and data loading methods might hang for a while.
 
@@ -8,7 +8,7 @@ For example `WebFileTree` is based on WebAsyncTree and doesn't block the UI if f
 
 ***
 
-### What should i know about it?
+### What should you know about it
 
 `WebAsyncTree` uses specific nodes and model and you should know how to use them to avoid any unexpected exceptions being throwned by WebAsyncTree or its model.
 
@@ -60,7 +60,7 @@ By the way, you can find this interface implementation examples here: [Sample tr
 
 ***
 
-### How to use WebAsyncTree?
+### How to use WebAsyncTree
 
 You already know the basics required to use WebAsyncTree, let's try it out!
 And don't panic! There is a lot of comments in the code below, but the code itself is really small.
