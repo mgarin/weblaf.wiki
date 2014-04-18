@@ -19,12 +19,12 @@ Those are just first relevant articles/answers i have found. You might want to l
 
 ### Using WebLaF in code
 
-Fast and convenient way to use WebLaF as your application L&F:
+Now when you have included WebLaF into your project there are a few fast and convenient ways to use WebLaF as your application L&F. I suggest you to use this one:
 ```java
 WebLookAndFeel.install ();
 ```
 
-And a few "old" ways to do the same stuff:
+But you can also use a few "old" ways to do the same stuff:
 ```java
 UIManager.setLookAndFeel ( WebLookAndFeel.class.getCanonicalName () );
 ```
@@ -34,5 +34,5 @@ UIManager.setLookAndFeel ( new WebLookAndFeel () );
 ```java
 UIManager.setLookAndFeel ( "com.alee.laf.WebLookAndFeel" );
 ```
-Using any of those ways to install WebLaF will give the same result:<br>
+Using any of those ways to install WebLaF will give the same result.<br>
 All Swing components in your application will be styled using WebLaF UIs.
