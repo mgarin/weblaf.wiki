@@ -7,30 +7,30 @@ You might find here a few useful tips about using the library.
 
 ### General
 
-1. [How to use WebLaF](https://github.com/mgarin/weblaf/wiki/How-to-use-WebLaF)<br>
+1. [How to use WebLaF](./How-to-use-WebLaF)<br>
 Short guide how you should install WebLaF
 
-2. [How to build WebLaF from sources](https://github.com/mgarin/weblaf/wiki/How-to-build-WebLaF-from-sources)<br>
+2. [How to build WebLaF from sources](./How-to-build-WebLaF-from-sources)<br>
 Short guide about building WebLaF using ANT
 
 ***
 
 ### Components
 
-1. [How to use WebAsyncTree](https://github.com/mgarin/weblaf/wiki/How-to-use-WebAsyncTree)<br>
+1. [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
 WebAsyncTree component usage guide
 
 ***
 
 ### Managers
 
-1. [How to use SettingsManager](https://github.com/mgarin/weblaf/wiki/How-to-use-SettingsManager)<br>
+1. [How to use SettingsManager](./How-to-use-SettingsManager)<br>
 SettingsManager usage guide
 
-2. [How to use LanguageManager](https://github.com/mgarin/weblaf/wiki/How-to-use-LanguageManager)<br>
+2. [How to use LanguageManager](./How-to-use-LanguageManager)<br>
 LanguageManager usage and language file creation guide
 
-3. [How to use StyleManager](https://github.com/mgarin/weblaf/wiki/How-to-use-StyleManager)<br>
+3. [How to use StyleManager](./How-to-use-StyleManager)<br>
 StyleManager usage and skins creation guide
 
 4. [How to use PluginManager](./How-to-use-PluginManager)
