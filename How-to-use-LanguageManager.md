@@ -136,6 +136,137 @@ You can specify type attribute to ensure that you will have either Swing or WebL
 
 ***
 
+### Data-dependant translation
+
+There are a lot of cases when part of text that should be translated depends on application data and might be changed from time to time even if language is not modified. I have considered this case and have added a simple but yet powerful feature to support data-dependant translations.
+
+Take a look at this `language.xml` file:
+```xml
+<Dictionary name="Example" prefix="example" author="mgarin" creationDate="30.04.2014">
+    <record key="title">
+        <value lang="en">My application - [%s]</value>
+        <value lang="ru">Моё приложение - [%s]</value>
+    </record>
+    <record key="empty">
+        <value lang="en">Empty project</value>
+        <value lang="ru">Пустой проект</value>
+    </record>
+</Dictionary>
+```
+You might notice that there is `%s` variable similar to what usually used within `String.format()` calls. It works the same way and actually uses `String.format()` method to format the resulting string. This variable will get replaced with actual data provided with the language key when it is initialized.
+
+So, let's move to the code example which uses this `language.xml` file:
+```java
+public class Application extends WebFrame
+{
+    public Application ()
+    {
+        super ();
+        setLanguage ( "example.title", LM.get ( "example.empty" ) );
+
+        getContentPane ().add ( new BorderPanel ( new WebButton ( "Open project", new ActionListener ()
+        {
+            @Override
+            public void actionPerformed ( final ActionEvent e )
+            {
+                final File file = WebFileChooser.showOpenDialog ( Application.this, ( String ) null );
+                if ( file != null )
+                {
+                    updateLanguage ( ( Object ) file.getName () );
+                }
+            }
+        } ), 60, 250, 60, 250 ) );
+
+        pack ();
+        setLocationRelativeTo ( null );
+        setDefaultCloseOperation ( WebFrame.EXIT_ON_CLOSE );
+        setVisible ( true );
+    }
+
+    public static void main ( final String[] args )
+    {
+        SwingUtilities.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
+                LanguageManager.addDictionary ( Application.class, "resources/language.xml" );
+                new Application ();
+            }
+        } );
+    }
+}
+```
+There are two points where we provide data here, first uses predefined phrase which is also included into the `language.xml` file and translated:
+```java
+setLanguage ( "example.title", LM.get ( "example.empty" ) );
+```
+Second one uses file name as data:
+```java
+updateLanguage ( ( Object ) file.getName () );
+```
+Cast here is necessary to point that this is data, not a new language key for this component. In future I will improve this scheme and that cast will not be needed anymore.
+
+So as you can see - when you choose some file, dialog title gets updated with new data and you don't have to provide language key, you just push new data straight into the component and it decides how to use it on its own.
+
+But what if you don't want to push that data each time you need to update the component translation? There is a simple solution for that and might even want to use that solution more often than the first one:
+```java
+public class Application extends WebFrame
+{
+    private File file = null;
+
+    public Application ()
+    {
+        super ();
+        setLanguage ( "example.title", new DataProvider<String> ()
+        {
+            @Override
+            public String provide ()
+            {
+                return file == null ? LM.get ( "example.empty" ) : file.getName ();
+            }
+        } );
+
+        getContentPane ().add ( new BorderPanel ( new WebButton ( "Open project", new ActionListener ()
+        {
+            @Override
+            public void actionPerformed ( final ActionEvent e )
+            {
+                final File file = WebFileChooser.showOpenDialog ( Application.this, ( String ) null );
+                if ( file != null )
+                {
+                    Application.this.file = file;
+                    updateLanguage ();
+                }
+            }
+        } ), 60, 250, 60, 250 ) );
+
+        pack ();
+        setLocationRelativeTo ( null );
+        setDefaultCloseOperation ( WebFrame.EXIT_ON_CLOSE );
+        setVisible ( true );
+    }
+
+    public static void main ( final String[] args )
+    {
+        SwingUtilities.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
+                LanguageManager.addDictionary ( Application.class, "resources/language.xml" );
+                new Application ();
+            }
+        } );
+    }
+}
+```
+So now instead of raw data (usualy some String) you push DataProvider implementation that will return required data each time component translation is updated. This way you won't need to provide data anymore on each update - you simply call `updateLanguage ()` on component and it will make sure everything is updated on its own.
+
+***
+
 ### State-dependant translation
 
 This example uses a bunch of LanguageManager features at once - simple component translation, LanguageUpdater implementation for a custom component and state-dependant translation:
