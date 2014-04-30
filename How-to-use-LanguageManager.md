@@ -414,7 +414,7 @@ dictionary.addSubdictionary ( example );
 As a result we will have next translation keys available:
 
 1. `weblaf.custom.name`
-2. `weblaf.custom.suname`
+2. `weblaf.custom.surname`
 3. `weblaf.custom.call`
 4. `weblaf.example.lang`
 
