@@ -1,5 +1,3 @@
-***
-
 ### What for
 
 Asynchronous tree is an extension for `JTree` component that allows you to load tree data asynchronously in a separate non-EDT thread, which means it doesn't block the UI while something is loading unlike the standard `JTree`. This tree is useful for cases when you cannot load tree data right away and data loading methods might hang for a while because of the size of the data, slow connection or any other reason.
