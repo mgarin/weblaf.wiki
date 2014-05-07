@@ -1,5 +1,3 @@
-***
-
 ### General information
 
 Usually components/texts translation in application takes a lot of code and additional developer effort, but with WebLaF it is a really simple thing to do and shouldn't take much of your time. I tried to make the LanguageManager and translation system as flexible and simple as it could be.
