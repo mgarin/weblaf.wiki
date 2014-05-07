@@ -1,5 +1,3 @@
-***
-
 ### What for
 
 I am working with Java and Swing for a long time and keeping UI settings between application runs was always a big pain - you have to invent a way to save user UI settings for each different situation.
