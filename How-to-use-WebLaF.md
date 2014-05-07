@@ -1,5 +1,3 @@
-***
-
 ### Including WebLaF library
 
 First of all you need to download one of two binary versions of WebLaF library:<br>
@@ -16,6 +14,8 @@ If you are using some of modern IDEs you might wanna read one of these:<br>
 [Adding JAR to NetBeans project classpath](http://stackoverflow.com/questions/4879903/how-to-add-a-jar-in-netbeans)<br>
 [Adding JAR to Eclipse project classpath](http://www.wikihow.com/Add-JARs-to-Project-Build-Paths-in-Eclipse-(Java))<br>
 Those are just first relevant articles/answers i have found. You might want to look into your IDE's manual to read about all the specifics.
+
+***
 
 ### Using WebLaF in code
 
@@ -96,6 +96,8 @@ NimbusLookAndFeel:<br>
 ![NimbusLookAndFeel styling](http://s4.hostingkartinok.com/uploads/images/2014/04/e1045858867cbab60c158c58025a8624.png)<br>
 and WebLaF:<br>
 ![WebLaF styling](http://s7.hostingkartinok.com/uploads/images/2014/04/22cd8362767145864ea4928c54847c32.png)
+
+***
 
 ### Using WebLaF components
 
