@@ -2,19 +2,19 @@
 
 ### What for
 
-Asynchronous tree is an extension for `WebTree` (or `JTree`) component that allows you to load tree data asynchronously (in a separate non-EDT thread) without blocking the UI updates. This tree is very useful for cases when you cannot load tree data right away and data loading methods might hang for a while.
+Asynchronous tree is an extension for `JTree` component that allows you to load tree data asynchronously in a separate non-EDT thread, which means it doesn't block the UI while something is loading unlike the standard `JTree`. This tree is useful for cases when you cannot load tree data right away and data loading methods might hang for a while because of the size of the data, slow connection or any other reason.
 
-For example `WebFileTree` is based on WebAsyncTree and doesn't block the UI if file system doesn't respond fast enough. It simply displays a loader icon on the tree node while childs are being loaded. Though usually that icon will display only for a few milliseconds while files list is being loaded.
+As a brief example - `WebFileTree` is based on WebAsyncTree and doesn't block the UI if file system doesn't respond fast enough. It simply displays a loader icon on the tree node while childs are being loaded. Though usually that icon will display only for a few milliseconds while files list is being loaded.
 
 ***
 
 ### What should you know about it
 
-`WebAsyncTree` uses specific nodes and model and you should know how to use them to avoid any unexpected exceptions being throwned by WebAsyncTree or its model.
+`WebAsyncTree` uses specific nodes and model and you should know how to use them to avoid any unexpected exceptions from WebAsyncTree or its model. Actually, you might never have to work with the tree model itself, but you will certainly have to use `AsyncTreeDataProvider` for your tree.
 
 ##### AsyncUniqueNode
 
-WebAsyncTree can work only with nodes assignable to AsyncUniqueNode. Each node of this type has an unique ID, busy state variable and special animated loader icon.
+`WebAsyncTree` can work only with nodes assignable to `AsyncUniqueNode`. Each node of this type has an unique ID, busy state variable and special unique animated loader icon. Unique icons are required to properly update visual tree state.
 
 Busy state is updated by the tree itself when appropriate node starts or finishes loading its childs. Loader icon can be used within your own renderer to display busy state (if you want to display it of course) or can simply be ignored.
 
