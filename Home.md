@@ -1,5 +1,3 @@
-***
-
 Welcome to the WebLaF wiki!<br>
 You might find here a few useful tips about using the library.
 
