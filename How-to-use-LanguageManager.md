@@ -4,10 +4,10 @@ Usually components/texts translation in application takes a lot of code and addi
 
 **Core LanguageManager features:**
 
-1. Structural translations storage objects saved within compact XML files
-2. Auto-translation of common Swing using just one language key
-3. Manual access to any translation
-4. Various translation features for manual translation/language operations
+1. Structured language dictionaries saved within compact XML files
+2. Auto-translation of common Swing components using only language keys
+3. Free access to any dictionary records at any time
+4. Various features for manual translation and language manipulation operations
 
 ***
 
