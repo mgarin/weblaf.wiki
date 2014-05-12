@@ -264,13 +264,13 @@ As you might have noticed properties do not specify their value type, they are d
 
 Sometimes you might want to avoid skin affecting some of the component/ui/painter properties, but what if they are already set in the extended style and you don't want to create a fully new style? Pretty simple - you have to add an ignored mark into the properties you don't want to apply:
 ```java
-<style type="panel" id="default-background" extends="default">
+<style type="panel" id="ignored-background" extends="default">
     <component>
         <background ignored="true" />
     </component>
 </style>
 ```
-This specific example will force any panel that uses `default-background` style ID to use default background set in the default painter (or even in the L&F) for panel instead of the one provided by default panel skin.
+This specific example will force any panel that uses `ignored-background` style ID to use default background set in the default painter (or even in the L&F) for panel instead of the one provided by default panel skin.
 
 This feature might also be useful in case you have some class that extends some styleable component and overrides some fields into something totally different. Here is a short example:
 ```java
