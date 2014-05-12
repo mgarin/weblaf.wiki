@@ -254,6 +254,42 @@ So what actually happens when skin is installed instead of changing the whole Lo
 
 The core idea about skin is that it only controls visual component representation and switches component's painter keeping its UI and avoiding heavy update operations. That is why I had to fully separate painter from UI.
 
+##### Properties installation
+
+Since skin settings are mostly about specific component/ui/painter properties I want to explain how exactly they work. First of all - yes, all properties are set into component/ui/painter instance using Reflection API within the [`WebLafSkin`](https://github.com/mgarin/weblaf/blob/master/src/com/alee/managers/style/skin/WebLafSkin.java) class. 
+
+As you might have noticed properties do not specify their value type, they are determined when skin XML file is being read. StyleManager simply looks for fields with the same name as the property inside component/ui/painter class (or its superclasses, which is important) and uses its type to read value properly from skin XML file. You can see how this whole thing works by simply looking into the [`ComponentStyleConverter`](https://github.com/mgarin/weblaf/blob/master/src/com/alee/managers/style/data/ComponentStyleConverter.java) class - at `unmarshal` method.
+
+##### Ignored properties (since v1.28)
+
+Sometimes you might want to avoid skin affecting some of the component/ui/painter properties, but what if they are already set in the extended style and you don't want to create a fully new style? Pretty simple - you have to add an ignored mark into the properties you don't want to apply:
+```java
+<style type="panel" id="default-background" extends="default">
+    <component>
+        <background ignored="true" />
+    </component>
+</style>
+```
+This specific example will force any panel that uses `default-background` style ID to use default background set in the default painter (or even in the L&F) for panel instead of the one provided by default panel skin.
+
+This feature might also be useful in case you have some class that extends some styleable component and overrides some fields into something totally different. Here is a short example:
+```java
+public class PanelExample extends WebPanel
+{
+    private String background = "something";
+
+    public static void main ( String[] args )
+    {
+        WebLookAndFeel.install ();
+        TestFrame.show ( new PanelExample () );
+    }
+}
+```
+Running this example will throw an `IllegalArgumentException` saying something like:
+> Can not set java.lang.String field test.PanelExample.background to java.awt.Color
+
+That happened because WebLaF tried to set new Color into `background` field while styling your custom component which isn't any different from simple panel, but has a different `background` field type. This is exactly the case when you want to add an ignore mark to your customized field so that WebLaF will simply skip it.
+
 ***
 
 ### Practice
