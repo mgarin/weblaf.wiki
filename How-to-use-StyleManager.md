@@ -75,7 +75,7 @@ public interface ScrollBarPainter<E extends JScrollBar> extends Painter<E>, Spec
 
 I have also made a lot of improvements to Painter interface as it is the core feature of the WebLaF. You are now able to call various component updates (repaint, revalidate and full update) directly from the painter. Until now you had to update component externally in case you had some unexpected view changes (for example in case of animation) but now you can keep all the painting-related stuff right inside your Painter class. I also recommend using AbstractPainter (or any component-specific painter) to achieve your goals instead of writing a painter on your own from a scratch since it includes a set of useful methods described above.
 
-**To summ up**
+**To sum up**
 
 The main thing you should remember from all the stuff described above that WebLaF uses three component layers: `J-component` `component-UI` and `component-Painter`. Note that model is out of scope here since it doesn't affect the view of the component and not presented in some of the components at all.
 
