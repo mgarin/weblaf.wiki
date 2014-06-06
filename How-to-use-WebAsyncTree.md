@@ -1,3 +1,5 @@
+Available since [WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)
+
 ### What is it for?
 
 Asynchronous tree (or `WebAsyncTree`) is an extension for `JTree` component that allows you to load tree data asynchronously in a separate non-EDT thread, which means it doesn't block the UI while something is loading unlike the standard `JTree`. This tree is useful for cases when you cannot load tree data right away and data loading methods might hang for a while because of the size of the data, slow connection or any other reason.
