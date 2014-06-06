@@ -18,6 +18,9 @@ Short guide about building WebLaF using ANT
 1. [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
 WebAsyncTree component usage guide
 
+2. [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
+WebDocumentPane component usage guide
+
 ***
 
 ### Managers
