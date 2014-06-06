@@ -1,4 +1,7 @@
-Available since [WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)
+Available since: **[WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)**<br>
+Required Java version: **Java 6 update 30 or any later**
+
+***
 
 ### What is it for?
 
