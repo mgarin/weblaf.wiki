@@ -86,8 +86,7 @@ public class DocumentPaneTest
 }
 ```
 And the result:<br>
-![WebDocumentPane](http://s7.hostingkartinok.com/uploads/images/2014/06/3013f09ca9f09bc3766d94c87dd44cd3.png)<br>
-Tabs can be moved, splitted and closed by default:<br>
+![WebDocumentPane](http://s7.hostingkartinok.com/uploads/images/2014/06/3013f09ca9f09bc3766d94c87dd44cd3.png)
 
 `WebDocumentPane` behavior can be easily modified to fit your needs, here are some of the base settings:
 ```java
