@@ -21,6 +21,9 @@ WebAsyncTree component usage guide
 2. [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
 WebDocumentPane component usage guide
 
+3. [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
+WebDynamicMenu component usage guide
+
 ***
 
 ### Managers
