@@ -1,3 +1,9 @@
+Available since: **[WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)**<br>
+Required Java version: **Java 6 update 30 or any later**<br>
+Module: **[core](https://github.com/mgarin/weblaf/tree/master/modules/core)**
+
+***
+
 ### What is it for?
 
 I am working with Java and Swing for a long time and keeping UI settings between application runs was always a big pain - you have to invent a way to save user UI settings for each different situation.
