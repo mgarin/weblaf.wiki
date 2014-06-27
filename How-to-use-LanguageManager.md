@@ -1,3 +1,9 @@
+Available since: **[WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)**<br>
+Required Java version: **Java 6 update 30 or any later**<br>
+Module: **[core](https://github.com/mgarin/weblaf/tree/master/modules/core)**
+
+***
+
 ### General information
 
 Usually components/texts translation in application takes a lot of code and additional developer effort, but with WebLaF it is a really simple thing to do and shouldn't take much of your time. I tried to make the LanguageManager and translation system as flexible and simple as it could be.
