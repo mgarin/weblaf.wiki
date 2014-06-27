@@ -5,7 +5,7 @@ Required Java version: **Java 6 update 30 or any later**
 
 ### What is it for?
 
-Document pane (or `WebDocumentPane`) is basically a set of combined tabbed panes built upon custom document data provided into `WebDocumentPane`. Under custom document data you should understand `DocumentData` class or any extending class. 
+Document pane (or `WebDocumentPane`) is a set of combined tabbed panes built upon custom document data provided into `WebDocumentPane`. Under custom document data you should understand `DocumentData` class or any extending class. 
 
 All documents added into `WebDocumentPane` will have their own `DocumentData` instance represing the document and will also be assigned to one of existing tabbed panes.
 
