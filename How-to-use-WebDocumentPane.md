@@ -1,5 +1,6 @@
 Available since: **[WebLaF v1.28 release](https://github.com/mgarin/weblaf/releases/tag/v1.28)**<br>
-Required Java version: **Java 6 update 30 or any later**
+Required Java version: **Java 6 update 30 or any later**<br>
+Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
 
 ***
 
