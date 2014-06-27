@@ -1,3 +1,9 @@
+Available since: **[WebLaF v1.27 release](https://github.com/mgarin/weblaf/releases/tag/v1.27)**<br>
+Required Java version: **Java 6 update 30 or any later**<br>
+Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
+
+***
+
 ### Introduction
 
 As you might know, WebLaF v1.27 update brings a brand new StyleManager live, but I must say that its current version is still not completed and have to be polished in next few updates. Most of its features are already finished and working as intended but I am sure that as soon as people start using this new version some weird bugs will certainly appear. 
