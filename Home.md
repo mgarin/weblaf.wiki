@@ -14,6 +14,7 @@ Short guide about building WebLaF using ANT
 ***
 
 ### Components
+***Short guides for various WebLaF components***
 
 1. [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
 WebAsyncTree component usage guide
@@ -27,6 +28,7 @@ WebDynamicMenu component usage guide
 ***
 
 ### Managers
+***Complete guides for WebLaF managers***
 
 1. [How to use SettingsManager](./How-to-use-SettingsManager)<br>
 SettingsManager usage guide
@@ -66,6 +68,13 @@ HighlightManager usage guide
 
 ***
 
-P.S.
+### Features
+***Short guides for various WebLaF features***
+
+1. [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
+EnumLazyIconProvider usage guide
+
+***
+
 I will try to keep this WIKI up-to-date and will add more useful tips about using WebLaF library.<br>
-If you have any good ideas about guides i should post here - feel free to contact me!
+If you have any good ideas about guides I should post here - feel free to contact me!
