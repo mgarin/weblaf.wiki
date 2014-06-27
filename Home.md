@@ -75,6 +75,9 @@ HighlightManager usage guide
 1. [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
 EnumLazyIconProvider usage guide
 
+2. [How to use Log](./How-to-use-Log)<br>
+WebLaF logging usage guide
+
 ***
 
 I will try to keep this WIKI up-to-date and will add more useful tips about using WebLaF library.<br>
