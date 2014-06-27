@@ -4,6 +4,7 @@ You might find here a few useful tips about using the library.
 ***
 
 ### General
+**General guides about WebLaF usage**
 
 1. [How to use WebLaF](./How-to-use-WebLaF)<br>
 Short guide how you should install WebLaF
@@ -14,7 +15,7 @@ Short guide about building WebLaF using ANT
 ***
 
 ### Components
-**Short guides for various WebLaF components**
+**Short guides about various WebLaF components**
 
 1. [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
 WebAsyncTree component usage guide
@@ -28,7 +29,7 @@ WebDynamicMenu component usage guide
 ***
 
 ### Managers
-**Complete guides for WebLaF managers**
+**Complete guides about WebLaF managers**
 
 1. [How to use SettingsManager](./How-to-use-SettingsManager)<br>
 SettingsManager usage guide
@@ -69,7 +70,7 @@ HighlightManager usage guide
 ***
 
 ### Features
-**Short guides for various WebLaF features**
+**Short guides about various WebLaF features**
 
 1. [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
 EnumLazyIconProvider usage guide
