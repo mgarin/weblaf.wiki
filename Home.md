@@ -81,6 +81,9 @@ EnumLazyIconProvider usage guide
 2. [How to use Log](./How-to-use-Log)<br>
 WebLaF logging usage guide
 
+3. [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
+PopupMenuGenerator usage guide
+
 ***
 
 I will try to keep this WIKI up-to-date and will add more useful tips about using WebLaF library.<br>
