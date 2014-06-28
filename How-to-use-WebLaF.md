@@ -2,9 +2,7 @@
 
 First of all you need to download one of two binary versions of WebLaF library:<br>
 https://github.com/mgarin/weblaf/releases<br>
-You need either `weblaf-x.xx.jar` or `weblaf-simple-x.xx.jar` where x.xx is the latest available version.<br>
-The differnce between those jars is that `-simple` jar doesn't include libraries WebLaF uses.<br>
-You will have to manually attach used libraries jars to your project in case you use `-simple` jar.
+You need either `weblaf-x.xx.jar` or `weblaf-complete-x.xx.jar` where x.xx is the latest available version. The difference between those jars is that `-complete` jar include libraries WebLaF uses. In case you are using the other one you will have to manually attach WebLaF libraries to your project. Its up to you to choose which one you want to have.
 
 After you have downloaded the library jar you will have to include it into your application's classpath.<br>
 [Including JAR in application's classpath](http://stackoverflow.com/questions/8084926/including-jar-files-in-class-path)
