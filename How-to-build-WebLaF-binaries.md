@@ -14,16 +14,28 @@ To run this build script you will either need to install [ANT](http://ant.apache
 
 ### Step 3: Use ANT targets
 
-There are a few main ANT targets in WebLaF build script:<br>
-`build.artifacts` - default target, builds all artifacts at once<br>
-`build.sources.zip` - builds Sources.zip and saves it into artifacts folder<br>
-`build.weblaf.jar` - builds WebLookAndFeel.jar and saves it into artifacts folder<br>
-`build.npe.jar` - builds NinePatchEditor.jar and saves it into artifacts folder<br>
-`build.weblaf.demo.jar` - builds WebLookAndFeel_demo.jar and saves it into artifacts folder<br>
-`build.javadoc` - creates library zipped JavaDoc inside artifacts folder and unzipped version in a separate "javadoc" folder<br>
-`run.npe` - build and run NinePatchEditor.jar (Nine-Patch Editor application)<br>
-`run.weblaf` - build and run WebLookAndFeel.jar (library information dialog)<br>
-`run.weblaf.demo` - build and run WebLookAndFeel_demo.jar (library demo application)<br>
+**Separate artifact targets**
+
+- `build.core.jar` - build `weblaf-core-x.xx.jar`
+- `build.ui.jar` - build `weblaf-ui-x.xx.jar`
+- `build.weblaf.jar` - build `weblaf-x.xx.jar`
+- `build.weblaf.complete.jar` - build `weblaf-complete-x.xx.jar`
+- `build.weblaf.demo.jar` - build `weblaf-demo-x.xx.jar`
+- `build.npe.jar` - build `ninepatch-editor-x.xx.jar`
+- `build.sources.zip` - build `weblaf-src-x.xx.zip`
+- `build.sources.jar` - build `weblaf-src-x.xx.jar`
+- `build.javadoc.jar` - build `weblaf-javadoc-x.xx.jar`
+
+**Complex targets**
+
+- `build.all.artifacts` default target, **build all artifacts** at once
+- `build.all.artifacts` - build all WebLaF binaries
+- `build.common.artifacts` - build common WebLaF binaries
+- `build.release.artifacts` - build release WebLaF binaries
+- `build.base.artifacts` - build separate WebLaF binaries
+- `build.complete.artifacts` - build single WebLaF binaries
+- `build.featured.artifacts` - build featured WebLaF binaries
+- `build.misc.artifacts` - build miscellaneous WebLaF binaries
 
 Other targets are used to perform various operations required to build artifacts.
 I doubt you will need them at all.
