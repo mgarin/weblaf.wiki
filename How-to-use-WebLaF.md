@@ -99,7 +99,9 @@ and WebLaF:<br>
 
 ### Using WebLaF components
 
-If you want to use custom WebLaF components or Swing components with WebLaF styling - you will have to initialize WebLaF managers instead of installing WebLaF as L&F. Here is how it could be done:
+If you want to use custom WebLaF components or Swing components with WebLaF styling you will have to initialize WebLaF managers instead of installing WebLaF as your application L&F. 
+
+This is how it could be done:
 ```java
 public class UsageExample
 {
