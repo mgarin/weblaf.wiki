@@ -89,9 +89,9 @@ public class TestApp
 }
 ```
 looks like with MetalLookAndFeel:<br>
-![MetalLookAndFeel styling](http://s4.hostingkartinok.com/uploads/images/2014/04/f7a4cc8c1eccd8c09ac9d7a1a774f07d.png)<br>
+![MetalLookAndFeel styling](http://s7.hostingkartinok.com/uploads/images/2014/07/f261ded464d5a6e7744447a30ed7d5f6.png)<br>
 NimbusLookAndFeel:<br>
-![NimbusLookAndFeel styling](http://s4.hostingkartinok.com/uploads/images/2014/04/e1045858867cbab60c158c58025a8624.png)<br>
+![NimbusLookAndFeel styling](http://s7.hostingkartinok.com/uploads/images/2014/07/4f489af9968ee55a7e18ccc90f9fa4c7.png)<br>
 and WebLaF:<br>
 ![WebLaF styling](http://s7.hostingkartinok.com/uploads/images/2014/04/22cd8362767145864ea4928c54847c32.png)
 
