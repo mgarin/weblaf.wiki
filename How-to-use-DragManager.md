@@ -75,7 +75,6 @@ public class TextDragViewHandlerExample
 And don't forget to register your custom `DragViewHandler`!
 
 If you run this example and drag the text you will see something like this:
-![Text drag view](http://s1.hostingkartinok.com/uploads/images/2014/07/4e66d06019e38840239ce5368ea51872.png)
 
 That's all you need to know to start using this feature.
 I will update `DragManager` with more options in the future, so stay tuned!
