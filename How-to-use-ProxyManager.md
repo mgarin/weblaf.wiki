@@ -46,3 +46,9 @@ Or disable proxy manually:
 ```java
 ProxyManager.setEmptyProxySettings ();
 ```
+
+##### Proxy settings dialog
+
+In case you are using full version of WebLaF and not just its core `WebProxyAuthenticator` will also be initialized with the `WebProxyManager`. It will prompt a dialog in case proxy is set but authentification is required and user will be able to fill in login and password.
+
+This dialog is set as the default authenticator into `java.net.Authenticator` class and might be propmpted either at application start or later when any proxy connection is established.
