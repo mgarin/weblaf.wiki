@@ -34,32 +34,32 @@ WebDynamicMenu component usage guide
 1. [How to use SettingsManager](./How-to-use-SettingsManager)<br>
 SettingsManager usage guide
 
-2. [How to use LanguageManager](./How-to-use-LanguageManager)<br>
+2. [How to use ProxyManager](./How-to-use-ProxyManager)<br>
+ProxyManager usage guide
+
+3. [How to use LanguageManager](./How-to-use-LanguageManager)<br>
 LanguageManager usage and language file creation guide
 
-3. [How to use StyleManager](./How-to-use-StyleManager)<br>
+4. [How to use StyleManager](./How-to-use-StyleManager)<br>
 StyleManager usage and skins creation guide
 
-4. [How to use PluginManager](./How-to-use-PluginManager)<br>
+5. [How to use PluginManager](./How-to-use-PluginManager)<br>
 PluginManager implementation guide with working examples
 
-5. [How to use DragManager](https://github.com/mgarin/weblaf/wiki/How-to-use-DragManager)<br>
+6. [How to use DragManager](https://github.com/mgarin/weblaf/wiki/How-to-use-DragManager)<br>
 DragManager usage guide
 
-6. How to use FocusManager<br>
+7. How to use FocusManager<br>
 FocusManager usage guide
 
-7. How to use HotkeyManager<br>
+8. How to use HotkeyManager<br>
 HotkeyManager usage guide
 
-8. How to use TooltipManager<br>
+9. How to use TooltipManager<br>
 TooltipManager usage guide
 
-9. How to use GlassPaneManager<br>
+10. How to use GlassPaneManager<br>
 GlassPaneManager usage guide
-
-10. How to use ProxyManager<br>
-ProxyManager usage guide
 
 11. How to use PopupManager<br>
 PopupManager usage guide
