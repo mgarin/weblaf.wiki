@@ -1,0 +1,49 @@
+Available since: **[WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)**<br>
+Required Java version: **Java 6 update 30 or any later**<br>
+Module: **[core](https://github.com/mgarin/weblaf/tree/master/modules/core)**
+
+***
+
+### What is it for?
+
+`ProxyManager` provides a quick way to install or remove global proxy settings in your Java application. It also supports system proxy settings detection option and some other useful features.
+
+It might be useful for various Java client applications to have proper proxy settings automatically installed or to simplify their setup in case you want to specify them manually.
+
+It also supports proxy authorization and can save and restore applied settings automatically using `SettingsManager` as the base for the stored settings.
+
+***
+
+### How to use it?
+
+By default `ProxyManager` is initialized with WebLaF or core managers, but is disabled and only loads some internal data without affecting proxy settings. So the first thing you have to do is to choose the way you want to use it - whether it will be fully automatic settings initialization or user-driven setup.
+
+##### Auto-setup
+
+In case you want to automate the proxy initialization process you will need to configure `ProxyManager` before any kind of WebLaF initialization like this:
+```java
+ProxyManager.setAutoDetectionEnabled ( true );
+```
+This will allow `ProxyManager` to scan the initial options available. In case proxy is not required it will be simply disabled, in case a system proxy detected user will be prompted (once if he will choose the save the choice) to accept system proxy settings.
+
+##### Manual setup
+
+If you want to setup proxy manually you will need to call one of `setProxySettings` methods after the `ProxyManager` initialization. 
+
+Here is a simple example:
+```java
+ProxyManager.setProxySettings ( "localhost", "7878" );
+```
+Or with the authentication:
+```java
+ProxyManager.setProxySettings ( "localhost", "7878", "user", "password" );
+```
+
+You can also disable proxy anytime you like:
+```java
+ProxyManager.setEmptyProxySettings ();
+```
+Or install system proxy settings:
+```java
+ProxyManager.setSystemProxySettings ()
+```
