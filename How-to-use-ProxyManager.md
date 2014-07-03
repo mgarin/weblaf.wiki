@@ -38,12 +38,11 @@ Or with the authentication:
 ```java
 ProxyManager.setProxySettings ( "localhost", "7878", "user", "password" );
 ```
-
-You can also disable proxy anytime you like:
-```java
-ProxyManager.setEmptyProxySettings ();
-```
-Or install system proxy settings:
+You can also install system proxy settings:
 ```java
 ProxyManager.setSystemProxySettings ()
+```
+Or disable proxy manually:
+```java
+ProxyManager.setEmptyProxySettings ();
 ```
