@@ -97,11 +97,30 @@ and WebLaF:<br>
 
 ***
 
-### Using WebLaF components
+### Using WebLaF core
 
-If you want to use custom WebLaF components or Swing components with WebLaF styling you will have to initialize WebLaF managers instead of installing WebLaF as your application L&F. 
+To properly use core WebLaF features you will need to initialize core managers:
+```java
+CoreManagers.initialize ();
+```
+Nothing else is required.
 
-This is how it could be done:
+***
+
+### Using WebLaF components and managers
+
+If you want to use custom WebLaF components or Swing components with WebLaF styling you will have to initialize WebLaF managers instead of installing WebLaF as your application L&F.
+
+There are two ways to initialize them - through the L&F class:
+```java
+WebLookAndFeel.initializeManagers ();
+```
+Or through the separate `WebLafManagers` class:
+```java
+WebLafManagers.initialize ();
+```
+
+So this is how it could be done in context of the application:
 ```java
 public class UsageExample
 {
