@@ -39,7 +39,7 @@ Log.initialize ();
 ```
 To setup output properly.
 
-There is also a new option available since v1.29 - per-class log disabling, here is how it can be used:
+There is also a new option available since v1.29 - per-class log disabling:
 ```java
 Log.setLoggingEnabled ( SettingsManager.class, false );
 ```
