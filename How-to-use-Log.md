@@ -39,4 +39,10 @@ Log.initialize ();
 ```
 To setup output properly.
 
-You may find some useful information on [SLF4J site](http://www.slf4j.org/). Later on I will add more possible methods and settings right into the `Log`.
+There is also a new option available since v1.29 - per-class log disabling, here is how it can be used:
+```java
+Log.setLoggingEnabled ( SettingsManager.class, false );
+```
+It might be useful to cut off some "noisy" WebLaF or your own logging on per-class basis.
+
+You may also find some useful information on [SLF4J site](http://www.slf4j.org/) to setup SLF4J directly.
