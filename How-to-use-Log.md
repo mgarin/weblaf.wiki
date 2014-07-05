@@ -14,9 +14,7 @@ Module: **[core](https://github.com/mgarin/weblaf/tree/master/modules/core)**
 
 WebLaF and some other projects I am working with always suffered from garbage logger declarations here and there or simply missing logging statement where those are really needed. 
 
-So what i was going to achieve with `Log` is to create a simple but yet powerful logging tool that will take message, errors or both as an input and will properly log it there, where SLF4J is setup to output the log. 
-
-In the best case - without even asking the class/object used to retrieve actual logger. That was actually achieved after the v1.28 release and will be included in the next v1.29 update and can be found in sources. It was done using the tricky `ReflectUtils.getCallerClass ()` method that tracks classes which have called current method.
+So what i was going to achieve with `Log` is to create a simple but yet powerful logging tool that will take message, errors or both as an input and will properly log it there, where SLF4J is setup to output the log, in the best case without even asking the class/object used to retrieve actual logger. That tricky feature to track down caller class was actually achieved in v1.29.
 
 ***
 
