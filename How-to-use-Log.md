@@ -22,6 +22,8 @@ In the best case - without even asking the class/object used to retrieve actual 
 
 ### How to use it?
 
+##### Logging
+
 Whenever you want to log something simply use one of possible logging methods:
 ```java
 Log.info ( "Sample log message" );
@@ -39,10 +41,14 @@ Log.initialize ();
 ```
 To setup output properly.
 
+##### Disable logging
+
 There is also a new option available since v1.29 - per-class log disabling:
 ```java
 Log.setLoggingEnabled ( SettingsManager.class, false );
 ```
 It might be useful to cut off some "noisy" WebLaF or your own logging on per-class basis.
 
-You may also find some useful information on [SLF4J site](http://www.slf4j.org/) to setup SLF4J directly.
+##### SLF4J
+
+As mentioned before WebLaF uses SLF4J API to perform actual logging, so you may also find some useful information on [SLF4J site](http://www.slf4j.org/).
