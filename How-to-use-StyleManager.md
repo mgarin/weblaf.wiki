@@ -361,7 +361,7 @@ public class SkinTest
 }
 ```
 And the result:<br>
-![Custom style example](http://s2.hostingkartinok.com/uploads/images/2014/04/144f6546419f0a53862a6a6f52567845.png)<br>
+![Custom style example](http://s1.hostingkartinok.com/uploads/images/2014/07/8d2bcdec1e3a6fc6f7b75b87c809e2ab.png)<br>
 That simple!
 
 And of course you are free to create separate skin XML files, include them, play with styles, use your custom painters - anything you like :)
