@@ -4,7 +4,7 @@ First of all you need to download one of two binary versions of WebLaF library:<
 https://github.com/mgarin/weblaf/releases<br>
 You need either `weblaf-x.xx.jar` or `weblaf-complete-x.xx.jar` where x.xx is the latest available version. The difference between those jars is that `-complete` jar include libraries WebLaF uses. In case you are using the other one you will have to manually attach WebLaF libraries to your project. Its up to you to choose which one you want to have.
 
-You can also use separated `core` and `ui` - `weblaf-core-x.xx.jar` and `weblaf-ui-x.xx.jar`. Two of them are completely equal to `weblaf-x.xx.jar`. Those might be useful if you want to use `core` separately from the `ui` sometimes, for example for your server-side application.
+You can also use separated `core` and `ui` binaries: `weblaf-core-x.xx.jar` and `weblaf-ui-x.xx.jar`. Two of them are equal to `weblaf-x.xx.jar`. Those might be useful if you want to use `core` separately from the `ui` sometimes, for example for your server-side application.
 
 After you have downloaded the binaries you will have to include them into your application's classpath.<br>
 [Including JAR in application's classpath](http://stackoverflow.com/questions/8084926/including-jar-files-in-class-path)
