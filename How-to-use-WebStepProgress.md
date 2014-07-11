@@ -66,21 +66,21 @@ stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 24 ) ) );
 stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 32 ) ) );
 stepProgress.setProgress ( 0.5f );
 ```
-By default step under index `0` will be selected and since we set progress to 50% (`0.5f`) progress will display that we are half way to the second step:
+By default step under index `0` will be selected and since we set progress to 50% (`0.5f`) progress will display that we are half way to the second step:<br>
 ![Progress example](http://s1.hostingkartinok.com/uploads/images/2014/07/e1919c6588f35aacdc4b555cbd3b6a49.png)
 
 There is also another method to set `float` progress but it affects the total progress, not only progress till the next available step:
 ```java
 stepProgress.setTotalProgress ( 0.5f );
 ```
-It will affect both step and progress, but in this case `0.5f` of total progress is equal to step `1` and progress `0.0f` values, so you will see this:
+It will affect both step and progress, but in this case `0.5f` of total progress is equal to step `1` and progress `0.0f` values, so you will see this:<br>
 ![Total progress example](http://s1.hostingkartinok.com/uploads/images/2014/07/f509d1b400da6b6448098b61d848fea9.png)
 
 You can also operate steps, but be aware that changing the step resets progress value to `0.0f` to avoid unexpected results in some cases:
 ```java
 stepProgress.setSelectedStepIndex ( 2 );
 ```
-In this case last step will be selected:
+In this case last step will be selected:<br>
 ![Step example](http://s1.hostingkartinok.com/uploads/images/2014/07/4051522aa350f89a662b01a5969a9f1f.png)
 
 As well as modifying progress and step you can always retrieve their current values from `WebStepProgress` instance for your own needs.
