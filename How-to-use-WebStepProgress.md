@@ -97,4 +97,34 @@ There are two available selection modes:
 - `StepSelectionMode.step` - allows only step selection - this one is similar to "snap to ticks" option of `JSlider` component and basically always attaches progress to one of available steps
 - `StepSelectionMode.progress` - more advanced more that allows progress selection - I am not sure whether this is actually needed anywhere or not, but who knows
 
-`StepSelectionMode.step` is used as the default mode, but you can change it whenever you want to.
+`StepSelectionMode.step` is used as the default selection mode.
+
+##### Configuring
+
+There are also a lot of configurable options available to change the way progress and labels displayed.
+
+For example you can modify progress color, round and width:
+```java
+final WebStepProgress stepProgress = new WebStepProgress ();
+stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 16 ) ) );
+stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 24 ) ) );
+stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 32 ) ) );
+stepProgress.setStepControlRound ( 2 );
+stepProgress.setStepControlFillRound ( 1 );
+stepProgress.setProgressColor ( new Color ( 130, 130, 183 ) );
+stepProgress.setPathWidth ( 4 );
+stepProgress.setPathFillWidth ( 1 );
+```
+to achieve the style you want to have across your application:<br>
+![Step example](http://weblookandfeel.com/downloads/wiki/webstepprogress/7.png)
+
+Or you might want to change labels position and progress orientation:
+```java
+final WebStepProgress stepProgress = new WebStepProgress ( "One", "Two", "Three" );
+stepProgress.setOrientation ( SwingConstants.VERTICAL );
+stepProgress.setLabelsPosition ( SwingConstants.TRAILING );
+```
+to make some special vertical progress:<br>
+![Step example](http://weblookandfeel.com/downloads/wiki/webstepprogress/8.png)
+
+There are even more available settings within the `WebStepProgress` component!
