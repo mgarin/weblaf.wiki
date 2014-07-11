@@ -11,7 +11,7 @@ Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
 Each step can be labeled using either some text or a separate Swing component of your choice. Those titles or components will be displayed near the step they are attached to.
 
 Here is a simple example:<br>
-![Install progress example](http://s1.hostingkartinok.com/uploads/images/2014/07/8e51e31d95711c3208512124b4c24595.png)
+![Install progress example](http://weblookandfeel.com/downloads/wiki/webstepprogress/1.png)
 
 It can be used in lots of different cases. For an instance - when you are guiding user through some steps it will perfectly fit in to display current progress, allow user to return to some previous steps or advance forward.
 
@@ -43,7 +43,7 @@ Here is the simple example:
 final WebStepProgress stepProgress = new WebStepProgress ( "One", "Two", "Three" );
 ```
 And this is how it look like:<br>
-![Simple progress example](http://s1.hostingkartinok.com/uploads/images/2014/07/d3dbd04c979873c4df61438e21a34150.png)
+![Simple progress example](http://weblookandfeel.com/downloads/wiki/webstepprogress/2.png)
 
 You can always provide your own components instead of plain text:
 ```java
@@ -53,7 +53,7 @@ stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 24 ) ) );
 stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 32 ) ) );
 ```
 They will be properly displayed near the steps:<br>
-![Custom labels example](http://s1.hostingkartinok.com/uploads/images/2014/07/1d0f4564ea15d3bfe4bbd14251ce0b55.png)
+![Custom labels example](http://weblookandfeel.com/downloads/wiki/webstepprogress/3.png)
 
 ##### Progress and step
 
@@ -67,21 +67,21 @@ stepProgress.addSteps ( new WebImage ( WebLookAndFeel.getIcon ( 32 ) ) );
 stepProgress.setProgress ( 0.5f );
 ```
 By default step under index `0` will be selected and since we set progress to 50% (`0.5f`) progress will display that we are half way to the second step:<br>
-![Progress example](http://s1.hostingkartinok.com/uploads/images/2014/07/e1919c6588f35aacdc4b555cbd3b6a49.png)
+![Progress example](http://weblookandfeel.com/downloads/wiki/webstepprogress/4.png)
 
 There is also another method to set `float` progress but it affects the total progress, not only progress till the next available step:
 ```java
 stepProgress.setTotalProgress ( 0.5f );
 ```
 It will affect both step and progress, but in this case `0.5f` of total progress is equal to step `1` and progress `0.0f` values, so you will see this:<br>
-![Total progress example](http://s1.hostingkartinok.com/uploads/images/2014/07/f509d1b400da6b6448098b61d848fea9.png)
+![Total progress example](http://weblookandfeel.com/downloads/wiki/webstepprogress/5.png)
 
 You can also operate steps, but be aware that changing the step resets progress value to `0.0f` to avoid unexpected results in some cases:
 ```java
 stepProgress.setSelectedStepIndex ( 2 );
 ```
 In this case last step will be selected:<br>
-![Step example](http://s1.hostingkartinok.com/uploads/images/2014/07/4051522aa350f89a662b01a5969a9f1f.png)
+![Step example](http://weblookandfeel.com/downloads/wiki/webstepprogress/6.png)
 
 As well as modifying progress and step you can always retrieve their current values from `WebStepProgress` instance for your own needs.
 
