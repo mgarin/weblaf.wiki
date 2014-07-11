@@ -26,6 +26,9 @@ WebDocumentPane component usage guide
 3. [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
 WebDynamicMenu component usage guide
 
+4. [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
+WebStepProgress component usage guide
+
 ***
 
 ### Managers
