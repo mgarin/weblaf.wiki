@@ -156,6 +156,47 @@ pane.addDocumentListener ( new DocumentListener ()
 } );
 ```
 
+***
+
+### Save/restore state [ since v1.29 ]
+
+There are several options to save/restore `WebDocumentPane` state. Under state I mean opened documents position inside the `WebDocumentPane` components structure and some other visual settings.
+
+You can retrieve/set state manually:
+```java
+final DocumentPaneState state = pane.getDocumentPaneState ();
+```
+```java
+pane.setDocumentPaneState ( state );
+```
+
+Or simply register your `WebDocumentPane` in `SettingsManager`, for example:
+```java
+pane.registerSettings ( "DocumentPaneTest", "state" );
+```
+This will save your `WebDocumentPane` state in a separate settings group automatically on changes (unless that option - autosave on changes - is switched off). You can also force settings save action:
+```java
+pane.saveSettings ();
+```
+Though that will work only if you have already registered your `WebDocumentPane` in `SettingsManager`.
+
+One more important thing about this feature - in case you are restoring the state - you might want to have all documents be already opened at that moment or set `DocumentDataProvider` into your `WebDocumentPane`, otherwise state won't be able to restore documents properly and you might not see some of them opened.
+
+Here is an example how you can set `DocumentDataProvider`:
+```java
+pane.setDocumentsProvider ( new DocumentDataProvider ()
+{
+    @Override
+    public DocumentData provide ( final String documentId )
+    {
+        return new DocumentData ( documentId, ... );
+    }
+} );
+```
+Basically this provider can replace manual documents open process and will do that on its own. Though it is up to you to choose how you want to do that part.
+
+***
+
 Well, seems thats all about basics of `WebDocumentPane` usage.
 
 Something might be missing but I am always opened for suggestions - if you are actually missing some feature or method simply post your suggestion here: https://github.com/mgarin/weblaf/issues/new
