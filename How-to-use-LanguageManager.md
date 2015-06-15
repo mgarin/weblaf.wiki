@@ -428,4 +428,4 @@ As a result we will have next translation keys available:
 
 I would really appreciate any feedback you might send to me about current WebLaF translation and possible issues/typos in its text (i bet some are still there!).
 
-I also want to add more different languages into default WebLaF translation but unfortunately I know only a few languages which are already included. So I would really appreciate if you are able to create and send me WebLaF translation based on the latest [WebLaF language file](https://github.com/mgarin/weblaf/blob/master/src/com/alee/laf/resources/language.xml) - I will include into WebLaF right away.
+I also want to add more different languages into default WebLaF translation but unfortunately I know only a few languages which are already included. So I would really appreciate if you are able to create and send me WebLaF translation based on the latest [WebLaF language file](https://github.com/mgarin/weblaf/blob/master/modules/core/src/com/alee/managers/language/resources/language.xml) - I will include into WebLaF right away.
