@@ -14,6 +14,23 @@ Short guide about building WebLaF using ANT
 
 ***
 
+### Styling
+**Styling system usage guides**
+
+1. [How to use skins](./How-to-use-skins)<br>
+Custom skins usage guide
+
+2. [How to use StyleManager](./How-to-use-StyleManager)<br>
+StyleManager usage guide
+
+3. [How to create skins](./How-to-create-skins)<br>
+Custom skins creation guide
+
+4. [How to create painters](./How-to-create-painters)<br>
+Custom painters creation guide
+
+***
+
 ### Components
 **Short guides about various WebLaF components**
 
@@ -44,7 +61,7 @@ ProxyManager usage guide
 LanguageManager usage and language file creation guide
 
 4. [How to use StyleManager](./How-to-use-StyleManager)<br>
-StyleManager usage and skins creation guide
+StyleManager usage guide
 
 5. [How to use PluginManager](./How-to-use-PluginManager)<br>
 PluginManager implementation guide with working examples
