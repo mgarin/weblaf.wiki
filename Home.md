@@ -9,7 +9,7 @@ You might find here a few useful tips about using the library.
 1. [How to use WebLaF](./How-to-use-WebLaF)<br>
 Short guide how you should install WebLaF
 
-2. [How to build WebLaF from sources](./How-to-build-WebLaF-from-sources)<br>
+2. [How to build WebLaF binaries](./How-to-build-WebLaF-binaries)<br>
 Short guide about building WebLaF using ANT
 
 ***
