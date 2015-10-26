@@ -17,16 +17,19 @@ Short guide about building WebLaF using ANT
 ### Styling
 **Styling system usage guides**
 
-1. [How to use skins](./How-to-use-skins)<br>
+1. [Styling introduction](./Styling-introduction)<br>
+Introduction of the styling system
+
+2. [How to use skins](./How-to-use-skins)<br>
 Custom skins usage guide
 
-2. [How to use StyleManager](./How-to-use-StyleManager)<br>
+3. [How to use StyleManager](./How-to-use-StyleManager)<br>
 StyleManager usage guide
 
-3. [How to create skins](./How-to-create-skins)<br>
+4. [How to create skins](./How-to-create-skins)<br>
 Custom skins creation guide
 
-4. [How to create painters](./How-to-create-painters)<br>
+5. [How to create painters](./How-to-create-painters)<br>
 Custom painters creation guide
 
 ***
