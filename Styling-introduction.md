@@ -43,8 +43,6 @@ Each actual skin must implement `com.alee.managers.style.skin.Skin` interface, b
 
 `CustomSkin` unlike `AbstractSkin` is a complete `Skin` implementation that provides styles based on skin XML description. XML description location can be provided when `CustomSkin` is constructed. Nothing else is actually needed to make it work properly.
 
-You can read more about skins in [How to use Skins](https://github.com/mgarin/weblaf/wiki/How-to-use-Skins) wiki article.
-
 ### Styles
 
 Styles provide specific settings for the components they are written for. Component to which style is applied is defined by its `type` and `id` settings. Default components styles have equal `type` and `id`.
@@ -74,8 +72,6 @@ Styles can be provided through the code, but the most convenient way is to defin
 This part is taken from `label.xml` file included in `WebSkin` and represents default style used for `JLabel` component. It defines JLabel and WebLabelPainter specific settings. Each setting is basically a field inside those classes which value will be set upon installation of this style along with the skin it will be included into.
 
 Each style can also contain `ui` block to define component UI settings in a similar way they are defined for component and its painter. Also you can create sub-styles within other styles to create structures which you can later use within your complex UIs through linking component to its parent through StyleId you provide. 
-
-More detailed information on the styles can also be found in [How to use Skins](https://github.com/mgarin/weblaf/wiki/How-to-use-Skins) wiki article.
 
 ### Painters
 
@@ -115,8 +111,6 @@ This part is taken from `separator.xml` file included in `WebSkin` and represent
 
 It isn't hard to understand by looking at this specific painter how exactly will the final separator look like and this is generally the final goal I will working towards by improving existing painters.
 
-You can find out more information about painters in [How to use Skins](https://github.com/mgarin/weblaf/wiki/How-to-use-Skins) and [How to use Painters](https://github.com/mgarin/weblaf/wiki/How-to-use-Painters) wiki articles.
-
 ### StyleManager
 
 To bring structured styling system to life skins, styles and painters are stored and managed within `StyleManager`. It provides all possible methods to work with skins, allows you to style separate components and listen to various style events.
@@ -132,8 +126,6 @@ To bring structured styling system to life skins, styles and painters are stored
 It might also store some additional data in future with improvements to the styling system, for example it might start keeping custom settings provided for that component. Though this is just an enhancement idea right now.
 
 Also all interactions with `StyleData` are performed by `StyleManager` itself and it shouldn't be accessed from outside to avoid styling issues.
-
-You can find out more information about `StyleManager` in [How to use StyleManager](https://github.com/mgarin/weblaf/wiki/How-to-use-StyleManager) wiki article.
 
 ### Styling in practice
 
