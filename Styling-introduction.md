@@ -736,6 +736,7 @@ I was thinking to provide a separate list of available settings, but it will cer
 
 This is it, you should know enough by now to start creating your own styles and skins using WebLaF!
 
-You can also download source code for the example from this article here: [styling-example.zip](http://weblookandfeel.com/wiki/styling-example.zip)
+You can also download source code for the example from this article here:<br>
+[styling-example.zip](http://weblookandfeel.com/wiki/styling-example.zip)
 
 Contact me anytime if something is still missing or feels incomplete - I will update article with more useful information to cover up the blank spots.
