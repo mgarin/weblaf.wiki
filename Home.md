@@ -29,6 +29,9 @@ Custom skins usage and creation guide
 4. [How to use Painters](./How-to-use-Painters)<br>
 Custom painters usage and creation guide
 
+5. [How to use Decorations](./How-to-use-Decorations)<br>
+Decorations usage and creation guide
+
 ***
 
 ### Components
