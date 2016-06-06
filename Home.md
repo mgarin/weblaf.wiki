@@ -6,10 +6,10 @@ You might find here a few useful tips about using the library.
 ### General
 **General guides about WebLaF usage**
 
-1. [How to use WebLaF](./How-to-use-WebLaF)<br>
+- [How to use WebLaF](./How-to-use-WebLaF)<br>
 Short guide how you should install WebLaF
 
-2. [How to build WebLaF binaries](./How-to-build-WebLaF-binaries)<br>
+- [How to build WebLaF binaries](./How-to-build-WebLaF-binaries)<br>
 Short guide about building WebLaF using ANT
 
 ***
@@ -17,19 +17,19 @@ Short guide about building WebLaF using ANT
 ### Styling
 **Styling system usage guides**
 
-1. [Styling introduction](./Styling-introduction)<br>
+- [Styling introduction](./Styling-introduction)<br>
 Introduction of the styling system
 
-2. [How to use StyleManager](./How-to-use-StyleManager)<br>
+- [How to use StyleManager](./How-to-use-StyleManager)<br>
 StyleManager usage guide
 
-3. [How to use Skins](./How-to-use-Skins)<br>
+- [How to use Skins](./How-to-use-Skins)<br>
 Custom skins usage and creation guide
 
-4. [How to use Painters](./How-to-use-Painters)<br>
+- [How to use Painters](./How-to-use-Painters)<br>
 Custom painters usage and creation guide
 
-5. [How to use Decorations](./How-to-use-Decorations)<br>
+- [How to use Decorations](./How-to-use-Decorations)<br>
 Decorations usage and creation guide
 
 ***
@@ -37,16 +37,19 @@ Decorations usage and creation guide
 ### Components
 **Short guides about various WebLaF components**
 
-1. [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
-WebAsyncTree component usage guide
+- [How to use WebDockablePane](./How-to-use-WebDockablePane)<br>
+Dockable framework usage guide
 
-2. [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
+- [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
 WebDocumentPane component usage guide
 
-3. [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
+- [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
+WebAsyncTree component usage guide
+
+- [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
 WebDynamicMenu component usage guide
 
-4. [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
+- [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
 WebStepProgress component usage guide
 
 ***
