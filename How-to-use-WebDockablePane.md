@@ -204,7 +204,7 @@ public class Example
         final ImageIcon icon = WebLookAndFeel.getIcon ( 16 );
 
         final WebDockablePane dockablePane = new WebDockablePane ();
-        dockablePane.setSidebarVisibility ( SidebarVisibility.hidden );
+        dockablePane.setSidebarVisibility ( SidebarVisibility.minimized );
         dockablePane.setPreferredSize ( 800, 600 );
 
         final WebDockableFrame filesystem = new WebDockableFrame ( "filesystem", icon, "File system" );
@@ -272,7 +272,7 @@ public class Example
         final ImageIcon icon = WebLookAndFeel.getIcon ( 16 );
 
         final WebDockablePane dockablePane = new WebDockablePane ();
-        dockablePane.setSidebarVisibility ( SidebarVisibility.hidden );
+        dockablePane.setSidebarVisibility ( SidebarVisibility.minimized );
         dockablePane.setPreferredSize ( 800, 600 );
 
         final WebDockableFrame filesystem = new WebDockableFrame ( "filesystem", icon, "File system" );
