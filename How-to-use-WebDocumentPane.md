@@ -194,13 +194,3 @@ pane.setDocumentsProvider ( new DocumentDataProvider ()
 } );
 ```
 Basically this provider can replace manual documents open process and will do that on its own. Though it is up to you to choose how you want to do that part.
-
-***
-
-Well, seems thats all about basics of `WebDocumentPane` usage.
-
-If this article still doesn't explain something, incomplete or can be improved somehow - contact me using any possible way convenient for you, I will make sure to improve it:
-
-- [Chat with me on Gitter](https://gitter.im/mgarin/weblaf)
-- [Post request on GitHub](https://github.com/mgarin/weblaf/issues/new)
-- [Email me](mailto:mgarin@alee.com)
