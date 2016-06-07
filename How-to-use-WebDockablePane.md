@@ -332,13 +332,3 @@ State can also be restored for any specific dockable pane at any time:
 dockablePane.setState ( state );
 ```
 Also you don't need to worry that restored data might not contain some of your frames. If data for any specific frame is missing it will be created and properly added into the model.
-
-***
-
-That is pretty much all you need to know to start working with `WebDockablePane`.
-
-If this article still doesn't explain something, incomplete or can be improved somehow - contact me using any possible way convenient for you, I will make sure to improve it:
-
-- [Chat with me on Gitter](https://gitter.im/mgarin/weblaf)
-- [Post request on GitHub](https://github.com/mgarin/weblaf/issues/new)
-- [Email me](mailto:mgarin@alee.com)
