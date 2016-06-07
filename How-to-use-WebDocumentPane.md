@@ -158,7 +158,7 @@ pane.addDocumentListener ( new DocumentListener ()
 
 ***
 
-### Save/restore state [ since v1.29 ]
+### Save/restore state [ since v1.2.9 ]
 
 There are several options to save/restore `WebDocumentPane` state. Under state I mean opened documents position inside the `WebDocumentPane` components structure and some other visual settings.
 
@@ -199,4 +199,8 @@ Basically this provider can replace manual documents open process and will do th
 
 Well, seems thats all about basics of `WebDocumentPane` usage.
 
-Something might be missing but I am always opened for suggestions - if you are actually missing some feature or method simply post your suggestion here: https://github.com/mgarin/weblaf/issues/new
+If this article still doesn't explain something, incomplete or can be improved somehow - contact me using any possible way convenient for you, I will make sure to improve it:
+
+- [Chat with me on Gitter](https://gitter.im/mgarin/weblaf)
+- [Post request on GitHub](https://github.com/mgarin/weblaf/issues/new)
+- [Email me](mailto:mgarin@alee.com)
