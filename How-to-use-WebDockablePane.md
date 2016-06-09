@@ -48,6 +48,7 @@ All configurations can also be applied later on, but it is more optimal to provi
 Here is the full list of `WebDockablePane` settings:
 
 - `sidebarVisibility` - describes when sidebar buttons should be visible
+- `sidebarButtonAction` - enum value representing preferred sidebar button action
 - `contentSpacing` - spacing between all pane elements except sidebar buttons
 - `resizeGripper` - draggable resize gripper width
 - `minimumElementSize` - minimum visible elements size
@@ -76,19 +77,21 @@ The most important setting for `WebDockableFrame` is its `id` - it will be used 
 Here is the full list of `WebDockableFrame` settings:
 
 - `id` of the frame unique within its dockable pane
+- `state` which will affect the way it is displayed initially
+- `maximized` which defines whether or not frame is currently maximized
+- `position` which specifies initial position of the frame relative to dockable pane content
+- `draggable` option allowing or disabling frames drag and drop functionality 
+- `floatable` option enabling or disabling switch to floatable state 
+- `maximizable` option enabling or disabling switch to maximized state 
+- `closable` option enabling or disabling possibility to close frame
 - `icon` which will be visible in title and on the sidebar button
 - `title` which will be visible in title and on the sidebar button
-- `position` which specifies initial position of the frame relative to dockable pane content
-- `state` which will affect the way it is displayed initially
-- `closable` and `floatable` options enabling additional frame title buttons
-- `draggable` option allowing or disabling frames drag and drop functionality 
-- `resetOnClose` option which asks model to reset frame data when it is closed
 
 More options will be added in future depending on what would be required/requested.
 
 So, back to the track, we have our frame now - let's add it into the pane:
 ```java
-dockablePane.openFrame ( frame );
+dockablePane.addFrame ( frame );
 ```
 This call will add our frame onto the dockable pane and ensure that dockable pane model will have position data on that frame.
 
@@ -108,7 +111,7 @@ public class Example
         final WebDockableFrame frame = new WebDockableFrame ( "filesystem", "File system" );
         frame.setPosition ( CompassDirection.west );
         frame.add ( new WebScrollPane ( new WebFileTree () ) );
-        dockablePane.openFrame ( frame );
+        dockablePane.addFrame ( frame );
 
         TestFrame.show ( dockablePane );
     }
@@ -154,7 +157,7 @@ public class Example
         final WebDockableFrame frame = new WebDockableFrame ( "filesystem", "File system" );
         frame.setPosition ( CompassDirection.west );
         frame.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, new WebFileTree () ) );
-        dockablePane.openFrame ( frame );
+        dockablePane.addFrame ( frame );
 
         final WebDocumentPane tabs = new WebDocumentPane ();
         tabs.openDocument ( new DocumentData ( "1", WebLookAndFeel.getIcon ( 16 ), "Tab 1", new WebLabel ( "Sample tab", WebLabel.CENTER ) ) );
@@ -211,19 +214,19 @@ public class Example
         filesystem.setPosition ( CompassDirection.west );
         filesystem.setPreferredWidth ( 210 );
         filesystem.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, new WebFileTree () ) );
-        dockablePane.openFrame ( filesystem );
+        dockablePane.addFrame ( filesystem );
 
         final WebDockableFrame textarea = new WebDockableFrame ( "textarea", icon, "Text area" );
         textarea.setPosition ( CompassDirection.east );
         textarea.setPreferredWidth ( 210 );
         textarea.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, new WebTextArea () ) );
-        dockablePane.openFrame ( textarea );
+        dockablePane.addFrame ( textarea );
 
         final WebDockableFrame labelframe = new WebDockableFrame ( "labe", icon, "Label frame" );
         labelframe.setPosition ( CompassDirection.south );
         labelframe.setPreferredHeight ( 150 );
         labelframe.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, new WebLabel ( "Content", WebLabel.CENTER ) ) );
-        dockablePane.openFrame ( labelframe );
+        dockablePane.addFrame ( labelframe );
 
         final WebDocumentPane tabs = new WebDocumentPane ();
         tabs.openDocument ( new DocumentData ( "1", icon, "Tab 1", new WebLabel ( "Sample tab", WebLabel.CENTER ) ) );
@@ -281,7 +284,7 @@ public class Example
         final WebFileTree tree = new WebFileTree ();
         tree.setVisibleRowCount ( 5 );
         filesystem.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, tree ) );
-        dockablePane.openFrame ( filesystem );
+        dockablePane.addFrame ( filesystem );
 
         final WebDockableFrame textarea = new WebDockableFrame ( "textarea", icon, "Text area" );
         textarea.setPosition ( CompassDirection.east );
@@ -289,13 +292,13 @@ public class Example
         view.setRows ( 5 );
         view.setColumns ( 20 );
         textarea.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, view ) );
-        dockablePane.openFrame ( textarea );
+        dockablePane.addFrame ( textarea );
 
         final WebDockableFrame labelframe = new WebDockableFrame ( "labe", icon, "Label frame" );
         labelframe.setPosition ( CompassDirection.south );
         labelframe.setPreferredSize ( 210, 150 );
         labelframe.add ( new WebScrollPane ( StyleId.scrollpaneUndecorated, new WebLabel ( "Content", WebLabel.CENTER ) ) );
-        dockablePane.openFrame ( labelframe );
+        dockablePane.addFrame ( labelframe );
 
         final WebDocumentPane tabs = new WebDocumentPane ();
         tabs.openDocument ( new DocumentData ( "1", icon, "Tab 1", new WebLabel ( "Sample tab", WebLabel.CENTER ) ) );
