@@ -52,48 +52,51 @@ WebDynamicMenu component usage guide
 - [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
 WebStepProgress component usage guide
 
+- [How to use WebStyledLabel](./How-to-use-WebStyledLabel)<br>
+WebStyledLabel component usage guide
+
 ***
 
 ### Managers
 **Complete guides about WebLaF managers**
 
-1. [How to use SettingsManager](./How-to-use-SettingsManager)<br>
+- [How to use SettingsManager](./How-to-use-SettingsManager)<br>
 SettingsManager usage guide
 
-2. [How to use ProxyManager](./How-to-use-ProxyManager)<br>
+- [How to use ProxyManager](./How-to-use-ProxyManager)<br>
 ProxyManager usage guide
 
-3. [How to use LanguageManager](./How-to-use-LanguageManager)<br>
+- [How to use LanguageManager](./How-to-use-LanguageManager)<br>
 LanguageManager usage and language file creation guide
 
-4. [How to use StyleManager](./How-to-use-StyleManager)<br>
+- [How to use StyleManager](./How-to-use-StyleManager)<br>
 StyleManager usage guide
 
-5. [How to use PluginManager](./How-to-use-PluginManager)<br>
+- [How to use PluginManager](./How-to-use-PluginManager)<br>
 PluginManager implementation guide with working examples
 
-6. [How to use DragManager](https://github.com/mgarin/weblaf/wiki/How-to-use-DragManager)<br>
+- [How to use DragManager](https://github.com/mgarin/weblaf/wiki/How-to-use-DragManager)<br>
 DragManager usage guide
 
-7. How to use FocusManager<br>
+- How to use FocusManager<br>
 FocusManager usage guide
 
-8. How to use HotkeyManager<br>
+- How to use HotkeyManager<br>
 HotkeyManager usage guide
 
-9. How to use TooltipManager<br>
+- How to use TooltipManager<br>
 TooltipManager usage guide
 
-10. How to use GlassPaneManager<br>
+- How to use GlassPaneManager<br>
 GlassPaneManager usage guide
 
-11. How to use PopupManager<br>
+- How to use PopupManager<br>
 PopupManager usage guide
 
-12. How to use NotificationManager<br>
+- How to use NotificationManager<br>
 NotificationManager usage guide
 
-13. How to use HighlightManager<br>
+- How to use HighlightManager<br>
 HighlightManager usage guide
 
 ***
@@ -101,13 +104,13 @@ HighlightManager usage guide
 ### Features
 **Short guides about various WebLaF features**
 
-1. [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
+- [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
 EnumLazyIconProvider usage guide
 
-2. [How to use Log](./How-to-use-Log)<br>
+- [How to use Log](./How-to-use-Log)<br>
 WebLaF logging usage guide
 
-3. [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
+- [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
 PopupMenuGenerator usage guide
 
 ***
