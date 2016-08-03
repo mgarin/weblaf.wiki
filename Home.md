@@ -1,5 +1,5 @@
-Welcome to the WebLaF wiki!<br>
-You might find here a few useful tips about using the library.
+Welcome to the WebLaF wiki<br>
+You can find guides for various library components here
 
 ***
 
