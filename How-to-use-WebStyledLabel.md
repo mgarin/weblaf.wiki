@@ -163,6 +163,5 @@ Here are a few examples of style syntax usage:
 
 Custom text size is not yet supported since it heavily affects the layout of each row and might also require some additional settings to be provided. It is certainly on the list of enhancements and will eventually be added.
 
-Support for some other text styling features will also be added with time.<br>
-If some text styling feature important for you is missing simply post an enhancement request on GitHub:<br>
+Support for some other text styling features will also be added with time. If some text styling feature important for you is missing simply post an enhancement request on GitHub:<br>
 <a href="https://github.com/mgarin/weblaf/issues/new">https://github.com/mgarin/weblaf/issues/new</a>
