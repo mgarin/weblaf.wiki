@@ -55,6 +55,9 @@ WebStepProgress component usage guide
 - [How to use WebStyledLabel](./How-to-use-WebStyledLabel)<br>
 WebStyledLabel component usage guide
 
+- [How to use WebLink](./How-to-use-WebLink)<br>
+WebLink component usage guide
+
 ***
 
 ### Managers
