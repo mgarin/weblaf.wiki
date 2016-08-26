@@ -37,26 +37,29 @@ Decorations usage and creation guide
 ### Components
 **Short guides about various WebLaF components**
 
-- [How to use WebDockablePane](./How-to-use-WebDockablePane)<br>
-Dockable framework usage guide
-
-- [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
-WebDocumentPane component usage guide
-
-- [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
-WebAsyncTree component usage guide
-
-- [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
-WebDynamicMenu component usage guide
-
-- [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
-WebStepProgress component usage guide
-
 - [How to use WebStyledLabel](./How-to-use-WebStyledLabel)<br>
 WebStyledLabel component usage guide
 
 - [How to use WebLink](./How-to-use-WebLink)<br>
 WebLink component usage guide
+
+- [How to use WebPopup](./How-to-use-WebPopup)<br>
+WebPopup component usage guide
+
+- [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
+WebDynamicMenu component usage guide
+
+- [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
+WebAsyncTree component usage guide
+
+- [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
+WebDocumentPane component usage guide
+
+- [How to use WebDockablePane](./How-to-use-WebDockablePane)<br>
+Dockable framework usage guide
+
+- [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
+WebStepProgress component usage guide
 
 ***
 
