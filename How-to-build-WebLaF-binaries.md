@@ -2,15 +2,11 @@
 
 First of all you will need to get WebLaF sources - you can do that using various GitHub features or by downloading sources ZIP archive from the latest release: https://github.com/mgarin/weblaf/releases
 
-***
-
 ### Step 2: Install ANT
 
 You will find `build.xml` file inside project's `build` folder - this is an ANT build script that can build any of distributions that are available on site (and even some additional ones).
 
 To run this build script you will either need to install [ANT](http://ant.apache.org/bindownload.cgi) or use some modern IDE that includes ANT - here are [Intellij IDEA](http://www.jetbrains.com/idea/webhelp/ant.html) and [NetBeans](http://wiki.netbeans.org/Ant) official instructions to run ANT scripts.
-
-***
 
 ### Step 3: Use ANT targets
 
