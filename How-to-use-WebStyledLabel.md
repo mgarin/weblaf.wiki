@@ -31,7 +31,7 @@ It is important to mention that `AbstractStyledTextContent` can be used not only
 
 ### How to use it?
 
-`WebStyledLabel` usage is quite simple and straightforward - simply add some text and style ranges for it:
+`WebStyledLabel` usage is quite simple and straightforward, simply add text and style ranges for it:
 ```java
 public class StyleRanges
 {
