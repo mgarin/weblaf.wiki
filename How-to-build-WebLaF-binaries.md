@@ -42,7 +42,7 @@ I doubt you will need them at all.
 
 ***
 
-### Step 4: Configure build
+### Configuring build
 
 You can also find `build.properties` file inside the `build` folder - it contains various properties which you might want to change to redirect the output, rename jars or something else. Make sure you know what you are doing, before changing anything there.
 
