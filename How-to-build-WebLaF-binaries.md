@@ -24,8 +24,7 @@ To run this build script you will either need to install [ANT](http://ant.apache
 
 **Complex targets**
 
-- `build.all.artifacts` default target, **build all artifacts** at once
-- `build.all.artifacts` - build all WebLaF binaries
+- `build.all.artifacts` - build all WebLaF binaries, default target
 - `build.common.artifacts` - build common WebLaF binaries
 - `build.release.artifacts` - build release WebLaF binaries
 - `build.base.artifacts` - build separate WebLaF binaries
