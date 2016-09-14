@@ -29,6 +29,9 @@ Custom painters usage and creation guide
 - How to use Decorations<br>
 Decorations usage and creation guide
 
+- [How to style Swing components](./How-to-style-Swing-components)<br>
+Short guide on styling base Swing components
+
 **Practical examples**
 
 - [Styling introduction](./Styling-introduction)<br>
