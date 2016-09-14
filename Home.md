@@ -1,5 +1,5 @@
-Welcome to the WebLaF wiki<br>
-You can find guides for various library components here
+Welcome to the WebLaF wiki!<br>
+You can find useful guides and examples on library modules, components and features here.
 
 ***
 
