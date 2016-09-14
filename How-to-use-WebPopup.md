@@ -80,7 +80,9 @@ popup.setFollowInvoker ( true );
 ```
 That way it will always keep itself relative to its invoker.
 
-### Styling
+***
+
+### How to style it?
 
 `WebPopup` only has two default styles - `StyleId.popup` and `StyleId.popupUndecorated`. Those are enough for most general cases, but some additional styling would never hurt.
 
