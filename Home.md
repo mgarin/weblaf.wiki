@@ -4,7 +4,7 @@ You can find guides for various library components here
 ***
 
 ### General
-**General guides about WebLaF usage**
+**WebLaF usage guides**
 
 - [How to use WebLaF](./How-to-use-WebLaF)<br>
 Short guide how you should install WebLaF
@@ -16,9 +16,6 @@ Short guide about building WebLaF using ANT
 
 ### Styling
 **Styling system usage guides**
-
-- [Styling introduction](./Styling-introduction)<br>
-Introduction of the styling system
 
 - [How to use StyleManager](./How-to-use-StyleManager)<br>
 StyleManager usage guide
@@ -32,10 +29,18 @@ Custom painters usage and creation guide
 - [How to use Decorations](./How-to-use-Decorations)<br>
 Decorations usage and creation guide
 
+**Practical examples**
+
+- [Styling introduction](./Styling-introduction)<br>
+Introduction of the styling system
+
+- [Window decoration](./Window-decoration)<br>
+Practical example of window decoration
+
 ***
 
 ### Components
-**Short guides about various WebLaF components**
+**Extended components usage guides**
 
 - [How to use WebStyledLabel](./How-to-use-WebStyledLabel)<br>
 WebStyledLabel component usage guide
@@ -64,7 +69,7 @@ WebStepProgress component usage guide
 ***
 
 ### Managers
-**Complete guides about WebLaF managers**
+**Various managers usage guides**
 
 - [How to use SettingsManager](./How-to-use-SettingsManager)<br>
 SettingsManager usage guide
@@ -108,7 +113,7 @@ HighlightManager usage guide
 ***
 
 ### Features
-**Short guides about various WebLaF features**
+**Small features usage guides**
 
 - [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
 EnumLazyIconProvider usage guide
