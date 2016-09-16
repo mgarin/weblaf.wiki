@@ -282,7 +282,11 @@ to achieve an expected result:
 
 ![Custom decoration](http://weblookandfeel.com/wiki/windowdecoration-example9.png)
 
-To wrap up with this example let's put some components onto the frame to get a feeling of a complete UI:
+---
+
+### Finishing touch
+
+To wrap up with this example let's put some components onto the frame to create a complete UI piece:
 ```java
 public class SimpleDecoration
 {
