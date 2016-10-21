@@ -127,6 +127,9 @@ WebLaF logging usage guide
 - [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
 PopupMenuGenerator usage guide
 
+- [How to use Easing](./How-to-use-Easing)<br>
+Easing utility classes usage guide
+
 ***
 
 I will try to keep this WIKI up-to-date and will add more useful tips about using WebLaF library. If you have any good ideas about guides I should post here - feel free to contact me!
