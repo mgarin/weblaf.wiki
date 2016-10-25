@@ -42,6 +42,20 @@ Practical example of window decoration
 
 ***
 
+### Animation
+**Animation-related features usage guides**
+
+- How to use AnimationManager<br>
+AnimationManager usage guide
+
+- How to use Transitions<br>
+Transitions usage guide
+
+- [How to use Easing](./How-to-use-Easing)<br>
+Easing utility classes usage guide
+
+***
+
 ### Components
 **Extended components usage guides**
 
@@ -83,9 +97,6 @@ ProxyManager usage guide
 - [How to use LanguageManager](./How-to-use-LanguageManager)<br>
 LanguageManager usage and language file creation guide
 
-- [How to use StyleManager](./How-to-use-StyleManager)<br>
-StyleManager usage guide
-
 - [How to use PluginManager](./How-to-use-PluginManager)<br>
 PluginManager implementation guide with working examples
 
@@ -126,9 +137,6 @@ WebLaF logging usage guide
 
 - [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
 PopupMenuGenerator usage guide
-
-- [How to use Easing](./How-to-use-Easing)<br>
-Easing utility classes usage guide
 
 ***
 
