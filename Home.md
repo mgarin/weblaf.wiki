@@ -140,4 +140,5 @@ PopupMenuGenerator usage guide
 
 ***
 
-I will try to keep this WIKI up-to-date and will add more useful tips about using WebLaF library. If you have any good ideas about guides I should post here - feel free to contact me!
+I will do my best to keep existing articles up-to-date and add new ones along the way.<br>
+If you have any specific ideas or topics you want to be covered here - feel free to contact me!
