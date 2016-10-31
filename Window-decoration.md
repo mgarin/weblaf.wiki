@@ -175,7 +175,7 @@ Through the style you can also gain access to the decoration elements:
             </decorations>
         </painter>
 
-        <!-- Buttons panel -->
+        <!-- Frame buttons panel -->
         <style type="panel" id="buttons">
 
             <!-- Close button -->
@@ -193,6 +193,9 @@ Through the style you can also gain access to the decoration elements:
             </style>
 
         </style>
+
+        <!-- Content panel -->
+        <style type="panel" id="content" padding="20,40,20,40" extends="transparent" />
 
     </style>
 
@@ -243,7 +246,7 @@ You can also combine both style overrides:
             </decorations>
         </painter>
 
-        <!-- Buttons panel -->
+        <!-- Frame buttons panel -->
         <style type="panel" id="buttons">
 
             <!-- Control buttons -->
@@ -273,6 +276,9 @@ You can also combine both style overrides:
             </style>
 
         </style>
+
+        <!-- Content panel -->
+        <style type="panel" id="content" padding="20,40,20,40" extends="transparent" />
 
     </style>
 
@@ -337,7 +343,7 @@ And also add a few styles and improvements:
             </decorations>
         </painter>
 
-        <!-- Buttons panel -->
+        <!-- Frame buttons panel -->
         <style type="panel" id="buttons">
 
             <!-- Control buttons -->
