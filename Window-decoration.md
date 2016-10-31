@@ -369,7 +369,7 @@ And also add a few styles and improvements:
         </style>
 
         <!-- Content panel -->
-        <style type="panel" id="content" padding="20,40,20,40" />
+        <style type="panel" id="content" padding="20,40,20,40" extends="transparent" />
 
         <!-- Form elements -->
         <style type="label" id="form" extends="shadow" />
