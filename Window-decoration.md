@@ -195,7 +195,7 @@ Through the style you can also gain access to the decoration elements:
         </style>
 
         <!-- Content panel -->
-        <style type="panel" id="content" padding="20,40,20,40" extends="transparent" />
+        <style type="panel" id="content" extends="transparent" />
 
     </style>
 
@@ -278,7 +278,7 @@ You can also combine both style overrides:
         </style>
 
         <!-- Content panel -->
-        <style type="panel" id="content" padding="20,40,20,40" extends="transparent" />
+        <style type="panel" id="content" extends="transparent" />
 
     </style>
 
