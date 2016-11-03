@@ -45,10 +45,10 @@ Practical example of window decoration
 ### Animation
 **Animation-related features usage guides**
 
-- How to use AnimationManager<br>
+- [How to use AnimationManager](./How-to-use-AnimationManager)<br>
 AnimationManager usage guide
 
-- How to use Transitions<br>
+- [How to use Transitions](./How-to-use-Transitions)<br>
 Transitions usage guide
 
 - [How to use Easing](./How-to-use-Easing)<br>
@@ -137,6 +137,9 @@ WebLaF logging usage guide
 
 - [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
 PopupMenuGenerator usage guide
+
+- [Forced EDT usage](./Forced-EDT-usage)<br>
+How to make Event Dispatch Thread usage mandatory
 
 ***
 
