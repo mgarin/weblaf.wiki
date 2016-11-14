@@ -16,7 +16,7 @@ That is why I decided to address this problem in WebLaF with an optional flag wh
 
 ### What should I know about it?
 
-Flag mentioned above is called `forceSingleEventsThread` and stored within `WebLookAndFeel` class. When set to `true` it ensures that whenever any UI -related operation is called outside of EDT a `LookAndFeelException` will be thrown, indicating that you should perform that operation inside EDT instead.
+Flag mentioned above is called `forceSingleEventsThread` and stored within `WebLookAndFeel` class. When set to `true` it ensures that whenever any UI-related operation is called outside of EDT a `LookAndFeelException` will be thrown, indicating that you should perform that operation inside EDT instead.
 
 It is recommended to setup this flag prior to any operations with WebLaF and UI in general, for example straight in the `main` method your application starts from.
 
@@ -90,3 +90,35 @@ public class ForceEventDispatchThread
 Exception is not thrown anywhere anymore as we are now working with the UI in EDT.
 
 This might look simple, but for more complex applications you might actually have to split threads where you load your application data and where you initialize the UI. Otherwise you will either have UI hanging while data is loaded, if you will be loading it in EDT, or you will have issues with the UI at some point if you work with it outside of EDT.
+
+***
+
+### Custom behavior
+
+I mentioned above that if you set the flag to `true` an exception would be thrown whenever UI-related operation is called outside of EDT, but that is simply a default behavior. You can setup your own behavior by creating `NonEventThreadHandler` interface implementation, for example:
+```java
+public class ForceEventDispatchThread
+{
+    public static void main ( final String[] args )
+    {
+        WebLookAndFeel.setNonEventThreadHandler ( new NonEventThreadHandler ()
+        {
+            @Override
+            public void handle ( final RuntimeException e )
+            {
+                final JTextArea textArea = new JTextArea ( );
+                textArea.setText ( ExceptionUtils.getStackTrace ( e ) );
+                final JScrollPane scrollPane = new JScrollPane ( textArea );
+                JOptionPane.showMessageDialog ( null, scrollPane, e.getMessage (), JOptionPane.ERROR_MESSAGE );
+            }
+        } );
+        WebLookAndFeel.setForceSingleEventsThread ( true );
+        WebLookAndFeel.install ();
+    }
+}
+```
+As a result you will see next error dialog:
+
+![Custom handler](http://weblookandfeel.com/wiki/forced-edt-usage1.png)
+
+That could be quite useful to avoid breaking UI with thrown exception and receiving stack trace straight away. It might also be a much better option in case you want to deploy your application to end user, but in general I would recommend switching the `forceSingleEventsThread` flag off or silently log/send any occurred exceptions.
