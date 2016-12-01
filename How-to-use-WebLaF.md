@@ -188,7 +188,3 @@ public class TestApp
 ```
 Here is how it will look like:<br>
 ![WebLaF and Nimbus together](http://s7.hostingkartinok.com/uploads/images/2014/04/9540bd4ead46252e5be2ca98b367a0ea.png)
-
-***
-
-That is all for the basics, thanks for reading!
