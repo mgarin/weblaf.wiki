@@ -135,8 +135,8 @@ EnumLazyIconProvider usage guide
 - [How to use Log](./How-to-use-Log)<br>
 WebLaF logging usage guide
 
-- [How to use PopupMenuGenerator](./How-to-use-PopupMenuGenerator)<br>
-PopupMenuGenerator usage guide
+- [How to use Menu Generators](./How-to-use-Menu-Generators)<br>
+Menu Generators usage guide
 
 - [Forced EDT usage](./Forced-EDT-usage)<br>
 How to make Event Dispatch Thread usage mandatory
