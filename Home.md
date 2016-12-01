@@ -140,8 +140,3 @@ Menu Generators usage guide
 
 - [Forced EDT usage](./Forced-EDT-usage)<br>
 How to make Event Dispatch Thread usage mandatory
-
-***
-
-I will do my best to keep existing articles up-to-date and add new ones along the way.<br>
-If you have any specific ideas or topics you want to be covered here - feel free to contact me!
