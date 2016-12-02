@@ -29,8 +29,11 @@ Custom painters usage and creation guide
 - How to use Decorations<br>
 Decorations usage and creation guide
 
+- How to use padding and margin<br>
+Comprehensive padding and margin usage guide
+
 - [How to style Swing components](./How-to-style-Swing-components)<br>
-Short guide on styling base Swing components
+Base Swing components styling guide
 
 **Practical examples**
 
