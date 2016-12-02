@@ -18,7 +18,7 @@ Short guide about building WebLaF using ANT
 **Styling system usage guides**
 
 - How to use StyleManager<br>
-StyleManager usage guide
+`StyleManager` usage guide
 
 - How to use Skins<br>
 Custom skins usage and creation guide
@@ -52,7 +52,7 @@ Practical examples of window decoration
 **Animation-related features usage guides**
 
 - [How to use AnimationManager](./How-to-use-AnimationManager)<br>
-AnimationManager usage guide
+`AnimationManager` usage guide
 
 - [How to use Transitions](./How-to-use-Transitions)<br>
 Transitions usage guide
@@ -66,28 +66,31 @@ Easing utility classes usage guide
 **Extended components usage guides**
 
 - [How to use WebStyledLabel](./How-to-use-WebStyledLabel)<br>
-WebStyledLabel component usage guide
+`WebStyledLabel` component usage guide
 
 - [How to use WebLink](./How-to-use-WebLink)<br>
-WebLink component usage guide
+`WebLink` component usage guide
 
 - [How to use WebPopup](./How-to-use-WebPopup)<br>
-WebPopup component usage guide
+`WebPopup` component usage guide
 
 - [How to use WebDynamicMenu](./How-to-use-WebDynamicMenu)<br>
-WebDynamicMenu component usage guide
+`WebDynamicMenu` component usage guide
+
+- How to use WebExTree<br>
+`WebExTree` component usage guide
 
 - [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
-WebAsyncTree component usage guide
+`WebAsyncTree` component usage guide
 
 - [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
-WebDocumentPane component usage guide
+`WebDocumentPane` component usage guide
 
 - [How to use WebDockablePane](./How-to-use-WebDockablePane)<br>
-Dockable framework usage guide
+`WebDockablePane` and `WebDockableFrame` components usage guide
 
 - [How to use WebStepProgress](./How-to-use-WebStepProgress)<br>
-WebStepProgress component usage guide
+`WebStepProgress` component usage guide
 
 ***
 
@@ -95,40 +98,40 @@ WebStepProgress component usage guide
 **Various managers usage guides**
 
 - [How to use SettingsManager](./How-to-use-SettingsManager)<br>
-SettingsManager usage guide
+`SettingsManager` usage guide
 
 - [How to use ProxyManager](./How-to-use-ProxyManager)<br>
-ProxyManager usage guide
+`ProxyManager` usage guide
 
 - [How to use LanguageManager](./How-to-use-LanguageManager)<br>
-LanguageManager usage and language file creation guide
+`LanguageManager` usage and language file creation guide
 
 - [How to use PluginManager](./How-to-use-PluginManager)<br>
-PluginManager implementation guide with working examples
+`PluginManager` implementation guide with working examples
 
 - [How to use DragManager](https://github.com/mgarin/weblaf/wiki/How-to-use-DragManager)<br>
-DragManager usage guide
+`DragManager` usage guide
 
 - How to use FocusManager<br>
-FocusManager usage guide
+`FocusManager` usage guide
 
 - How to use HotkeyManager<br>
-HotkeyManager usage guide
+`HotkeyManager` usage guide
 
 - How to use TooltipManager<br>
-TooltipManager usage guide
+`TooltipManager` usage guide
 
 - How to use GlassPaneManager<br>
-GlassPaneManager usage guide
+`GlassPaneManager` usage guide
 
 - How to use PopupManager<br>
-PopupManager usage guide
+`PopupManager` usage guide
 
 - How to use NotificationManager<br>
-NotificationManager usage guide
+`NotificationManager` usage guide
 
 - How to use HighlightManager<br>
-HighlightManager usage guide
+`HighlightManager` usage guide
 
 ***
 
@@ -136,7 +139,7 @@ HighlightManager usage guide
 **Small features usage guides**
 
 - [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
-EnumLazyIconProvider usage guide
+`EnumLazyIconProvider` usage guide
 
 - [How to use Log](./How-to-use-Log)<br>
 WebLaF logging usage guide
