@@ -55,10 +55,10 @@ Practical examples of window decoration
 `AnimationManager` usage guide
 
 - [How to use Transitions](./How-to-use-Transitions)<br>
-Transitions usage guide
+`Transition` implementations usage guide
 
 - [How to use Easing](./How-to-use-Easing)<br>
-Easing utility classes usage guide
+`Easing` implementations usage guide
 
 ***
 
