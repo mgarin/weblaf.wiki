@@ -38,10 +38,13 @@ Base Swing components styling guide
 **Practical examples**
 
 - [Styling introduction](./Styling-introduction)<br>
-Introduction of the styling system
+Introduction to the styling system
+
+- Component styling<br>
+Practical examples of styling specific components
 
 - [Window decoration](./Window-decoration)<br>
-Practical example of window decoration
+Practical examples of window decoration
 
 ***
 
