@@ -21,13 +21,13 @@ Short guide about building WebLaF using ANT
 `StyleManager` usage guide
 
 - How to use Skins<br>
-Custom skins usage and creation guide
+`Skin` usage and creation guide
 
 - How to use Painters<br>
-Custom painters usage and creation guide
+`Painter` usage and creation guide
 
 - How to use Decorations<br>
-Decorations usage and creation guide
+`IDecoration` and `IContent` usage and creation guide
 
 - How to use padding and margin<br>
 Comprehensive padding and margin usage guide
@@ -142,10 +142,10 @@ Easing utility classes usage guide
 `EnumLazyIconProvider` usage guide
 
 - [How to use Log](./How-to-use-Log)<br>
-WebLaF logging usage guide
+`Log` helper usage guide
 
 - [How to use Menu Generators](./How-to-use-Menu-Generators)<br>
-Menu Generators usage guide
+Menu generators usage guide
 
 - [Forced EDT usage](./Forced-EDT-usage)<br>
 How to make Event Dispatch Thread usage mandatory
