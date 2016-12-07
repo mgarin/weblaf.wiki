@@ -20,6 +20,9 @@ Short guide about building WebLaF using ANT
 - How to use StyleManager<br>
 `StyleManager` usage guide
 
+- How to use IconManager<br>
+`IconManager` usage guide
+
 - How to use Skins<br>
 `Skin` usage and creation guide
 
