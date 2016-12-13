@@ -32,9 +32,6 @@ Short guide about building WebLaF using ANT
 - How to use Decorations<br>
 `IDecoration` and `IContent` usage and creation guide
 
-- How to use padding and margin<br>
-Comprehensive padding and margin usage guide
-
 - [How to style Swing components](./How-to-style-Swing-components)<br>
 Base Swing components styling guide
 
@@ -42,9 +39,6 @@ Base Swing components styling guide
 
 - [Styling introduction](./Styling-introduction)<br>
 Introduction to the styling system
-
-- Component styling<br>
-Practical examples of styling specific components
 
 - [Window decoration](./Window-decoration)<br>
 Practical examples of window decoration
