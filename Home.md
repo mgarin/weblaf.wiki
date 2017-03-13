@@ -144,5 +144,8 @@ Practical examples of window decoration
 - [How to use Menu Generators](./How-to-use-Menu-Generators)<br>
 Menu generators usage guide
 
+- [How to Use Merge](./How-to-use-Merge)<br>
+Merge utility usage guide
+
 - [Forced EDT usage](./Forced-EDT-usage)<br>
 How to make Event Dispatch Thread usage mandatory
