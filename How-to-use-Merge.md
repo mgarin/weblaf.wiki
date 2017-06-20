@@ -16,13 +16,15 @@ It is quite flexible since each `Merge` instance can be configured to behave dif
 
 ### What should I know about it?
 
+WebLaF `core` module offers two basic intefaces - `Mergeable` and `MergeBehavior` - which are heavily used by `Merge` feature. `Mergeable` is a simple indicator interface, just like widely known `Cloneable` interface. Thought unlike `Object.clone()` there is no default method for customizing merge of two objects for `Mergeable` interface, that is why `MergeBehavior` interface exists and offers `merge(...)` method, but let me get to the details about it slightly later.
+
 `Merge` itself is a `final` class that could be configured through providing different merge behavior settings upon its construction:
 
-- `MergeNullResolver` - Defines how exactly `null` objects should be handled by default. Some `MergeBehavior` implementations might provide a different way to handle them. You can provide only one `MergeNullResolver` implementation.
+- `MergeNullResolver` - Defines how exactly `null` objects should be handled by default. Some `GlobalMergeBehavior` implementations might provide a different way to handle them. You can provide only one `MergeNullResolver` implementation.
 
 - `MergePolicy` - Defines whether merge operation can be performed on the two specified objects or not. For example `ExactTypeMergePolicy` require objects to have the same class type. You can provide only one `MergePolicy` implementation.
 
-- `MergeBehavior` - Defines how exactly two objects will be merged. For example `ListMergeBehavior` implements merge algorithm of two `List` objects. You can provide multiple `MergeBehavior` implementations at once.
+- `GlobalMergeBehavior` - Defines how exactly two objects will be merged. For example `ListMergeBehavior` implements merge algorithm of two `List` objects. You can provide multiple `GlobalMergeBehavior` implementations at once.
 
 Custom implementations can be created of each of those interfaces to further customize `Merge` behavior, but there are multiple implementations already available within the library.
 
@@ -39,10 +41,10 @@ For `MergePolicy`:
 - `SpecificTypesMergePolicy` - Restricts merge to objects of the specified types only
 - `CompoundMergePolicy` - Restricts merge depending on specified policies
 
-For `MergeBehavior`:
+For `GlobalMergeBehavior`:
 
-- `PrimitivesMergeBehavior` - Merge behavior for various primitive types
-- `MergeableMergeBehavior` - `Mergeable` objects merge behavior
+- `BasicMergeBehavior` - Merge behavior for primitives, enumerations and some basic types
+- `MergeableMergeBehavior` - Merge behavior for proper `MergeBehavior` implementations usage
 - `IndexArrayMergeBehavior` - `Array` merge behavior by their element indices
 - `MapMergeBehavior` - `Map` merge behavior
 - `ListMergeBehavior` - Smart `List` merge behavior that tracks `Identifiable` elements
@@ -79,7 +81,7 @@ public class MergeExample
     }
 }
 ```
-I picked the most basic set of behaviors - one for primitives and basic types, one for `Mergeable` support, one for arrays merging support and the reflection one for all other cases (I will talk about that one again slightly later).
+I picked the most basic set of behaviors - one for primitives and basic types, one for `MergeBehavior` implementations support, one for arrays merging support and the reflection one for all other cases - I will talk about it slightly later.
 
 Now you can already perform merge operations on any objects.
 
@@ -105,7 +107,7 @@ Thu Mar 09 13:58:24 MSK 2017
 ```
 At least today - second date is a week before current date.
 
-All those merge operations in this example are handled by `BasicMergeBehavior` which simply returns merged value as the result for primitives and immutable types. You can of course change the way `Merge` behaves by providing different `MergeBehavior` implementations, even for primitive types, into `Merge` constructor.
+All those merge operations in this example are handled by `BasicMergeBehavior` which simply returns merged value as the result for primitives and immutable types. You can of course change the way `Merge` behaves by providing different `GlobalMergeBehavior` implementations, even for primitive types, into `Merge` constructor.
 
 Example above is not really interesting though, so let's try `Merge` on something more complex. For that we will create a few custom classes containing some random data:
 ```java
@@ -133,7 +135,7 @@ public class SampleObject
 ```
 And `SampleInnerObject` class:
 ```java
-public class SampleInnerObject implements Mergeable<SampleInnerObject>
+public class SampleInnerObject implements MergeBehavior<SampleInnerObject>
 {
     private String title;
 
@@ -162,7 +164,7 @@ I should straight up mention a few important things here you might miss:
 * All fields within those two classes are `private`
 * In `SampleObject` all fields are `final`
 * There are not getters or settings for any fields
-* Unlike `SampleInnerObject` class `SampleObject` doesn't implement `Mergeable`
+* Unlike `SampleInnerObject` class `SampleObject` doesn't implement `MergeBehavior`
 * Method `toString()` is overridden for output purposes only
 
 So let's try merging two instances of `SampleObject` now:
@@ -182,9 +184,9 @@ So this is what exactly happened here:
 * All `SampleObject` fields - even final ones - got their values replaced or updated within `object1` instance
 * Field `title` value was preserved from `object1` because it is `null` in `object2` and we are using `SkippingNullResolver` in `Merge`
 * Array `states` received a new value - a combination of values from `object2` and `object1` according to `IndexArrayMergeBehavior` merge algorithm
-* Instance of `SampleInnerObject` referenced by `inner` field got merged according to its `Mergeable` method implementation
+* Instance of `SampleInnerObject` referenced by `inner` field got merged according to its `MergeBehavior` method implementation
 
-All these actions went according to settings we provided into `Merge` earlier. We could easily see that if some of the `MergeBehavior` implementations would be excluded - we will get different result.
+All these actions went according to settings we provided into `Merge` earlier. We could easily see that if some of the `GlobalMergeBehavior` implementations would be excluded - we will get different result.
 
 Let's try excluding `IndexArrayMergeBehavior` and check the result again:
 ```text
@@ -202,7 +204,7 @@ As you can see - every setting we provided can change the outcome of the merge o
 
 ### Customizing
 
-To customize `Merge` behavior you can create new implementations for `MergeNullResolver`, `MergePolicy` and `MergeBehavior` interfaces.
+To customize `Merge` behavior you can create new implementations for `MergeNullResolver`, `MergePolicy` and `GlobalMergeBehavior` interfaces.
 
 I have already explained what each of those interfaces exist for, so I will go straight to examples here.
 
@@ -244,13 +246,13 @@ This `MergePolicy` will only allow `Merge` to merge classes which implement `Ser
 
 It might be useful if you only want to merge objects which are `Serializable` and nothing else. All non-`Serializable` base objects will simply be overwritten by `merged` object.
 
-**MergeBehavior** 
+**GlobalMergeBehavior** 
 
-For this example I'll use sample classes and objects from above and show a custom `MergeBehavior` implementation to handle some of the data.
+For this example I'll use sample classes and objects from above and show a custom `GlobalMergeBehavior` implementation to handle some of the data.
 
-Here is a custom `MergeBehavior` implementation for `SampleInnerObject`:
+Here is a custom `GlobalMergeBehavior` implementation for `SampleInnerObject`:
 ```java
-public class SampleInnerObjectMergeBehavior implements MergeBehavior<SampleInnerObject, SampleInnerObject, SampleInnerObject>
+public class SampleInnerObjectMergeBehavior implements GlobalMergeBehavior<SampleInnerObject, SampleInnerObject, SampleInnerObject>
 {
     @Override
     public boolean supports ( final Merge merge, final Object object, final Object merged )
