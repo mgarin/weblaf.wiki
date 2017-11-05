@@ -12,8 +12,8 @@ Short guide how you should install WebLaF
 - [How to build WebLaF binaries](./How-to-build-WebLaF-binaries)<br>
 Short guide about building WebLaF using ANT
 
-- WebLaF dependencies
-All dependencies for different modules
+- WebLaF dependencies<br>
+Dependencies for different modules
 
 ***
 
