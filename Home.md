@@ -152,3 +152,14 @@ Merge utility usage guide
 
 - [Forced EDT usage](./Forced-EDT-usage)<br>
 How to make Event Dispatch Thread usage mandatory
+
+***
+
+### UI debug tools
+**Various tools for UI debugging**
+
+- How to use HeatMap<br>
+`HeatMap` tool usage guide
+
+- How to use InterfaceInspector<br>
+`InterfaceInspector` tool usage guide
