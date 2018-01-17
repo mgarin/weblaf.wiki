@@ -442,8 +442,10 @@ public class MyFrame extends WebFrame
         StyleId.panelTransparent.set ( ( JComponent ) getContentPane () );
 
         final WebPanel container = new WebPanel ( StyleId.panelTransparent, new AlignLayout () );
-        ComponentMoveBehavior.install ( container );
         add ( container );
+
+        final ComponentMoveBehavior moveBehavior = new ComponentMoveBehavior ( container );
+        moveBehavior.install ();
 
         final WebPanel form = new WebPanel ( StyleId.panelTransparent, new FormLayout ( false, false, 10, 10 ) );
         container.add ( form, SwingConstants.CENTER + "," + SwingConstants.CENTER );
