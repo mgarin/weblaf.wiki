@@ -141,9 +141,6 @@ Practical examples of window decoration
 - [How to use EnumLazyIconProvider](./How-to-use-EnumLazyIconProvider)<br>
 `EnumLazyIconProvider` usage guide
 
-- [How to use Log](./How-to-use-Log)<br>
-`Log` helper usage guide
-
 - [How to use Menu Generators](./How-to-use-Menu-Generators)<br>
 Menu generators usage guide
 
