@@ -15,6 +15,9 @@ Short guide about building WebLaF using ANT
 - WebLaF dependencies<br>
 Dependencies for different modules
 
+- [Event Dispatch Thread](./Event-Dispatch-Thread)<br>
+How and why you should use Event Dispatch Thread
+
 ***
 
 ### Styling
