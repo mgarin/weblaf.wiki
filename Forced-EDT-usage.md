@@ -74,12 +74,12 @@ public class ForceEventDispatchThread
 {
     public static void main ( final String[] args )
     {
+        WebLookAndFeel.setForceSingleEventsThread ( true );
         SwingUtilities.invokeLater ( new Runnable ()
         {
             @Override
             public void run ()
             {
-                WebLookAndFeel.setForceSingleEventsThread ( true );
                 WebLookAndFeel.install ();
                 TestFrame.show ( new WebButton ( "It's working!" ), 50 );
             }
