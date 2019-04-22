@@ -106,10 +106,17 @@ public class ForceEventDispatchThread
             @Override
             public void handle ( final RuntimeException e )
             {
-                final JTextArea textArea = new JTextArea ( );
-                textArea.setText ( ExceptionUtils.getStackTrace ( e ) );
-                final JScrollPane scrollPane = new JScrollPane ( textArea );
-                JOptionPane.showMessageDialog ( null, scrollPane, e.getMessage (), JOptionPane.ERROR_MESSAGE );
+                SwingUtilities.invokeLater ( new Runnable ()
+                {
+                    @Override
+                    public void run ()
+                    {
+                        final JTextArea textArea = new JTextArea ( );
+                        textArea.setText ( ExceptionUtils.getStackTrace ( e ) );
+                        final JScrollPane scrollPane = new JScrollPane ( textArea );
+                        JOptionPane.showMessageDialog ( null, scrollPane, e.getMessage (), JOptionPane.ERROR_MESSAGE );
+                    }
+                } );
             }
         } );
         WebLookAndFeel.setForceSingleEventsThread ( true );
@@ -117,8 +124,12 @@ public class ForceEventDispatchThread
     }
 }
 ```
+Dialog that handles exception must also be used within EDT, otherwise you risk getting another exception if, for instance, L&F was already installed and something else caused the current exception.
+
 As a result you will see next error dialog:
 
 ![Custom handler](http://weblookandfeel.com/wiki/forced-edt-usage1.png)
 
-That could be quite useful to avoid breaking UI with thrown exception and receiving stack trace straight away. It might also be a much better option in case you want to deploy your application to end user, but in general I would recommend switching the `forceSingleEventsThread` flag off or silently log/send any occurred exceptions.
+That could be quite useful to avoid breaking UI with thrown exception and receiving stack trace straight away. It might also be a much better option in case you want to deploy your application to end user, but in general I would recommend switching the `forceSingleEventsThread` flag off or silently logging any occurred exceptions.
+
+Either way - handling such exceptions should be approached with care because they might sometimes be thrown in a rapid succession, for instance if they occur in some renderer that is being actively used. Handling these exceptions with a dialog as shown above might cause UI to be completely locked off once you reach some place in your application where that exception occurs very often.
