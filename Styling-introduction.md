@@ -6,7 +6,7 @@ Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
 
 ### Introduction
 
-Starting with v1.29 update WebLaF provides proper styling support for each Swing and extended WebLaF component. New styling system allows you to style any component within your application using predefined skins and styles or custom ones which you can easily define on your own.
+Starting with v1.2.9 update WebLaF provides proper styling support for each Swing and extended WebLaF component. New styling system allows you to style any component within your application using predefined skins and styles or custom ones which you can easily define on your own.
 
 Styling system consists of three key elements:
 
@@ -75,7 +75,7 @@ Each style can also contain `ui` block to define component UI settings in a simi
 
 ### Painters
 
-Painters are the core element of new styling system - they provide all the painting code for each specific component and are highly customizable. They were initially designed to simplify some of the painting operations and provide developers with additional tools to replace painting code parts with custom ones. For the v1.29 update they were slightly redesigned and tuned to allow full component view customization.
+Painters are the core element of new styling system - they provide all the painting code for each specific component and are highly customizable. They were initially designed to simplify some of the painting operations and provide developers with additional tools to replace painting code parts with custom ones. For the v1.2.9 update they were slightly redesigned and tuned to allow full component view customization.
 
 Each existing painter implements `com.alee.painter.Painter` interface and in addition to that component specific painters also implement their own interfaces like `ButtonPainter` or `TabbedPanePainter`.
 
