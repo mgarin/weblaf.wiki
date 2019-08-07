@@ -2,43 +2,17 @@
 
 First of all you will need to get WebLaF sources - you can do that using various GitHub features or by downloading sources ZIP archive from the latest release: https://github.com/mgarin/weblaf/releases
 
-### Step 2: Install ANT
+### Step 2: Install Maven
 
-You will find `build.xml` file inside project's `build` folder - this is an ANT build script that can build any of distributions that are available on site (and even some additional ones).
+WebLaF project is now built using Maven. You can find Maven project configuration files - `pom.xml` - provided in root folder and all module folders.
 
-To run this build script you will either need to install [ANT](http://ant.apache.org/bindownload.cgi) or use some modern IDE that includes ANT - here are [Intellij IDEA](http://www.jetbrains.com/idea/webhelp/ant.html) and [NetBeans](http://wiki.netbeans.org/Ant) official instructions to run ANT scripts.
+To build WebLaF using those configurations you will need to [download](https://maven.apache.org/download.cgi) and [install](https://maven.apache.org/install.html) Maven first. 
 
-### Step 3: Use ANT targets
+This step might not be necessary if you are using modern IDE that has Maven preinstalled with it. For example newer [IntelliJ IDEA](https://www.jetbrains.com/help/idea/maven-support.html) or [NetBeans](https://platform.netbeans.org/tutorials/nbm-maven-quickstart.html) versions should have Maven by default. You can also check [this page](https://maven.apache.org/ide.html) for more information.
 
-**Separate artifact targets**
+### Step 3: Using Maven
 
-- `build.core.jar` - build `weblaf-core-x.xx.jar`
-- `build.ui.jar` - build `weblaf-ui-x.xx.jar`
-- `build.weblaf.jar` - build `weblaf-x.xx.jar`
-- `build.weblaf.complete.jar` - build `weblaf-complete-x.xx.jar`
-- `build.weblaf.demo.jar` - build `weblaf-demo-x.xx.jar`
-- `build.npe.jar` - build `ninepatch-editor-x.xx.jar`
-- `build.sources.zip` - build `weblaf-src-x.xx.zip`
-- `build.sources.jar` - build `weblaf-src-x.xx.jar`
-- `build.javadoc.jar` - build `weblaf-javadoc-x.xx.jar`
+I recommend reading official Maven guide on how it can be used:
+https://maven.apache.org/run.html
 
-**Complex targets**
-
-- `build.all.artifacts` - build all WebLaF binaries, default target
-- `build.common.artifacts` - build common WebLaF binaries
-- `build.release.artifacts` - build release WebLaF binaries
-- `build.base.artifacts` - build separate WebLaF binaries
-- `build.complete.artifacts` - build single WebLaF binaries
-- `build.featured.artifacts` - build featured WebLaF binaries
-- `build.misc.artifacts` - build miscellaneous WebLaF binaries
-
-Other targets are used to perform various operations required to build artifacts.
-I doubt you will need them at all.
-
-***
-
-### Configuring build
-
-You can also find `build.properties` file inside the `build` folder - it contains various properties which you might want to change to redirect the output, rename jars or something else. Make sure you know what you are doing, before changing anything there.
-
-Anyway, you always can get a new version of the sources from the GIT if you break something ;)
+But in just a few words - all you need to create binaries at this point is to run `mvn package` in the project root folder. That will create binaries for all WebLaF modules from the sources you have.
