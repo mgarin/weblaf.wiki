@@ -67,3 +67,5 @@ It is important to understand that any requests queued into EDT through either o
 Unlike base Swing framework WebLaF allows you to force EDT usage for all of the UI elements. It helps you to find out where exactly you are performing UI-related operations outside of EDT as it will throw exceptions whenever such operation occurs.
 
 You can read more about this setting in this article: [Forced EDT usage](./Forced-EDT-usage)
+
+If you are only starting with Swing - I strongly recommend enabling this option, at least for development time. It will help you avoid most common mistakes developers do when working with Swing UI.
