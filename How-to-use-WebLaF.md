@@ -1,25 +1,100 @@
-### Including WebLaF library
+### Modules
 
-First of all you need to download one of two binary versions of WebLaF library:<br>
-https://github.com/mgarin/weblaf/releases<br>
-You need either `weblaf-x.xx.jar` or `weblaf-complete-x.xx.jar` where x.xx is the latest available version. The difference between those jars is that `-complete` jar include libraries WebLaF uses. In case you are using the other one you will have to manually attach WebLaF libraries to your project. Its up to you to choose which one you want to have.
+Before starting with WebLaF - you need to understand which modules you will need for your project. Here is a small breakdown of currently available modules:
 
-You can also use separated `core` and `ui` binaries: `weblaf-core-x.xx.jar` and `weblaf-ui-x.xx.jar`. Two of them are equal to `weblaf-x.xx.jar`. Those might be useful if you want to use `core` separately from the `ui` sometimes, for example for your server-side application.
+- `core` - Contains some basic library features, not necessarily UI-related
+- `ui` - Contains all basic and extended UI components, skins and features
+- `plugin` - Contains `PluginManager` that provides simply plugin support for your application
+- `ninepatch-editor` - Contains `NinePatchEditor` application and all related resources
+- `demo` - Contains `DemoApplication` and all related resources
+
+For running L&F and having access to all components and most features - you only need `core` and `ui` modules, other modules are optional.
+
+Here is a breakdown of module dependencies:
+
+- `core` - doesn't require any other modules
+- `ui` - requires `core`
+- `plugin` - requires `core`
+- `ninepatch-editor` - requires `ui`, `core`
+- `demo` - requires `ui`, `core`
+
+With future updates I am planning to split the library even more to allow a more flexible choice of features. You can read about the upcoming changes in this issue: [#336](https://github.com/mgarin/weblaf/issues/336)
+
+Now that you know which modules you want to include in your project you can proceed to next step.
+
+### Including binaries (direct)
+
+First of all download binary versions of the modules you need:<br>
+https://github.com/mgarin/weblaf/releases
+Don't forget to download all of the dependencies necessary - they are mentioned in release notes.
 
 Now you will need to to include downloaded jars into your application's classpath:<br>
 [Including JAR in application's classpath](http://stackoverflow.com/questions/8084926/including-jar-files-in-class-path)
 
-If you are using some of modern IDEs you might wanna read one of these:<br>
+If you are using any modern IDEs you might want to read one of these guides:<br>
 [Adding JAR to IntelliJ IDEA project classpath](http://stackoverflow.com/questions/16742085/adding-jar-files-to-intellijidea-classpath)<br>
 [Adding JAR to NetBeans project classpath](http://stackoverflow.com/questions/4879903/how-to-add-a-jar-in-netbeans)<br>
-[Adding JAR to Eclipse project classpath](http://www.wikihow.com/Add-JARs-to-Project-Build-Paths-in-Eclipse-(Java))<br>
-Those are just first relevant articles/answers i have found. You might want to look into your IDE's manual to read about all the specifics.
+[Adding JAR to Eclipse project classpath](http://www.wikihow.com/Add-JARs-to-Project-Build-Paths-in-Eclipse-(Java))
 
-***
+These are just first relevant articles/answers i have found. You might want to look into your IDE's manual to read about all the specifics if the articles above weren't helpful.
 
-### Using WebLaF in code
+### Including binaries (Maven)
 
-Now when you have included WebLaF into your project there are a few fast and convenient ways to use WebLaF as your application L&F. I suggest you to use this one:
+In case you are working with a Maven project (or any other tool that supports Maven artifacts retrieval) - you might want to simply add dependency on the WebLaF modules you need:
+
+`core`
+```xml
+<dependency>
+  <groupId>com.weblookandfeel</groupId>
+  <artifactId>weblaf-ui</artifactId>
+  <version>1.2.9</version>
+</dependency>
+```
+
+`ui`
+```xml
+<dependency>
+  <groupId>com.weblookandfeel</groupId>
+  <artifactId>weblaf-ui</artifactId>
+  <version>1.2.9</version>
+</dependency>
+```
+
+`plugin`
+```xml
+<dependency>
+  <groupId>com.weblookandfeel</groupId>
+  <artifactId>weblaf-plugin</artifactId>
+  <version>1.2.9</version>
+</dependency>
+```
+
+`ninepatch-editor`
+```xml
+<dependency>
+  <groupId>com.weblookandfeel</groupId>
+  <artifactId>weblaf-ninepatch-editor</artifactId>
+  <version>1.2.9</version>
+</dependency>
+```
+
+`demo`
+```xml
+<dependency>
+  <groupId>com.weblookandfeel</groupId>
+  <artifactId>weblaf-demo</artifactId>
+  <version>1.2.9</version>
+</dependency>
+```
+
+You can also use `RELEASE` or `LATEST` version instead of specific number like shown in examples above.
+
+Also note that you don't need to include `core` dependency if you already have `ui` or `demo` since all required dependencies for the module you have included will be automatically resolved.
+
+### Applying L&F
+
+Now when you have included WebLaF in your project there are a few ways to apply it as your application L&F.<br>
+I personally suggest using this one, unless you are using multiple L&Fs:
 ```java
 WebLookAndFeel.install ();
 ```
@@ -46,22 +121,28 @@ public class UsageExample
 }
 ```
 
-But you can also use a few "old" ways to do the same stuff:
+You can also use a few "old" ways to apply L&F:
+
 ```java
 UIManager.setLookAndFeel ( WebLookAndFeel.class.getCanonicalName () );
 ```
+
 ```java
 UIManager.setLookAndFeel ( new WebLookAndFeel () );
 ```
+
 ```java
 UIManager.setLookAndFeel ( "com.alee.laf.WebLookAndFeel" );
 ```
-Using any of those ways to install WebLaF will give the same result.<br>
-All Swing components in your application will be styled using WebLaF UIs.
 
-Here is how this application:
+Using any of those ways to install WebLaF will give the same result, the only difference is convenience because all `UIManager` methods throw checked exceptions which you will have to handle.
+
+### Example
+
+Here is a small sample application for testing out L&F:
+
 ```java
-public class TestApp
+public class SampleApp
 {
     public static void main ( final String[] args )
     {
@@ -90,41 +171,46 @@ public class TestApp
     }
 }
 ```
-looks like with MetalLookAndFeel:<br>
-![MetalLookAndFeel styling](http://s7.hostingkartinok.com/uploads/images/2014/07/f261ded464d5a6e7744447a30ed7d5f6.png)<br>
+
+This is how it looks like with MetalLookAndFeel:<br>
+![MetalLookAndFeel styling](http://s7.hostingkartinok.com/uploads/images/2014/07/f261ded464d5a6e7744447a30ed7d5f6.png)
+
 NimbusLookAndFeel:<br>
-![NimbusLookAndFeel styling](http://s7.hostingkartinok.com/uploads/images/2014/07/4f489af9968ee55a7e18ccc90f9fa4c7.png)<br>
-and WebLaF:<br>
+![NimbusLookAndFeel styling](http://s7.hostingkartinok.com/uploads/images/2014/07/4f489af9968ee55a7e18ccc90f9fa4c7.png)
+
+And finally WebLaF:<br>
 ![WebLaF styling](http://s7.hostingkartinok.com/uploads/images/2014/04/22cd8362767145864ea4928c54847c32.png)
 
-***
+### Using `core` module
 
-### Using WebLaF core
+To properly use `core` module features alone you simply need to initialize core managers:
 
-To properly use core WebLaF features you will need to initialize core managers:
 ```java
 CoreManagers.initialize ();
 ```
-Nothing else is required.
 
-***
+Nothing else is required.
 
 ### Using WebLaF components and managers
 
 If you want to use custom WebLaF components or Swing components with WebLaF styling you will have to initialize WebLaF managers instead of installing WebLaF as your application L&F.
 
 There are two ways to initialize them - through the L&F class:
+
 ```java
 WebLookAndFeel.initializeManagers ();
 ```
-Or through the separate `WebLafManagers` class:
+
+Or through the separate `UIManagers` class (it does the same thing):
+
 ```java
-WebLafManagers.initialize ();
+UIManagers.initialize ();
 ```
 
-So this is how it could be done in context of the application:
+This is how it could be done in the context of an application:
+
 ```java
-public class UsageExample
+public class SampleApp
 {
     public static void main ( String[] args )
     {
@@ -144,9 +230,11 @@ public class UsageExample
     }
 }
 ```
-Any Web-named component will still have WebLaF styling, any Swing J-named component will have styling of your currently installed L&F (for example NimbusLookAndFeel).
+
+Any `Web`-named component will still have WebLaF styling, any Swing `J`-named component will have styling of your currently installed L&F.
 
 Here is an example with differently styled buttons:
+
 ```java
 public class TestApp
 {
@@ -186,5 +274,8 @@ public class TestApp
     }
 }
 ```
+
 Here is how it will look like:<br>
 ![WebLaF and Nimbus together](http://s7.hostingkartinok.com/uploads/images/2014/04/9540bd4ead46252e5be2ca98b367a0ea.png)
+
+The main problem with that approach is that custom WebLaF components like `WebCollapsiblePane` that do not have Swing analogs can only be used with WebLaF style because other L&Fs do not support them. Although you can create a custom skin for WebLaF and make those components look like your application L&F. You can read more about styling here: [Styling introduction](https://github.com/mgarin/weblaf/wiki/Styling-introduction)
