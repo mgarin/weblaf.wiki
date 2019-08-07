@@ -2,21 +2,22 @@
 
 Event Dispatch Thread (or shortly - EDT) is a special `Thread` that starts and runs in background whenever your code uses any components from Swing framework. EDT exists specifically for processing all of the UI-related operations, that is why Swing is quite often called a single-threaded UI framework.
 
-Although Swing on its own does NOT force you to use EDT while working with Swing components (unlike JavaFX framework), it is highly recommended to use EDT and only EDT for next kinds of operations:
+Although Swing on its own does NOT force you to use EDT while working with Swing components (unlike JavaFX framework does by throwing exceptions whenever you violate the rules), it is highly recommended to use EDT for next kinds of operations:
 
 - Creating new components, for example: `new JFrame ()`, `new JButton ()` or `new JLabel ()`
-- Changing component settings, for example: `frame.setLayout ( new BorderLayout () )`
+- Changing any component settings, for example: `frame.setLayout ( new BorderLayout () )`
 - Manipulating component models, for example: `button.getModel ().setSelected ( true )`
 
-There are a few operations you can usually perform outside of EDT:
+There are a few operations you can **usually** perform outside of EDT:
 
-- Requesting component settings, for example: `label.getBackground ()`
-- Requesting model data, for example: `tree.getModel ().getRoot ()`
-- Calling methods: `JComponent.revalidate ()` and `Component.repaint (...)`
+- Requesting general component settings, for example: `label.getBackground ()`
+- Requesting specific component settings, for example: `tabbedPane.getSelectedIndex ()`
+- Requesting component model & data, for example: `tree.getModel ().getRoot ()`
+- Calling methods `JComponent.revalidate ()` and `Component.repaint (...)`
 
-But if any of those operations call for the operations from the first list - then you also have to use them within EDT.
+General rule is pretty simple - if operation does something from the first list - you have to perform it within EDT. So for example if requesting component setting causes it to perform any operation from the first list - you should not use it outside of EDT.
 
-The main reason to use EDT for all kinds of operations mentioned above is to make sure nothing goes wrong. To put it simple - Swing is not thread-safe. That means that if you attempt to change multiple settings on a single component from different threads - there are high chances to receive a bunch of exceptions and break the UI, especially that applies to component models. There are quite a few checks and workarounds in Swing framework code, but those were only made for most common misuse cases and I personally think they shouldn't have been added at all.
+The main reason to use EDT for all kinds of operations mentioned in the first list is to make sure nothing goes wrong. To put it simple - Swing is not thread-safe. That means that if you attempt to change multiple settings on a single component from different threads - there is a high chance you will either receive a bunch of exceptions and/or break the component and UI in the process. There are quite a few checks and workarounds in Swing framework code, but those were only made for most common misuse cases and I personally think they shouldn't have been added at all in the first place.
 
 ### How to use it?
 
