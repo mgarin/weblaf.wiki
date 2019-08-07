@@ -25,8 +25,9 @@ Now that you know which modules you want to include in your project you can proc
 ### Including binaries (direct)
 
 First of all download binary versions of the modules you need:<br>
-https://github.com/mgarin/weblaf/releases
-Don't forget to download all of the dependencies necessary - they are mentioned in release notes.
+https://github.com/mgarin/weblaf/releases<br>
+
+**Important note:** Don't forget to download all of the dependencies necessary - they are mentioned in release notes of the particular update you're downloading binaries from.
 
 Now you will need to to include downloaded jars into your application's classpath:<br>
 [Including JAR in application's classpath](http://stackoverflow.com/questions/8084926/including-jar-files-in-class-path)
