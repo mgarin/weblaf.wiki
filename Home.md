@@ -145,10 +145,10 @@ Practical examples of window decoration
 Menu generators usage guide
 
 - How to Use Clone<br>
-Clone utility usage guide
+`Clone` utility usage guide
 
 - [How to Use Merge](./How-to-use-Merge)<br>
-Merge utility usage guide
+`Merge` utility usage guide
 
 - [Forced EDT usage](./Forced-EDT-usage)<br>
 How to make Event Dispatch Thread usage mandatory
