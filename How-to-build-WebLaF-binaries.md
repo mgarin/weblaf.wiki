@@ -1,6 +1,7 @@
 ### Step 1: Download source code
 
-First of all you will need to get WebLaF sources - you can do that using various GitHub features or by downloading sources ZIP archive from the latest release: https://github.com/mgarin/weblaf/releases
+First of all you need to download source code by either using available GitHub features or by downloading sources ZIP archive from the latest release directly:<br>
+https://github.com/mgarin/weblaf/releases
 
 ### Step 2: Install Maven
 
