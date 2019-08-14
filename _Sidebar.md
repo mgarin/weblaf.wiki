@@ -1,7 +1,7 @@
 **Releases**
 
-- [On GitHub](https://github.com/mgarin/weblaf/releases)
-- [On maven](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.weblookandfeel%22)
+- [GitHub](https://github.com/mgarin/weblaf/releases)
+- [Maven](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.weblookandfeel%22)
 
 **Sources**
 
@@ -11,6 +11,6 @@
 
 **Contacts**
 
-- [Chat with me on Gitter](https://gitter.im/mgarin/weblaf)
-- [Post request on GitHub](https://github.com/mgarin/weblaf/issues/new)
-- [Email me](mailto:mgarin@alee.com)
+- [Gitter](https://gitter.im/mgarin/weblaf)
+- [Issue Tracker](https://github.com/mgarin/weblaf/issues/new)
+- [Email](mailto:mgarin@alee.com)
