@@ -28,7 +28,7 @@ As soon as you put this property into component it will be updated with accordin
 You can also provide `StyleId.of ( "custom" )` instance instead of "custom" and use `StyleId.STYLE_PROPERTY` reference instead of "styleId", here is the same example using `StyleId`:
 ```java
 final JButton button = new JButton ();
-button.putClientProperty ( "styleId", StyleId.of ( "custom" ) );
+button.putClientProperty ( StyleId.STYLE_PROPERTY, StyleId.of ( "custom" ) );
 ```
 Note that will force you to use WebLaF imports which might not be acceptable in some cases. Though you can use references to `StyleId` instances you might store separately or references to default styles defined as static fields in `StyleId` class itself.
 
