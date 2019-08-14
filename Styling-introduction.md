@@ -169,20 +169,20 @@ So basically each style defines a number of decorations for different states it 
 
 So here is the last very important bit you must know. As you can see from two `label` decoration states from example above - one state is fully described and doesn't have `states` attribute: 
 ```xml
-<decoration>
-    <LabelLayout>
-        <LabelIcon constraints="icon" />
-        <LabelText constraints="text" color="black" />
-    </LabelLayout>
-</decoration>
+                <decoration>
+                    <LabelLayout>
+                        <LabelIcon constraints="icon" />
+                        <LabelText constraints="text" color="black" />
+                    </LabelLayout>
+                </decoration>
 ```
 While the other one basically only defines text color and uses `disabled` in `states`:
 ```xml
-<decoration states="disabled">
-    <LabelLayout>
-        <LabelText color="120,120,120" />
-    </LabelLayout>
-</decoration>
+                <decoration states="disabled">
+                    <LabelLayout>
+                        <LabelText color="120,120,120" />
+                    </LabelLayout>
+                </decoration>
 ```
 
 The reason behind this is actually simple - information from all decoration blocks that match current component state get merged together and form the complete view. That is also why there is a decoration block that doesn't have any states - that is simply a default decoration that is used at all times, but can be overwritten by other block's settings.
