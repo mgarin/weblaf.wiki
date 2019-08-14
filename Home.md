@@ -109,11 +109,14 @@ Practical examples of window decoration
 - [How to use PluginManager](./How-to-use-PluginManager)<br>
 `PluginManager` implementation guide with working examples
 
-- [How to use DragManager](https://github.com/mgarin/weblaf/wiki/How-to-use-DragManager)<br>
+- [How to use DragManager](./How-to-use-DragManager)<br>
 `DragManager` usage guide
 
-- How to use FocusManager<br>
+- [How to use FocusManager](./How-to-use-FocusManager)<br>
 `FocusManager` usage guide
+
+- [How to use HoverManager](./How-to-use-HoverManager)<br>
+`HoverManager` usage guide
 
 - How to use HotkeyManager<br>
 `HotkeyManager` usage guide
