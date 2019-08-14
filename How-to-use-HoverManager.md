@@ -153,7 +153,7 @@ public final class HoverTrackerExample
 
 It will display a small frame with label showing whether or not panel is currently hovered:
 
-![](http://weblookandfeel.com/wiki/hover/global-hover-listener.png)
+![](http://weblookandfeel.com/wiki/hover/hover-tracker.png)
 
 You can also enable or disable `directHoverOnly` setting of the `DefaultHoverTracker` that switches tracking mode.
 
