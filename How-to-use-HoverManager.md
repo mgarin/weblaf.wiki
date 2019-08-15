@@ -89,7 +89,9 @@ It will display a small frame with color chooser and label showing what componen
 
 #### `HoverTracker`
 
-Can be registered to listen to particular component hover change events:
+`DefaultHoverTracker` implementation covers most common cases of `hover` state tracking - when cursor is on top of the component or one of the component children within it's bounds and is generally recommended to be used instead of writing a custom `HoverTracker` implementation.
+
+It be registered in `HoverManager` like this:
 ```java
 HoverManager.addHoverTracker ( component, new DefaultHoverTracker ( component, false )
 {
@@ -155,8 +157,11 @@ It will display a small frame with label showing whether or not panel is current
 
 ![](http://weblookandfeel.com/wiki/hover/hover-tracker.png)
 
-You can also enable or disable `directHoverOnly` setting of the `DefaultHoverTracker` that switches tracking mode.
+You can also enable or disable `directHoverOnly` setting in the `DefaultHoverTracker` that switches tracking mode, affecting whether or not cursor hovering any of the component's children within it's bounds should also count as hovering the component itself.
 
+Now if you actually want to provide different set of conditions for deciding whether or not component is hovered based on the physically hovered component - you may actually want to write your own `HoverTracker` implementation and specify your conditions in `isInvolved ( tracked, component )` method where `tracked` is your component and `component` is physically hovered component.
 
-That's all you need to know to start using this feature.
+---
+
+That's all you need to know to start using this feature.<br>
 I will update `HoverManager` with more options in the future, so stay tuned!
