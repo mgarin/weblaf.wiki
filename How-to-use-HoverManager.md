@@ -8,7 +8,7 @@ Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
 
 One of the things lacking in Swing is ability to globally track various component states. One of such states is `hover` - it is a simple state informing that user has mouse cursor hovering over the component that has the state.
 
-There are various solutions to how `hover` state can be implemented for Swing components - most popular is simply registering `MouseListener` on the component and tracking mouse enter and exit events. But there are multiple issues with that approach - hover state won't be properly removed in some cases because you simply won't receive "exit" event until mouse is moved. Also it can be completely skipped when component is hidden or removed.
+There are various solutions to how `hover` state can be implemented for Swing components - most popular is simply registering `MouseListener` on the component and tracking mouse enter and exit events. But there are multiple issues with that approach - hover state won't be properly removed in some cases because you simply won't receive "exit" event until mouse is moved. Also it can be completely skipped when component is hidden or removed. It is also not sufficient to track `hover` state application-wide.
 
 To solve these and some other problems I've created `HoverManager` that continuously tracks hovered component through multiple registered `AWTEventListener`s and makes sure that various listeners you can register in `HoverManager` are informed about every change they might be interested in.
 
