@@ -16,7 +16,7 @@ To solve these and some other problems I've created `HoverManager` that continuo
 
 ### How to use it?
 
-The only way to use `HoverManager` is to register one of the available listeners, so first you need to decide what exactly you want to listen for - all hover change events or only hover change events for particular component.
+The only way to use `HoverManager` is to register one of the available listeners, so first you need to decide what exactly you want to listen for - all hover change events or only ones for a particular component.
 
 All listeners receive events from the same source, but they are filtered and delivered differently.
 
@@ -47,9 +47,9 @@ HoverManager.registerGlobalHoverListener ( component, new GlobalHoverListener ()
 ```
 That method is particularly useful if you have a component that will be listening to provided events. Events will not be limited to that component, but listener will be registered in `HoverManager` differently to help prevent possible memory leaks through the listener itself. 
 
-I recommend using second option or registering `HoverTracker` for particular component as described below.
+I recommend using second option or registering `HoverTracker` for particular component as described in the next section.
 
-Here is a small practical example:
+Here is a small practical example of `GlobalHoverListener` usage:
 ```java
 public final class GlobalHoverListenerExample
 {
@@ -89,9 +89,11 @@ It will display a small frame with color chooser and label showing what componen
 
 #### `HoverTracker`
 
-`DefaultHoverTracker` implementation covers most common cases of `hover` state tracking - when cursor is on top of the component or one of the component children within it's bounds and is generally recommended to be used instead of writing a custom `HoverTracker` implementation.
+`DefaultHoverTracker` implementation covers most common cases of `hover` state tracking - when cursor is on top of the component or one of the component children within it's bounds. 
 
-It be registered in `HoverManager` like this:
+It is generally recommended to use `DefaultHoverTracker` instead of writing a custom `HoverTracker` implementation.
+
+Any `HoverTracker` can be registered in `HoverManager` like this:
 ```java
 HoverManager.addHoverTracker ( component, new DefaultHoverTracker ( component, false )
 {
@@ -103,7 +105,7 @@ HoverManager.addHoverTracker ( component, new DefaultHoverTracker ( component, f
 } );
 ```
 
-Here is a small practical example:
+Here is a small practical example of `HoverTracker` usage:
 ```java
 public final class HoverTrackerExample
 {
@@ -116,7 +118,7 @@ public final class HoverTrackerExample
             {
                 WebLookAndFeel.install ();
 
-                final WebLabel label = new WebLabel ( "Panel not hovered", WebLabel.CENTER );
+                final WebLabel label = new WebLabel ( "Panel is not hovered", WebLabel.CENTER );
 
                 final WebCheckBox directHoverOnly = new WebCheckBox ( "Direct hover only", false );
                 directHoverOnly.setHorizontalAlignment ( WebCheckBox.CENTER );
@@ -134,7 +136,7 @@ public final class HoverTrackerExample
                     @Override
                     public void hoverChanged ( final boolean hover )
                     {
-                        label.setText ( hover ? "Panel hovered" : "Panel not hovered" );
+                        label.setText ( hover ? "Panel is hovered" : "Panel is not hovered" );
                     }
                 };
                 HoverManager.addHoverTracker ( panel, hoverTracker );
@@ -159,7 +161,7 @@ It will display a small frame with label showing whether or not panel is current
 
 You can also enable or disable `directHoverOnly` setting in the `DefaultHoverTracker` that switches tracking mode, affecting whether or not cursor hovering any of the component's children within it's bounds should also count as hovering the component itself.
 
-Now if you actually want to provide different set of conditions for deciding whether or not component is hovered based on the physically hovered component - you may actually want to write your own `HoverTracker` implementation and specify your conditions in `isInvolved ( tracked, component )` method where `tracked` is your component and `component` is physically hovered component.
+Now if you actually want to provide different set of conditions for deciding whether or not component is hovered based on the actual hovered component - you may actually want to write your own `HoverTracker` implementation and specify your conditions in `isInvolved ( tracked, component )` method where `tracked` is your component and `component` is the actual hovered component.
 
 ---
 
