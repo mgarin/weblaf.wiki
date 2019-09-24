@@ -83,6 +83,12 @@ Practical examples of window decoration
 - [How to use WebAsyncTree](./How-to-use-WebAsyncTree)<br>
 `WebAsyncTree` component usage guide
 
+- [How to use WebCollapsiblePane](./How-to-use-WebCollapsiblePane)<br>
+`WebCollapsiblePane` component usage guide
+
+- [How to use WebAccordion](./How-to-use-WebAccordion)<br>
+`WebAccordion` component usage guide
+
 - [How to use WebDocumentPane](./How-to-use-WebDocumentPane)<br>
 `WebDocumentPane` component usage guide
 
