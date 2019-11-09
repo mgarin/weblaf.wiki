@@ -10,7 +10,7 @@ You can find useful guides and examples on library modules, components and featu
 Short guide how you should install WebLaF
 
 - [How to build WebLaF binaries](./How-to-build-WebLaF-binaries)<br>
-Short guide about building WebLaF using ANT
+Short guide about building WebLaF binaries
 
 - [Event Dispatch Thread](./Event-Dispatch-Thread)<br>
 How and why you should use Event Dispatch Thread
