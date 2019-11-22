@@ -60,6 +60,8 @@ Skin information block is optional and simply contains some information about th
 
 Icon sets, includes and styles are all optional, but you have to define all required styles in each skin you create, whether it is in includes or directly in the main skin XML file. Default skins you can find in WebLaF use includes to structure styles better and avoid a single huge XML file that would be hard to edit. 
 
+You can read more about icon set includes and `IconManager` in general in [this article](https://github.com/mgarin/weblaf/wiki/How-to-use-IconManager).
+
 ### Skin Extensions
 
 While skins allow deep customization for all components - they are not always the most convenient and fastest thing to use, mostly because you have to define all required styles in each skin you create. There is of course an option to include existing WebLaF skin as a base, but it might not be the best solution either.
