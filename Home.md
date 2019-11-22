@@ -23,7 +23,7 @@ How and why you should use Event Dispatch Thread
 - How to use StyleManager<br>
 `StyleManager` usage guide
 
-- How to use IconManager<br>
+- [How to use IconManager](./How-to-use-IconManager)<br>
 `IconManager` usage guide
 
 - How to use Skins<br>
