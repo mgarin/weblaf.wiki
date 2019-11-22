@@ -72,7 +72,7 @@ First of all, let's look at an extension example:
 
     <!-- Extension settings -->
     <id>weblaf.demo.skin.extension</id>
-    <class>com.alee.demo.skin.AdaptiveExtension</class>
+    <class>com.alee.demo.skin.DemoAdaptiveExtension</class>
     <extends>weblaf.light.skin</extends>
     <extends>weblaf.dark.skin</extends>
 
@@ -137,7 +137,7 @@ Now, since styles currently have to be provided through XML - here is a small ex
         </painter>
     </style>
 ```
-This part is taken from `label.xml` file included in `skin.xml` and represents style used for all `JLabel` and `WebLabel` components by default. 
+This part is taken from `label.xml` file included in `web-light-skin.xml` and represents style used for all `JLabel` and `WebLabel` components by default. 
 
 It might look overly complicated at first, but most components follow the very same structure of the style that is really easy to create and modify once you get used to it.
 
@@ -702,7 +702,7 @@ Let's create new `ExampleDarkSkin.xml`:
     <author>Mikle Garin</author>
 
     <!-- Including WebLaF default skin, will use its style as a base -->
-    <include nearClass="com.alee.skin.dark.DarkSkin">resources/skin.xml</include>
+    <include nearClass="com.alee.skin.dark.WebDarkSkin">resources/web-dark-skin.xml</include>
 
     <!-- Our custom panel style -->
     <style type="panel" id="shadow">
