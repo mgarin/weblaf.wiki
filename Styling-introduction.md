@@ -96,10 +96,10 @@ Default components styles have equal `type` and `id`. Default component styles a
 
 Here is a small example of how default style definition look like for `label`:
 ```xml
-    <!-- Label -->
-    <style type="label">
-        ...
-    </style>
+<!-- Label -->
+<style type="label">
+    ...
+</style>
 ```
 
 Each styleable component created in runtime automatically gets default style like that one applied to it unless a different default or custom style is provided in the code.
@@ -115,27 +115,27 @@ All of these options are equal and will have exactly the same result. You are fr
 
 Now, since styles currently have to be provided through XML - here is a small example from `WebLightSkin` of a default `label` style description:
 ```xml
-    <!-- Label -->
-    <style type="label">
-        <component>
-            <foreground>black</foreground>
-        </component>
-        <painter>
-            <decorations>
-                <decoration>
-                    <LabelLayout>
-                        <LabelIcon constraints="icon" />
-                        <LabelText constraints="text" />
-                    </LabelLayout>
-                </decoration>
-                <decoration states="disabled">
-                    <LabelLayout>
-                        <LabelText color="120,120,120" ignoreCustomColor="true" />
-                    </LabelLayout>
-                </decoration>
-            </decorations>
-        </painter>
-    </style>
+<!-- Label -->
+<style type="label">
+    <component>
+        <foreground>black</foreground>
+    </component>
+    <painter>
+        <decorations>
+            <decoration>
+                <LabelLayout>
+                    <LabelIcon constraints="icon" />
+                    <LabelText constraints="text" />
+                </LabelLayout>
+            </decoration>
+            <decoration states="disabled">
+                <LabelLayout>
+                    <LabelText color="120,120,120" ignoreCustomColor="true" />
+                </LabelLayout>
+            </decoration>
+        </decorations>
+    </painter>
+</style>
 ```
 This part is taken from `label.xml` file included in `web-light-skin.xml` and represents style used for all `JLabel` and `WebLabel` components by default. 
 
@@ -172,20 +172,20 @@ So basically each style defines a number of decorations for different states it 
 
 So here is the last very important bit you must know. As you can see from two `label` decoration states from example above - one state is fully described and doesn't have `states` attribute: 
 ```xml
-                <decoration>
-                    <LabelLayout>
-                        <LabelIcon constraints="icon" />
-                        <LabelText constraints="text" color="black" />
-                    </LabelLayout>
-                </decoration>
+<decoration>
+    <LabelLayout>
+        <LabelIcon constraints="icon" />
+        <LabelText constraints="text" color="black" />
+    </LabelLayout>
+</decoration>
 ```
 While the other one basically only defines text color and uses `disabled` in `states`:
 ```xml
-                <decoration states="disabled">
-                    <LabelLayout>
-                        <LabelText color="120,120,120" />
-                    </LabelLayout>
-                </decoration>
+<decoration states="disabled">
+    <LabelLayout>
+        <LabelText color="120,120,120" />
+    </LabelLayout>
+</decoration>
 ```
 
 The reason behind this is actually simple - information from all decoration blocks that match current component state get merged together and form the complete view. That is also why there is a decoration block that doesn't have any states - that is simply a default decoration that is used at all times, but can be overwritten by other block's settings.
@@ -328,18 +328,18 @@ We can launch our example once again - nothing should change visually, but we're
 
 First of all we might want to do something about the panel style, so let's override default panel style by adding next style into our skin at the end:
 ```xml
-    <!-- Our custom panel style -->
-    <style type="panel">
-        <painter>
-            <decorations>
-                <decoration>
-                    <WebShape round="5" />
-                    <WebShadow type="outer" width="15" />
-                    <LineBorder color="170,170,170" />
-                </decoration>
-            </decorations>
-        </painter>
-    </style>
+<!-- Our custom panel style -->
+<style type="panel">
+    <painter>
+        <decorations>
+            <decoration>
+                <WebShape round="5" />
+                <WebShadow type="outer" width="15" />
+                <LineBorder color="170,170,170" />
+            </decoration>
+        </decorations>
+    </painter>
+</style>
 ```
 And don't forget to remove our custom panel style usage:
 ```java
@@ -357,18 +357,18 @@ That is why sometimes overriding default styles is not the best idea - you might
 
 So, let's fix this by using a custom identifier for our panel style:
 ```xml
-    <!-- Our custom panel style -->
-    <style type="panel" id="shadow">
-        <painter>
-            <decorations>
-                <decoration>
-                    <WebShape round="5" />
-                    <WebShadow type="outer" width="15" />
-                    <LineBorder color="170,170,170" />
-                </decoration>
-            </decorations>
-        </painter>
-    </style>
+<!-- Our custom panel style -->
+<style type="panel" id="shadow">
+    <painter>
+        <decorations>
+            <decoration>
+                <WebShape round="5" />
+                <WebShadow type="outer" width="15" />
+                <LineBorder color="170,170,170" />
+            </decoration>
+        </decorations>
+    </painter>
+</style>
 ```
 And we must also reference it properly in the panel now which we also forgot to do before that:
 ```java
@@ -381,34 +381,34 @@ And here is the desired result:
 
 We should be done with the panel now, so let's move to the other parts. I'll skip all similar steps I've explained for the panel to be short, so here are the resulting styles for all UI elements we have:
 ```xml
-    <!-- Our custom panel style -->
-    <style type="panel" id="shadow">
-        <painter>
-            <decorations>
-                <decoration>
-                    <WebShape round="5" />
-                    <WebShadow type="outer" width="15" />
-                    <LineBorder color="170,170,170" />
-                </decoration>
-            </decorations>
-        </painter>
-    </style>
+<!-- Our custom panel style -->
+<style type="panel" id="shadow">
+    <painter>
+        <decorations>
+            <decoration>
+                <WebShape round="5" />
+                <WebShadow type="outer" width="15" />
+                <LineBorder color="170,170,170" />
+            </decoration>
+        </decorations>
+    </painter>
+</style>
 
-    <!-- Title label style -->
-    <style type="label" id="title" extends="shadow" padding="5,7,5,7" />
+<!-- Title label style -->
+<style type="label" id="title" extends="shadow" padding="5,7,5,7" />
 
-    <!-- Separator style -->
-    <style type="separator" id="line" extends="horizontal" />
+<!-- Separator style -->
+<style type="separator" id="line" extends="horizontal" />
 
-    <!-- Scroll pane style -->
-    <style type="scrollpane" id="scroll" extends="transparent" padding="5,5,5,5" />
+<!-- Scroll pane style -->
+<style type="scrollpane" id="scroll" extends="transparent" padding="5,5,5,5" />
 
-    <!-- Text area style -->
-    <style type="textarea" id="text">
-        <component>
-            <opaque>false</opaque>
-        </component>
-    </style>
+<!-- Text area style -->
+<style type="textarea" id="text">
+    <component>
+        <opaque>false</opaque>
+    </component>
+</style>
 ```
 And the code which references those styles:
 ```java
@@ -453,37 +453,37 @@ Overall better, but scroll still looks awkward.
 
 Also our style and UI code looks messy with all those hardcoded styles - we should do something about it. Let's structure our style so that it actually reflects the structure of our panel:
 ```xml
-    <!-- Our custom panel style -->
-    <style type="panel" id="shadow">
-        <painter>
-            <decorations>
-                <decoration>
-                    <WebShape round="5" />
-                    <WebShadow type="outer" width="15" />
-                    <LineBorder color="170,170,170" />
-                </decoration>
-            </decorations>
-        </painter>
+<!-- Our custom panel style -->
+<style type="panel" id="shadow">
+    <painter>
+        <decorations>
+            <decoration>
+                <WebShape round="5" />
+                <WebShadow type="outer" width="15" />
+                <LineBorder color="170,170,170" />
+            </decoration>
+        </decorations>
+    </painter>
 
-        <!-- Title label style -->
-        <style type="label" id="title" extends="shadow" padding="5,7,5,7" />
+    <!-- Title label style -->
+    <style type="label" id="title" extends="shadow" padding="5,7,5,7" />
 
-        <!-- Separator style -->
-        <style type="separator" id="line" extends="horizontal" />
+    <!-- Separator style -->
+    <style type="separator" id="line" extends="horizontal" />
 
-        <!-- Scroll pane style -->
-        <style type="scrollpane" id="scroll" extends="transparent" padding="5,5,5,5">
+    <!-- Scroll pane style -->
+    <style type="scrollpane" id="scroll" extends="transparent" padding="5,5,5,5">
 
-            <!-- Text area style -->
-            <style type="textarea" id="text">
-                <component>
-                    <opaque>false</opaque>
-                </component>
-            </style>
-
+        <!-- Text area style -->
+        <style type="textarea" id="text">
+            <component>
+                <opaque>false</opaque>
+            </component>
         </style>
 
     </style>
+
+</style>
 ```
 It looks way better now and it also shows how components are placed within the UI.
 
@@ -575,45 +575,45 @@ Let's adjust the gray background around the text area and scroll style.
 
 I should have probably used two separate panels for the top and bottom sides and simply style the bottom panel to have white background, but sometimes it might be hard to change the structure of your UI, so we will work with what we have:
 ```xml
-    <!-- Our custom panel style -->
-    <style type="panel" id="shadow">
+<!-- Our custom panel style -->
+<style type="panel" id="shadow">
+    <painter>
+        <decorations>
+            <decoration>
+                <WebShape round="5" />
+                <WebShadow type="outer" width="15" />
+                <LineBorder color="170,170,170" />
+            </decoration>
+        </decorations>
+    </painter>
+
+    <!-- Title label style -->
+    <style type="label" id="title" extends="shadow" padding="5,7,5,7" />
+
+    <!-- Separator style -->
+    <style type="separator" id="line" extends="horizontal" />
+
+    <!-- Scroll pane style -->
+    <style type="scrollpane" id="scroll" extends="transparent-hovering" padding="5,5,5,5">
         <painter>
-            <decorations>
+            <decorations overwrite="true">
                 <decoration>
-                    <WebShape round="5" />
-                    <WebShadow type="outer" width="15" />
-                    <LineBorder color="170,170,170" />
+                    <WebShape round="0,0,5,5" />
+                    <ColorBackground color="white" />
                 </decoration>
             </decorations>
         </painter>
 
-        <!-- Title label style -->
-        <style type="label" id="title" extends="shadow" padding="5,7,5,7" />
-
-        <!-- Separator style -->
-        <style type="separator" id="line" extends="horizontal" />
-
-        <!-- Scroll pane style -->
-        <style type="scrollpane" id="scroll" extends="transparent-hovering" padding="5,5,5,5">
-            <painter>
-                <decorations overwrite="true">
-                    <decoration>
-                        <WebShape round="0,0,5,5" />
-                        <ColorBackground color="white" />
-                    </decoration>
-                </decorations>
-            </painter>
-
-            <!-- Text area style -->
-            <style type="textarea" id="text">
-                <component>
-                    <opaque>false</opaque>
-                </component>
-            </style>
-
+        <!-- Text area style -->
+        <style type="textarea" id="text">
+            <component>
+                <opaque>false</opaque>
+            </component>
         </style>
 
     </style>
+
+</style>
 ```
 I have made a small trick there - colored the scrollpane background to white and made it fit the rounding of the panel. 
 
