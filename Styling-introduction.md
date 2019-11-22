@@ -27,23 +27,23 @@ Each actual skin must implement `Skin` interface, but there is ready-to-use `Xml
 
 There is also `AbstractSkin` class that has basic implementation for a few common methods, but you will still have to provide styles for each existing components if you are using it. 
 
-You will be able to configure skins trough the code in the future ([#427](https://github.com/mgarin/weblaf/issues/427)), but for now you need to define them separately in a special XML format. Here is a small example taken from default `WebSkin` of how skin currently look like in XML:
+You will be able to configure skins trough the code in the future ([#427](https://github.com/mgarin/weblaf/issues/427)), but for now you need to define them separately in a special XML format. Here is a small example taken from default `WebLightSkin` of how skin currently look like in XML:
 ```xml
 <skin xmlns="http://weblookandfeel.com/XmlSkin">
 
     <!-- Skin settings -->
-    <id>weblaf.web.skin</id>
-    <class>com.alee.skin.web.WebSkin</class>
+    <id>weblaf.light.skin</id>
+    <class>com.alee.skin.light.WebLightSkin</class>
     <supportedSystems>all</supportedSystems>
 
     <!-- Skin information -->
     <icon>icons/icon.png</icon>
     <title>Light skin</title>
-    <description>Light WebLaF interface skin</description>
+    <description>Light WebLaF UI skin</description>
     <author>Mikle Garin</author>
 
     <!-- Icon sets -->
-    <iconSet>com.alee.iconset.WebIconSet</iconSet>
+    <iconSet>com.alee.iconset.LightIconSet</iconSet>
 
     <!-- Styles placed in strict initialization order -->
     <include>resources/canvas.xml</include>
@@ -73,7 +73,7 @@ First of all, let's look at an extension example:
     <!-- Extension settings -->
     <id>weblaf.demo.skin.extension</id>
     <class>com.alee.demo.skin.AdaptiveExtension</class>
-    <extends>weblaf.web.skin</extends>
+    <extends>weblaf.light.skin</extends>
     <extends>weblaf.dark.skin</extends>
 
     ...
@@ -113,21 +113,24 @@ To customize component's style you simply need to provide `StyleId` instance ref
 
 All of these options are equal and will have exactly the same result. You are free to choose which way you prefer more or which way suits your use-case better.
 
-Now, since styles currently have to be provided through XML - here is a small example from `WebSkin` of a default `label` style description:
+Now, since styles currently have to be provided through XML - here is a small example from `WebLightSkin` of a default `label` style description:
 ```xml
     <!-- Label -->
     <style type="label">
+        <component>
+            <foreground>black</foreground>
+        </component>
         <painter>
             <decorations>
                 <decoration>
                     <LabelLayout>
                         <LabelIcon constraints="icon" />
-                        <LabelText constraints="text" color="black" />
+                        <LabelText constraints="text" />
                     </LabelLayout>
                 </decoration>
                 <decoration states="disabled">
                     <LabelLayout>
-                        <LabelText color="120,120,120" />
+                        <LabelText color="120,120,120" ignoreCustomColor="true" />
                     </LabelLayout>
                 </decoration>
             </decorations>
@@ -211,7 +214,7 @@ Overall you probably won't use `StyleManager` directly as often. Instead you wil
 
 Now when you have a base knowledge about key elements involved in styling process its time to get the actual examples of how that knowledge could be applied. 
 
-As already mentioned before - you need to apply `StyleId` to your components to modify their styling in runtime, otherwise they will be using the globally applied skin which is `WebSkin` by default in WebLaF. So let's try and style some small group of components to see how it works.
+As already mentioned before - you need to apply `StyleId` to your components to modify their styling in runtime, otherwise they will be using the globally applied skin which is `WebLightSkin` by default in WebLaF. So let's try and style some small group of components to see how it works.
 
 First of all, this is what we have by default:
 ```java
@@ -297,11 +300,11 @@ First of all we need to create our skin, let's make it in `ExampleSkin.xml` file
     <author>Mikle Garin</author>
 
     <!-- Including WebLaF default skin, will use its style as a base -->
-    <include nearClass="com.alee.skin.web.WebSkin">resources/skin.xml</include>
+    <include nearClass="com.alee.skin.light.WebLightSkin">resources/web-light-skin.xml</include>
 
 </skin>
 ```
-We are going to use default `WebSkin` as a base for our own skin as it would take a lot of time to create completely new skin from a scratch, so we simply include it here.
+We are going to use default `WebLightSkin` as a base for our own skin as it would take a lot of time to create completely new skin from a scratch, so we simply include it here.
 
 We don't have any custom styles in it yet though, we'll make one a bit later - let's make sure everything works first.
 
@@ -634,7 +637,7 @@ And here is how our complete skin look like now:
     <author>Mikle Garin</author>
 
     <!-- Including WebLaF default skin, will use its style as a base -->
-    <include nearClass="com.alee.skin.web.WebSkin">resources/skin.xml</include>
+    <include nearClass="com.alee.skin.light.WebLightSkin">resources/web-light-skin.xml</include>
 
     <!-- Our custom panel style -->
     <style type="panel" id="shadow">
@@ -682,7 +685,7 @@ We've done quite a few adjustments along the way and spent quite some time doing
 
 ### Skins in practice
 
-We already made a custom skin with a custom style for our panel, but it depends on `WebSkin`. So what if we want to create a dark variation? Well, we can start with creating another custom skin with dark style variation for our panel.
+We already made a custom skin with a custom style for our panel, but it depends on `WebLightSkin`. So what if we want to create a dark variation? Well, we can start with creating another custom skin with dark style variation for our panel.
 
 Let's create new `ExampleDarkSkin.xml`:
 ```xml
