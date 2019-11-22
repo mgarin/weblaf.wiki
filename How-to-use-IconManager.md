@@ -142,18 +142,25 @@ To replace any existing icon all you need to do is provide another one with the 
 
 For instance, here is a small example with `RuntimeIconSet` use and `DemoApplication`:
 ```java
+// Creating custom IconSet
 final IconSet iconSet = new RuntimeIconSet ( "my-custom-set" );
 
+// Adding replacement icon
 iconSet.addIcon ( new SvgIconSource (
         "github19",
         new UrlResource ( "https://github.com/mgarin/weblaf/raw/master/resources/firefox.svg" ),
-        new Dimension ( 19,19 )
+        new Dimension ( 19, 19 )
 ) );
 
-StyleManager.addExtensions ( new IconSetExtension ( "my-custom-icon-set", "weblaf.light.skin", iconSet ) );
+// Registering new IconSetExtension with our custom IconSet for default light skin
+StyleManager.addExtensions ( new IconSetExtension ( 
+        "my-custom-icon-set", 
+        "weblaf.light.skin", 
+        iconSet 
+) );
 ```
 
-`DemoApplication` uses icon with `github19` identifier which I am replacing (by placing this piece of code just before demo frame opens) and it forces `IconManager` to provide a different `Icon` for that particular use case in `DemoApplication`:
+`DemoApplication` uses icon with `github19` identifier which I am replacing and it forces `IconManager` to provide a different `Icon` for that particular use case in `DemoApplication`:
 
 ![Replaced icon](https://github.com/mgarin/weblaf/raw/master/resources/wiki/iconmanager/replaced-demo-icon.png)
 
