@@ -124,6 +124,9 @@ Practical examples of window decoration
 - [How to use HoverManager](./How-to-use-HoverManager)<br>
 `HoverManager` usage guide
 
+- How to use TaskManager<br>
+`TaskManager` usage guide
+
 - How to use HotkeyManager<br>
 `HotkeyManager` usage guide
 
