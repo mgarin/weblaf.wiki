@@ -1,5 +1,3 @@
-### Introduction
-
 Starting with v1.2.9 update WebLaF provides proper styling support for each Swing and extended WebLaF component. New styling system allows you to style any component within your application using predefined skins and styles or custom ones which you can easily define on your own.
 
 Styling system consists of three key elements:
