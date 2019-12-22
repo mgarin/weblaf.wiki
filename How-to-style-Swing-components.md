@@ -32,14 +32,22 @@ button.putClientProperty ( StyleId.STYLE_PROPERTY, StyleId.of ( "custom" ) );
 ```
 Note that will force you to use WebLaF imports which might not be acceptable in some cases. Though you can use references to `StyleId` instances you might store separately or references to default styles defined as static fields in `StyleId` class itself.
 
-There is also a "parent" option that can be specified in a similar way:
+There is also one more way to set `StyleId` into any `JComponent`:
+```java
+StyleId.of ( "custom" ).set ( jComponent );
+```
+This is the same as providing it in `Web`-component constructor or using it through client properties of `JComponent`.
+
+### Complex styles
+
+Since some styles are complex and contain their own child styles (for instance complex components like `JFileChooser`) there is a "parent" option that can be specified in a similar way:
 ```java
 final JPanel panel = new JPanel ();
 final JButton button = new JButton ();
 button.putClientProperty ( "styleId", "custom" );
 button.putClientProperty ( "parent", panel );
 ```
-This might be required if you are using a complex structure of styles instead of a flat list. Plain "parent" string can also be replaced with `StyleId.PARENT_STYLE_PROPERTY` reference here.
+This is required if you are using a complex structure of styles instead of a flat list. Plain "parent" string can also be replaced with `StyleId.PARENT_STYLE_PROPERTY` reference here.
 
 Another way of defining the same style is using `StyleId` directly:
 ```java
@@ -54,3 +62,11 @@ final JButton button = new JButton ();
 button.putClientProperty ( "styleId", ChildStyleId.of ( "custom" ).at ( panel ) );
 ```
 This utility class can be useful if you define `ChildStyleId` instance separately and provide parent in each specific case separately. As an example it is widely used in complex WebLaF components like file chooser or root pane - there are a lot of `ChildStyleId` instances defined in `StyleId` as static fields for default styles referencing convenience.
+
+And of course you can also use `StyleId.set ( JComponent )` method:
+```java
+ChildStyleId.of ( "custom" ).at ( panel ).set ( jComponent );
+```
+It doesn't matter which one you use as each of these approaches will have exactly the same result. 
+
+Reference-less approach based on simple `String`s, while less convenient, might be better for projects where you don't want to have any references to 3rd-party library classes.
