@@ -38,7 +38,7 @@ With future updates I am planning to split the library even more to allow a more
 
 Now that you know which modules you want to include in your project you can proceed to next step.
 
-### WebLaF dependency (Maven)
+### Including WebLaF in your project (Maven)
 
 In case you are working with a Maven project (or any other tool that supports Maven artifacts retrieval) - you might want to simply add dependency on the WebLaF modules you need:
 
@@ -91,7 +91,7 @@ Make sure to replace `x.x.x` with the version you want t use. Alternatively you 
 
 Also note that you don't need to include `weblaf-core` module dependency if you already have `weblaf-ui` or `weblaf-demo` since all required dependencies for the module you have included will be automatically resolved.
 
-### WebLaF dependency (binaries)
+### Including WebLaF in your project (binaries)
 
 First of all download binary versions of the modules you need:<br>
 https://github.com/mgarin/weblaf/releases<br>
