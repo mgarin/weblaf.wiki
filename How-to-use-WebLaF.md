@@ -38,23 +38,6 @@ With future updates I am planning to split the library even more to allow a more
 
 Now that you know which modules you want to include in your project you can proceed to next step.
 
-### Including WebLaF binaries (binaries)
-
-First of all download binary versions of the modules you need:<br>
-https://github.com/mgarin/weblaf/releases<br>
-
-**Important note:** Don't forget to download all of the dependencies necessary - they are mentioned in release notes of the particular update you're downloading binaries from.
-
-Now you will need to to include downloaded jars into your application's classpath:<br>
-[Including JAR in application's classpath](http://stackoverflow.com/questions/8084926/including-jar-files-in-class-path)
-
-If you are using any modern IDEs you might want to read one of these guides:<br>
-[Adding JAR to IntelliJ IDEA project classpath](http://stackoverflow.com/questions/16742085/adding-jar-files-to-intellijidea-classpath)<br>
-[Adding JAR to NetBeans project classpath](http://stackoverflow.com/questions/4879903/how-to-add-a-jar-in-netbeans)<br>
-[Adding JAR to Eclipse project classpath](http://www.wikihow.com/Add-JARs-to-Project-Build-Paths-in-Eclipse-(Java))
-
-These are just first relevant articles/answers i have found. You might want to look into your IDE's manual to read about all the specifics if the articles above weren't helpful.
-
 ### Including WebLaF binaries (Maven)
 
 In case you are working with a Maven project (or any other tool that supports Maven artifacts retrieval) - you might want to simply add dependency on the WebLaF modules you need:
@@ -107,6 +90,23 @@ In case you are working with a Maven project (or any other tool that supports Ma
 Make sure to replace `x.x.x` with the version you want t use. Alternatively you can specify `RELEASE` or `LATEST` instead of specific version number to always stay on the latest/release version.
 
 Also note that you don't need to include `weblaf-core` module dependency if you already have `weblaf-ui` or `weblaf-demo` since all required dependencies for the module you have included will be automatically resolved.
+
+### Including WebLaF binaries (binaries)
+
+First of all download binary versions of the modules you need:<br>
+https://github.com/mgarin/weblaf/releases<br>
+
+**Important note:** Don't forget to download all of the dependencies necessary - they are mentioned in release notes of the particular update you're downloading binaries from.
+
+Now you will need to to include downloaded jars into your application's classpath:<br>
+[Including JAR in application's classpath](http://stackoverflow.com/questions/8084926/including-jar-files-in-class-path)
+
+If you are using any modern IDEs you might want to read one of these guides:<br>
+[Adding JAR to IntelliJ IDEA project classpath](http://stackoverflow.com/questions/16742085/adding-jar-files-to-intellijidea-classpath)<br>
+[Adding JAR to NetBeans project classpath](http://stackoverflow.com/questions/4879903/how-to-add-a-jar-in-netbeans)<br>
+[Adding JAR to Eclipse project classpath](http://www.wikihow.com/Add-JARs-to-Project-Build-Paths-in-Eclipse-(Java))
+
+These are just first relevant articles/answers i have found. You might want to look into your IDE's manual to read about all the specifics if the articles above weren't helpful.
 
 ### Applying L&F
 
