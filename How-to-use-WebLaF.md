@@ -1,12 +1,12 @@
-### Modules
+### WebLaF modules
 
 Before starting with WebLaF - you need to understand which modules you will need for your project. Here is a small breakdown of currently available modules:
 
-- `core` - Contains some basic library features, not necessarily UI-related
-- `ui` - Contains all basic and extended UI components, skins and features
-- `plugin` - Contains `PluginManager` that provides simply plugin support for your application
-- `ninepatch-editor` - Contains `NinePatchEditor` application and all related resources
-- `demo` - Contains `DemoApplication` and all related resources
+- `core` - Contains all core library managers, interfaces and classes
+- `ui` - Contains all components, UIs, painters, skins, managers and everything related to them
+- `plugin` - Contains [`PluginManager`](https://github.com/mgarin/weblaf/wiki/How-to-use-PluginManager) that provides simple plugin support for your application
+- `ninepatch-editor` - Contains `NinePatchEditor` application and everything related to it
+- `demo` - Contains `DemoApplication` and everything relatd to it
 
 For running L&F and having access to all components and most features - you only need `core` and `ui` modules, other modules are optional.
 
@@ -22,7 +22,7 @@ With future updates I am planning to split the library even more to allow a more
 
 Now that you know which modules you want to include in your project you can proceed to next step.
 
-### Including binaries (direct)
+### Including WebLaF binaries (binaries)
 
 First of all download binary versions of the modules you need:<br>
 https://github.com/mgarin/weblaf/releases<br>
@@ -39,7 +39,7 @@ If you are using any modern IDEs you might want to read one of these guides:<br>
 
 These are just first relevant articles/answers i have found. You might want to look into your IDE's manual to read about all the specifics if the articles above weren't helpful.
 
-### Including binaries (Maven)
+### Including WebLaF binaries (Maven)
 
 In case you are working with a Maven project (or any other tool that supports Maven artifacts retrieval) - you might want to simply add dependency on the WebLaF modules you need:
 
@@ -48,7 +48,7 @@ In case you are working with a Maven project (or any other tool that supports Ma
 <dependency>
   <groupId>com.weblookandfeel</groupId>
   <artifactId>weblaf-ui</artifactId>
-  <version>1.2.9</version>
+  <version>x.x.x</version>
 </dependency>
 ```
 
@@ -57,7 +57,7 @@ In case you are working with a Maven project (or any other tool that supports Ma
 <dependency>
   <groupId>com.weblookandfeel</groupId>
   <artifactId>weblaf-ui</artifactId>
-  <version>1.2.9</version>
+  <version>x.x.x</version>
 </dependency>
 ```
 
@@ -66,7 +66,7 @@ In case you are working with a Maven project (or any other tool that supports Ma
 <dependency>
   <groupId>com.weblookandfeel</groupId>
   <artifactId>weblaf-plugin</artifactId>
-  <version>1.2.9</version>
+  <version>x.x.x</version>
 </dependency>
 ```
 
@@ -75,7 +75,7 @@ In case you are working with a Maven project (or any other tool that supports Ma
 <dependency>
   <groupId>com.weblookandfeel</groupId>
   <artifactId>weblaf-ninepatch-editor</artifactId>
-  <version>1.2.9</version>
+  <version>x.x.x</version>
 </dependency>
 ```
 
@@ -84,11 +84,11 @@ In case you are working with a Maven project (or any other tool that supports Ma
 <dependency>
   <groupId>com.weblookandfeel</groupId>
   <artifactId>weblaf-demo</artifactId>
-  <version>1.2.9</version>
+  <version>x.x.x</version>
 </dependency>
 ```
 
-You can also use `RELEASE` or `LATEST` version instead of specific number like shown in examples above.
+Make sure to replace `x.x.x` with the version you want t use. Alternatively you can specify `RELEASE` or `LATEST` instead of specific version number to always stay on the latest/release version.
 
 Also note that you don't need to include `core` dependency if you already have `ui` or `demo` since all required dependencies for the module you have included will be automatically resolved.
 
