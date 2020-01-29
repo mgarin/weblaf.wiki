@@ -75,11 +75,11 @@ Normally you would need to create a custom `RootPaneUI` implementation, provide 
 
 Let's try adding some basic frame styling instead of the default one:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
     <!-- Extension information -->
     <id>my.extension</id>
-    <extends>weblaf.web.skin</extends>
+    <extends>weblaf.light.skin</extends>
 
     <!-- Decorated frame -->
     <style type="rootpane" id="dark" extends="frame-decorated">
@@ -107,7 +107,9 @@ public class SimpleDecoration
         WebLookAndFeel.install ();
 
         // Installing our extension for default skin
-        StyleManager.addExtensions ( new XmlSkinExtension ( SimpleDecoration.class, "SimpleExtension.xml" ) );
+        StyleManager.addExtensions ( new XmlSkinExtension ( 
+                new ClassResource ( SimpleDecoration.class, "SimpleExtension.xml" ) 
+        ) );
 
         // Creating decorated frame
         final WebFrame frame = new WebFrame ( StyleId.of ( "dark" ), "Dark frame" );
@@ -126,7 +128,7 @@ Let's have a look at the result:
 
 Not too bad, but we still have title and buttons from the light skin. Let's switch our extension to the dark skin:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
     <!-- Extension information -->
     <id>my.extension</id>
@@ -138,7 +140,7 @@ Not too bad, but we still have title and buttons from the light skin. Let's swit
 ```
 And ask our application to use dark skin by default:
 ```java
-WebLookAndFeel.install ( DarkSkin.class );
+WebLookAndFeel.install ( WebDarkSkin.class );
 ```
 And have a look at the frame again:
 
@@ -156,7 +158,7 @@ And the result can be observed right away:
 
 Through the style you can also gain access to the decoration elements:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
     <!-- Extension information -->
     <id>my.extension</id>
@@ -227,7 +229,7 @@ This should be replacing `close` style from above and the result will be:
 
 You can also combine both style overrides:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
     <!-- Extension information -->
     <id>my.extension</id>
@@ -299,10 +301,12 @@ public class SimpleDecoration
     public static void main ( final String[] args )
     {
         // Installing L&F
-        WebLookAndFeel.install ( DarkSkin.class );
+        WebLookAndFeel.install ( WebDarkSkin.class );
 
         // Installing our extension for default skin
-        StyleManager.addExtensions ( new XmlSkinExtension ( SimpleDecoration.class, "SimpleExtension.xml" ) );
+        StyleManager.addExtensions ( new XmlSkinExtension (
+                new ClassResource ( SimpleDecoration.class, "SimpleExtension.xml" )
+        ) );
 
         // Creating decorated frame
         final WebFrame frame = new WebFrame ( StyleId.of ( "dark" ), "Authorize" );
@@ -324,7 +328,7 @@ public class SimpleDecoration
 ```
 And also add a few styles and improvements:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
     <!-- Extension information -->
     <id>my.extension</id>
@@ -414,7 +418,9 @@ public class GalaxyBackground<E extends JComponent, D extends IDecoration<E, D>,
     /**
      * Custom background image.
      */
-    public static final ImageIcon bg = ImageUtils.getImageIcon ( GalaxyBackground.class.getResource ( "background.gif" ) );
+    public static final ImageIcon bg = ImageUtils.loadImageIcon (
+            new ClassResource ( GalaxyBackground.class, "background.gif" )
+    );
 
     @Override
     public void paint ( final Graphics2D g2d, final Rectangle bounds, final E c, final D d, final Shape shape )
@@ -468,8 +474,10 @@ public class MyFrame extends WebFrame
         XmlUtils.processAnnotations ( GalaxyBackground.class );
         
         // Initializing L&F
-        WebLookAndFeel.install ( DarkSkin.class );
-        StyleManager.addExtensions ( new XmlSkinExtension ( MyFrame.class, "MyExtension.xml" ) );
+        WebLookAndFeel.install ( WebDarkSkin.class );
+        StyleManager.addExtensions ( new XmlSkinExtension (
+                new ClassResource ( MyFrame.class, "MyExtension.xml" )
+        ) );
 
         // Starting application
         final MyFrame app = new MyFrame ();
@@ -481,7 +489,7 @@ Note that the size of frame shouldn't be larger than background image size, othe
 
 And last but not least - custom frame style put into dark skin extension:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
     <!-- Extension information -->
     <id>my.extension</id>
