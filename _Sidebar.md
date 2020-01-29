@@ -5,7 +5,7 @@
 
 **Sources**
 
-- [View](https://github.com/mgarin/weblaf)
+- [GitHub](https://github.com/mgarin/weblaf)
 - [Git](https://github.com/mgarin/weblaf.git)
 - [Zip](https://github.com/mgarin/weblaf/archive/master.zip)
 
