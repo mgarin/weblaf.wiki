@@ -1,6 +1,5 @@
-Available since: **[WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)**<br>
-Required Java version: **Java 6 update 30 or any later**<br>
-Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
+Available since **[WebLaF v1.17 release](https://github.com/mgarin/weblaf/releases/tag/v1.17)**, updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)** module and **Java 6 update 30** or any later to run
 
 ***
 
@@ -35,32 +34,44 @@ This is the heart of the `WebAsyncTree` - this interface provide methods which y
 List of `AsyncTreeDataProvider` available methods:<br>
 (E is a simple AsyncUniqueNode type reference here)
 
-`public E getRoot ()`<br>
-Returns asynchronous tree root node.<br>
-This request uses the EDT and should be processed quickly.
+`@NotNull public String getThreadGroupId ()`<br>
+Returns identifier of a `ThreadGroup` registered within `TaskManager`.<br>
+It is used by `AsyncTreeModel` to perform asynchronous nodes loading.
 
-`public void loadChilds ( E node, ChildsListener<E> listener )`<br>
-Performs child nodes loading for specified tree node.<br>
-This request uses a separate thread and will not block UI.<br>
-After childs are loaded listener's `childsLoadCompleted` method should be called.<br>
-If childs load failed listener's `childsLoadFailed' method should be called instead.
+`@NotNull public N getRoot ()`<br>
+Returns root `AsyncUniqueNode`.<br>
+This operation is always performed on EDT and should not take excessive amounts of time.<br>
+Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-`public Comparator<E> getChildsComparator ( E node )`<br>
-You can return custom comparator for the specified node here.<br>
-Or simply return null to disable node childs sorting.
+`public void loadChildren ( @NotNull N parent, @NotNull NodesLoadCallback<N> listener )`<br>
+Starts loading child `AsyncUniqueNode`s for the specified parent `AsyncUniqueNode`.<br>
+When children loading is finished or failed you must inform the `NodesLoadCallback` about result.<br>
+This operation is executed outside of EDT and can take as much time as it needs to complete.
 
-`public Filter<E> getChildsFilter ( E node )`<br>
-You can return custom filer for the specified node here.<br>
-Or simply return null to disable node childs filtering.
+`public boolean isLeaf ( @NotNull N node )`<br>
+Returns whether or not specified `AsyncUniqueNode` doesn't have any children.<br>
+If you are not sure if the node is leaf or not - simply return false, that will allow the tree to expand this node.<br>
+This method is created to avoid meaningless children requests for nodes which you are sure will never have children.<br>
+This operation is always performed on EDT and should not take excessive amounts of time.<br>
+Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-`public boolean isLeaf ( E node )`<br>
-Returns whether the specified node is leaf (doesn't have any childs) or not.<br>
-This request uses the EDT and should be processed quickly.<br>
-If you cannot be sure whether the node is leaf or not - simply return `false`, that will allow the tree to expand this node on request. It is not recommended to perform any requests that could hang for a while here as it will hang the UI as well.
+`@Nullable public Filter<N> getChildrenFilter ( @NotNull N parent, @NotNull List<N> children )`<br>
+Returns `Filter` that will be used for the specified `AsyncUniqueNode` children.<br>
+Specific `List` of child `AsyncUniqueNode`s is given for every separate filter operation.<br>
+No filtering applied to children in case `null` is returned.<br>
+This operation is always performed on EDT and should not take excessive amounts of time.<br>
+Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-Basically `getRoot` and `loadChilds` methods are sufficient to provide tree data.
+`@Nullable public Comparator<N> getChildrenComparator ( @NotNull N parent, @NotNull List<N> children )`<br>
+Returns `Comparator` that will be used for the specified `AsyncUniqueNode` children.<br>
+Specific `List` of child `AsyncUniqueNode`s is given for every separate comparison operation.<br>
+No sorting applied to children in case `null` is returned.<br>
+This operation is always performed on EDT and should not take excessive amounts of time.<br>
+Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-By the way, you can find this interface implementation examples here: [Sample tree] (https://github.com/mgarin/weblaf/blob/master/src/com/alee/extended/tree/sample/SampleDataProvider.java) and [Files tree](https://github.com/mgarin/weblaf/blob/master/src/com/alee/extended/tree/FileTreeDataProvider.java)
+In case you are extending `AbstractAsyncTreeDataProvider` - implementing `getThreadGroupId ()`, `getRoot ()` and `loadChildren ( ... )` methods is sufficient. 
+
+You can check example data providers based on `AbstractAsyncTreeDataProvider` here: [Sample tree] (https://github.com/mgarin/weblaf/blob/master/modules/demo/src/com/alee/demo/content/data/tree/model/SampleAsyncDataProvider.java) and [Files tree](https://github.com/mgarin/weblaf/blob/master/modules/ui/src/com/alee/extended/tree/FileTreeDataProvider.java)
 
 ***
 
@@ -71,25 +82,19 @@ And don't panic! There is a lot of comments in the code below, but the code itse
 
 First of all, let's make a custom node for your new tree:
 ```java
-import com.alee.extended.tree.AsyncUniqueNode;
-
-/**
- * Sample node.
- *
- * @author Mikle Garin
- */
-
 public class SampleNode extends AsyncUniqueNode
 {
     /**
      * Node name to display.
      */
-    private String name;
+    @NotNull
+    protected String name;
 
     /**
      * Node type.
      */
-    private SampleNodeType type;
+    @NotNull
+    protected SampleNodeType type;
 
     /**
      * Constructs sample node.
@@ -97,7 +102,7 @@ public class SampleNode extends AsyncUniqueNode
      * @param name node name
      * @param type node type
      */
-    public SampleNode ( String name, SampleNodeType type )
+    public SampleNode ( @NotNull final String name, @NotNull final SampleNodeType type )
     {
         super ();
         this.name = name;
@@ -109,6 +114,7 @@ public class SampleNode extends AsyncUniqueNode
      *
      * @return node name
      */
+    @NotNull
     public String getName ()
     {
         return name;
@@ -119,7 +125,7 @@ public class SampleNode extends AsyncUniqueNode
      *
      * @param name new node name
      */
-    public void setName ( String name )
+    public void setName ( @NotNull final String name )
     {
         this.name = name;
     }
@@ -129,6 +135,7 @@ public class SampleNode extends AsyncUniqueNode
      *
      * @return node type
      */
+    @NotNull
     public SampleNodeType getType ()
     {
         return type;
@@ -139,19 +146,33 @@ public class SampleNode extends AsyncUniqueNode
      *
      * @param type new node type
      */
-    public void setType ( SampleNodeType type )
+    public void setType ( @NotNull final SampleNodeType type )
     {
         this.type = type;
+    }
+
+    @Nullable
+    @Override
+    public Icon getNodeIcon ( @NotNull final TreeNodeParameters parameters )
+    {
+        final Icon icon;
+        if ( parameters.tree ().getModel ().getRoot () == this )
+        {
+            icon = parameters.isExpanded () ? Icons.rootOpen : Icons.root;
+        }
+        else if ( !parameters.isLeaf () )
+        {
+            icon = parameters.isExpanded () ? Icons.folderOpen : Icons.folder;
+        }
+        else
+        {
+            icon = Icons.leaf;
+        }
+        return icon;
     }
 }
 ```
 ```java
-/**
- * Sample node types enumeration.
- *
- * @author Mikle Garin
- */
-
 public enum SampleNodeType
 {
     /**
@@ -171,41 +192,26 @@ public enum SampleNodeType
 }
 ```
 
-Now let's create an AsyncTreeDataProvider for your tree:
+Now let's create an `AsyncTreeDataProvider` for your tree:
 ```java
-import com.alee.extended.tree.AbstractTreeDataProvider;
-import com.alee.extended.tree.ChildsListener;
-import com.alee.utils.CollectionUtils;
-import com.alee.utils.MathUtils;
-import com.alee.utils.ThreadUtils;
-
-/**
- * Sample asynchronous tree data provider.
- *
- * @author Mikle Garin
- */
-
-public class SampleDataProvider extends AbstractTreeDataProvider<SampleNode>
+public class SampleDataProvider extends AbstractAsyncTreeDataProvider<SampleNode>
 {
-    /**
-     * Returns asynchronous tree sample root node.
-     *
-     * @return root node
-     */
+    @NotNull
+    @Override
+    public String getThreadGroupId ()
+    {
+        return TaskManager.REMOTE_REQUEST;
+    }
+
+    @NotNull
     @Override
     public SampleNode getRoot ()
     {
         return new SampleNode ( "Root", SampleNodeType.root );
     }
 
-    /**
-     * Returns sample child nodes for specified asynchronous tree node.
-     *
-     * @param parent   childs parent node
-     * @param listener childs loading progress listener
-     */
     @Override
-    public void loadChilds ( final SampleNode parent, final ChildsListener<SampleNode> listener )
+    public void loadChildren ( @NotNull final SampleNode parent, @NotNull final NodesLoadCallback<SampleNode> listener )
     {
         // Sample loading delay to see the loader in progress
         ThreadUtils.sleepSafely ( MathUtils.random ( 100, 2000 ) );
@@ -213,7 +219,7 @@ public class SampleDataProvider extends AbstractTreeDataProvider<SampleNode>
         if ( parent.getName ().toLowerCase ().contains ( "fail" ) )
         {
             // Sample load fail
-            listener.childsLoadFailed ( new RuntimeException ( "Sample exception cause" ) );
+            listener.failed ( new RuntimeException ( "Sample exception cause" ) );
         }
         else
         {
@@ -227,7 +233,7 @@ public class SampleDataProvider extends AbstractTreeDataProvider<SampleNode>
                     final SampleNode folder2 = new SampleNode ( "Folder 2", SampleNodeType.folder );
                     final SampleNode folder3 = new SampleNode ( "Folder 3", SampleNodeType.folder );
                     final SampleNode folder4 = new SampleNode ( "Fail folder", SampleNodeType.folder );
-                    listener.childsLoadCompleted ( CollectionUtils.copy ( folder1, folder2, folder3, folder4 ) );
+                    listener.completed ( CollectionUtils.asList ( folder1, folder2, folder3, folder4 ) );
                     break;
                 }
                 case folder:
@@ -236,7 +242,7 @@ public class SampleDataProvider extends AbstractTreeDataProvider<SampleNode>
                     final SampleNode leaf1 = new SampleNode ( "Leaf 1", SampleNodeType.leaf );
                     final SampleNode leaf2 = new SampleNode ( "Leaf 2", SampleNodeType.leaf );
                     final SampleNode leaf3 = new SampleNode ( "Leaf 3", SampleNodeType.leaf );
-                    listener.childsLoadCompleted ( CollectionUtils.copy ( leaf1, leaf2, leaf3 ) );
+                    listener.completed ( CollectionUtils.asList ( leaf1, leaf2, leaf3 ) );
                     break;
                 }
             }
@@ -251,117 +257,37 @@ public class SampleDataProvider extends AbstractTreeDataProvider<SampleNode>
      * @return true if the specified node is leaf, false otherwise
      */
     @Override
-    public boolean isLeaf ( final SampleNode node )
+    public boolean isLeaf ( @NotNull final SampleNode node )
     {
         return node.getType ().equals ( SampleNodeType.leaf );
     }
 }
 ```
+This example uses predefined `TaskManager.REMOTE_REQUEST` as `TaskGroup` identifier, but you can use your own one if you have any custom `TaskGroup`s registered in `TaskManager`.
 
-I did not mention it before, but you might have to change tree cell renderer and editor to fit your data. There is nothing special about it, simply extend `WebAsyncTreeCellRenderer` and `WebTreeCellEditor` and change whatever you need to. Just don't forget to use the custom loader icon from the `AsyncUniqueNode` in the renderer if you want the tree to display nodes busy state properly:
+Also, I didn't mention it before, but you might have to change tree cell renderer and editor to fit your data. There is nothing special about it, simply extend `WebTreeCellRenderer` and `WebTreeCellEditor` and change whatever you need to. Just remember that when you use `AsyncUniqueNode`s - node `Icon` will always come from the node implementation by default.
+
+Here is a sample `WebTreeCellRenderer` extension that uses our `SampleNode` type and provides a custom display text:
 ```java
-import com.alee.extended.tree.WebAsyncTreeCellRenderer;
-import com.alee.laf.tree.WebTreeElement;
-import com.alee.laf.tree.WebTreeUI;
-
-import javax.swing.*;
-
-/**
- * Sample asynchronous tree cell renderer.
- *
- * @author Mikle Garin
- */
-
-public class SampleTreeCellRenderer extends WebAsyncTreeCellRenderer
+public class SampleTreeCellRenderer extends WebTreeCellRenderer<SampleNode, WebAsyncTree<SampleNode>, TreeNodeParameters<SampleNode, WebAsyncTree<SampleNode>>>
 {
-    /**
-     * Returns custom tree cell renderer component
-     *
-     * @param tree       tree
-     * @param value      cell value
-     * @param isSelected whether cell is selected or not
-     * @param expanded   whether cell is expanded or not
-     * @param leaf       whether cell is leaf or not
-     * @param row        cell row number
-     * @param hasFocus   whether cell has focusor not
-     * @return renderer component
-     */
     @Override
-    public WebTreeElement getTreeCellRendererComponent ( final JTree tree, final Object value, final boolean isSelected,
-                                                         final boolean expanded, final boolean leaf, final int row, final boolean hasFocus )
+    @Nullable
+    protected String textForValue ( @NotNull final TreeNodeParameters<SampleNode, WebAsyncTree<SampleNode>> parameters )
     {
-        super.getTreeCellRendererComponent ( tree, value, isSelected, expanded, leaf, row, hasFocus );
-
-        if ( value instanceof SampleNode )
-        {
-            final SampleNode node = ( SampleNode ) value;
-
-            // Node icon
-            if ( !node.isLoading () )
-            {
-                // Type icon
-                final ImageIcon icon;
-                switch ( node.getType () )
-                {
-                    case root:
-                    {
-                        icon = WebTreeUI.ROOT_ICON;
-                        break;
-                    }
-                    case folder:
-                    {
-                        icon = expanded ? WebTreeUI.OPEN_ICON : WebTreeUI.CLOSED_ICON;
-                        break;
-                    }
-                    case leaf:
-                    {
-                        icon = WebTreeUI.LEAF_ICON;
-                        break;
-                    }
-                    default:
-                    {
-                        icon = null;
-                        break;
-                    }
-                }
-                setIcon ( node.isFailed () ? getFailedStateIcon ( icon ) : icon );
-            }
-
-            // Node text
-            setText ( node.getName () );
-        }
-
-        return this;
+        return parameters.node ().getName ();
     }
 }
 ```
+
+And a custom editor for our nodes:
 ```java
-import com.alee.laf.text.WebTextField;
-import com.alee.laf.tree.WebTreeCellEditor;
-
-import javax.swing.*;
-import java.awt.*;
-
-/**
- * Sample tree cell editor.
- *
- * @author Mikle Garin
- */
-
 public class SampleTreeCellEditor extends WebTreeCellEditor
 {
     /**
      * Last edited node.
      */
     protected SampleNode sampleNode;
-
-    /**
-     * Constructs sample tree cell editor.
-     */
-    public SampleTreeCellEditor ()
-    {
-        super ();
-    }
 
     /**
      * Returns custom tree cell editor component.
@@ -400,45 +326,38 @@ public class SampleTreeCellEditor extends WebTreeCellEditor
 
 Now you are ready to create a working asynchronous tree:
 ```java
-import com.alee.extended.tree.WebAsyncTree;
-import com.alee.extended.tree.sample.SampleDataProvider;
-import com.alee.extended.tree.sample.SampleNode;
-import com.alee.extended.tree.sample.SampleTreeCellEditor;
-import com.alee.extended.tree.sample.SampleTreeCellRenderer;
-import com.alee.extended.window.TestFrame;
-import com.alee.laf.WebLookAndFeel;
-import com.alee.laf.scroll.WebScrollPane;
-
-/**
- * @author Mikle Garin
- */
-
 public class AsyncTreeExample
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
+        SwingUtilities.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
 
-        // Create data provider
-        final SampleDataProvider dataProvider = new SampleDataProvider ();
+                // Create data provider
+                final SampleDataProvider dataProvider = new SampleDataProvider ();
 
-        // Create a tree based on your data provider
-        final WebAsyncTree<SampleNode> asyncTree = new WebAsyncTree<SampleNode> ( dataProvider );
-        asyncTree.setVisibleRowCount ( 8 );
-        asyncTree.setEditable ( true );
+                // Create a tree based on your data provider
+                final WebAsyncTree<SampleNode> asyncTree = new WebAsyncTree<SampleNode> ( dataProvider );
+                asyncTree.setVisibleRowCount ( 8 );
+                asyncTree.setEditable ( true );
 
-        // Setup cell renderer and editor
-        asyncTree.setCellRenderer ( new SampleTreeCellRenderer () );
-        asyncTree.setCellEditor ( new SampleTreeCellEditor () );
+                // Setup cell renderer and editor
+                asyncTree.setCellRenderer ( new SampleTreeCellRenderer () );
+                asyncTree.setCellEditor ( new SampleTreeCellEditor () );
 
-        // Show an example frame
-        TestFrame.show ( new WebScrollPane ( asyncTree, false ) );
+                // Show an example frame
+                TestFrame.show ( new WebScrollPane ( StyleId.scrollpaneTransparentHovering, asyncTree ) );
+            }
+        } );
     }
 }
 ```
 
 Here is what you will see after running this small app:<br>
-![Example](http://s7.hostingkartinok.com/uploads/images/2014/03/76cb024cf578b30f23873feb9ca8d74d.png)
+![Example](https://s8.hostingkartinok.com/uploads/images/2020/01/2b10c4183b86fb96d487901de21d9a50.png)
 
-Clean and simple, isn't it? :)
-This example could also be found in library.
+This is just a basic example of using `WebAsyncTree` though, you are free to modify the tree, provider, model, renderer and editor to make it look and work the way you need it to.
