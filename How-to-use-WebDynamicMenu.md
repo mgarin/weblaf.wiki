@@ -1,7 +1,6 @@
-Available since: **[WebLaF v1.28 release](https://github.com/mgarin/weblaf/releases/tag/v1.28)**<br>
-Required Java version: **Java 6 update 30 or any later**<br>
-Additional requirements: system windows transparency support<br>
-Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
+Available since **[WebLaF v1.28 release](https://github.com/mgarin/weblaf/releases/tag/v1.28)**, updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)** module and **Java 6 update 30** or any later to run<br>
+It also requires **native translucent `Window` support**, you can [read about it here](https://docs.oracle.com/javase/tutorial/uiswing/misc/trans_shaped_windows.html)
 
 ***
 
@@ -157,8 +156,15 @@ public class DynamicMenuExample extends WebFrame
 
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
-        new DynamicMenuExample ();
+        SwingUtilities.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
+                new DynamicMenuExample ();
+            }
+        } );
     }
 }
 ```
