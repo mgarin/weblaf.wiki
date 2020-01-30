@@ -38,22 +38,29 @@ public class SimplePopup
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
-
-        final WebPopup popup = new WebPopup ();
-        popup.add ( new WebLabel ( "Sample content", WebLabel.CENTER ) );
-
-        final WebButton button = new WebButton ( "Show popup" );
-        button.addActionListener ( new ActionListener ()
+        SwingUtilities.invokeLater ( new Runnable ()
         {
             @Override
-            public void actionPerformed ( final ActionEvent e )
+            public void run ()
             {
-                popup.showPopup ( button, 0, button.getHeight () );
+                WebLookAndFeel.install ();
+
+                final WebPopup popup = new WebPopup ();
+                popup.add ( new WebLabel ( "Sample content", WebLabel.CENTER ) );
+
+                final WebButton button = new WebButton ( "Show popup" );
+                button.addActionListener ( new ActionListener ()
+                {
+                    @Override
+                    public void actionPerformed ( final ActionEvent e )
+                    {
+                        popup.showPopup ( button, 0, button.getHeight () );
+                    }
+                } );
+
+                TestFrame.show ( button, 150 );
             }
         } );
-
-        TestFrame.show ( button, 150 );
     }
 }
 ```
@@ -124,29 +131,36 @@ public class StyledPopup
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
-        StyleManager.addExtensions ( new XmlSkinExtension ( 
-                new ClassResource ( StyledPopup.class, "extension.xml" ) 
-        ) );
-
-        final WebPopup popup = new WebPopup ( StyleId.of ( "styled" ) );
-        popup.setFollowInvoker ( true );
-        popup.add ( new WebLabel ( "Sample content", WebLabel.CENTER ) );
-        popup.setPreferredSize ( 150, 100 );
-
-        final WebButton button = new WebButton ( "Show popup" );
-        button.addActionListener ( new ActionListener ()
+        SwingUtilities.invokeLater ( new Runnable ()
         {
             @Override
-            public void actionPerformed ( final ActionEvent e )
+            public void run ()
             {
-                final int x = button.getWidth () / 2 - popup.getPreferredSize ().width / 2;
-                final int y = button.getHeight ();
-                popup.showPopup ( button, x, y );
+                WebLookAndFeel.install ();
+                StyleManager.addExtensions ( new XmlSkinExtension (
+                        new ClassResource ( StyledPopup.class, "extension.xml" )
+                ) );
+
+                final WebPopup popup = new WebPopup ( StyleId.of ( "styled" ) );
+                popup.setFollowInvoker ( true );
+                popup.add ( new WebLabel ( "Sample content", WebLabel.CENTER ) );
+                popup.setPreferredSize ( 150, 100 );
+
+                final WebButton button = new WebButton ( "Show popup" );
+                button.addActionListener ( new ActionListener ()
+                {
+                    @Override
+                    public void actionPerformed ( final ActionEvent e )
+                    {
+                        final int x = button.getWidth () / 2 - popup.getPreferredSize ().width / 2;
+                        final int y = button.getHeight ();
+                        popup.showPopup ( button, x, y );
+                    }
+                } );
+
+                TestFrame.show ( button, 150 );
             }
         } );
-
-        TestFrame.show ( button, 150 );
     }
 }
 ```
