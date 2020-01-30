@@ -71,7 +71,7 @@ Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispat
 
 In case you are extending `AbstractAsyncTreeDataProvider` - implementing `getThreadGroupId ()`, `getRoot ()` and `loadChildren ( ... )` methods is sufficient. 
 
-You can check example data providers based on `AbstractAsyncTreeDataProvider` here: [Sample tree] (https://github.com/mgarin/weblaf/blob/master/modules/demo/src/com/alee/demo/content/data/tree/model/SampleAsyncDataProvider.java) and [Files tree](https://github.com/mgarin/weblaf/blob/master/modules/ui/src/com/alee/extended/tree/FileTreeDataProvider.java)
+You can check example data providers based on `AbstractAsyncTreeDataProvider` here: [Sample tree](https://github.com/mgarin/weblaf/blob/master/modules/demo/src/com/alee/demo/content/data/tree/model/SampleAsyncDataProvider.java) and [Files tree](https://github.com/mgarin/weblaf/blob/master/modules/ui/src/com/alee/extended/tree/FileTreeDataProvider.java)
 
 ***
 
