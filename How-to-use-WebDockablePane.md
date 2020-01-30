@@ -250,6 +250,7 @@ I personally always suggest the second option when it is possible as it is desig
 You can follow a simple rule - if component offers tools to configure its own preferred size - use them, if not - consider using some layout that might fit component into bounds you want it to take. If neither of those two options work for your specific case then you can actually use preferred size as your last resort.
 
 Let's have a look at this code example:
+
 ```java
 public class SampleDockablePane
 {
@@ -299,10 +300,12 @@ public class SampleDockablePane
 }
 ```
 
-This is what you will see if you launch it:<br>
+This is what you will see if you launch it:
+
 ![Dockable example](https://s8.hostingkartinok.com/uploads/images/2020/01/3e04b7b2c2d2c908848959fad72a2644.png)
 
-Seems good so far? Yes, but only until we will start dragging our frames around:<br>
+Seems good so far? Yes, but only until we will start dragging our frames around:
+
 ![Dockable example](https://s8.hostingkartinok.com/uploads/images/2020/01/3a9ca80c2ce888469c9289f5535ac8e8.png)
 
 Label frame is still fine thanks to the title width, but two other frames got really weird sizes after drag. Why did that happen? Well, because they actually have those preferred heights. We only modified their preferred widths and left heights untouched in the code. Of course we can specify widths as well, but I would rather work a bit more with each frame to make give out preferred size I want.
