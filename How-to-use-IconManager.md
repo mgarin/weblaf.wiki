@@ -1,7 +1,5 @@
-Available since **[WebLaF v1.2.11 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.11)**<br>
-Updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
-Found in **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)** module<br>
-Requires **Java 6 update 30** or any later to run
+Available since **[WebLaF v1.2.11 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.11)**, updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)** module and **Java 6 update 30** or any later to run
 
 ***
 
