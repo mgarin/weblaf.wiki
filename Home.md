@@ -156,7 +156,7 @@ Practical examples of window decoration
 - [How to use Menu Generators](./How-to-use-Menu-Generators)<br>
 Menu generators usage guide
 
-- How to Use Clone<br>
+- [How to Use Clone](./How-to-use-Clone)<br>
 `Clone` utility usage guide
 
 - [How to Use Merge](./How-to-use-Merge)<br>
