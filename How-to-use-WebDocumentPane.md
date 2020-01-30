@@ -1,14 +1,11 @@
-Available since: **[WebLaF v1.28 release](https://github.com/mgarin/weblaf/releases/tag/v1.28)**<br>
-Required Java version: **Java 6 update 30 or any later**<br>
-Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
+Available since **[WebLaF v1.28 release](https://github.com/mgarin/weblaf/releases/tag/v1.28)**, updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)** module and **Java 6 update 30** or any later to run
 
 ***
 
 ### What is it for?
 
-Document pane (or `WebDocumentPane`) is a set of combined tabbed panes built upon custom document data provided into `WebDocumentPane`. Under custom document data you should understand `DocumentData` class or any extending class. 
-
-All documents added into `WebDocumentPane` will have their own `DocumentData` instance represing the document and will also be assigned to one of existing tabbed panes.
+`WebDocumentPane` is a complex component that is based on multiple `WebTabbedPane` and `WebSplitPane` components which are created and managed based on provided `DocumentData`s (or any extensions of `DocumentData`). Each `DocumentData` provided into `WebDocumentPane` will be represented by a single tab in one of `WebTabbedPane`s currently used by `WebDocumentPane`. Depending on `WebDocumentPane` settings user might be able to rearrange or close tabs at will.
 
 ***
 
@@ -17,11 +14,11 @@ All documents added into `WebDocumentPane` will have their own `DocumentData` in
 There are just a few objects used within `WebDocumentPane` you might want to be familiar with:
 
 - `DocumentData` - custom document data
-- `PaneData` - object referring existing tabbed pane and containing a list of documents opened inside
-- `SplitData` - object referring existing split pane
+- `PaneData` - object referring existing `WebTabbedPane` and containing a list of documents opened inside
+- `SplitData` - object referring existing `WebSplitPane` and containing left and right `StructureData` elements
 - `StructureData` - abstract interface implemented by `PaneData` and `SplitData`
 
-`WebDocumentPane` uses those objects to build a tree-like components structure which gets deeper with more splits added. 
+`WebDocumentPane` uses those objects to build a tree-like components structure internally. 
 
 ##### DocumentData
 
@@ -30,15 +27,12 @@ There are just a few objects used within `WebDocumentPane` you might want to be 
 - `id` - this is what simple tabbed pane lacking in most of times
 - `icon` - icon which set directly onto the document tab
 - `title` - document title or [language key](https://github.com/mgarin/weblaf/wiki/How-to-use-LanguageManager) which is set directly onto the document tab
+- `foreground` - custom document tab foreground
 - `background` - custom document tab and tab content background
-- `closeable` - whether this document tab can be closed or not
+- `closable` - whether this document tab can be closed or not
 - `component` - document tab content
 
-Since `WebDocumentPane` signature looks like this:
-```java
-public class WebDocumentPane<T extends DocumentData>
-````
-you can use your own data class build upon `DocumentData` easily since all `WebDocumentPane`, `PaneData` and `SplitData` methods will honor your custom data type. This approach is generally similar to tree nodes.
+Since `WebDocumentPane`, `PaneData` and `SplitData` classes have `DocumentData` generic - you can use your custom `DocumentData` type. That can be useful for providing additional settings you want to store within each `DocumentData`.
 
 ##### PaneData
 
@@ -71,23 +65,32 @@ public class DocumentPaneTest
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
+        SwingUtilities.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
 
-        final WebDocumentPane pane = new WebDocumentPane ();
+                final WebDocumentPane pane = new WebDocumentPane ();
 
-        final ImageIcon icon = WebLookAndFeel.getIcon ( 16 );
-        pane.openDocument ( new DocumentData ( "some.doc", icon, "Test1", Color.WHITE, new WebLabel () ) );
-        pane.openDocument ( new DocumentData ( "other.doc", icon, "Test2", null, new WebLabel () ) );
-        pane.openDocument ( new DocumentData ( "total.doc", icon, "Test3", null, new WebLabel () ) );
-        pane.openDocument ( new DocumentData ( "less.doc", icon, "Test4", null, new WebLabel () ) );
+                final ImageIcon icon = WebLookAndFeel.getIcon ( 16 );
+                pane.openDocument ( new DocumentData ( "some.doc", icon, "Test1", Color.WHITE, new WebLabel () ) );
+                pane.openDocument ( new DocumentData ( "other.doc", icon, "Test2", null, new WebLabel () ) );
+                pane.openDocument ( new DocumentData ( "total.doc", icon, "Test3", null, new WebLabel () ) );
+                pane.openDocument ( new DocumentData ( "less.doc", icon, "Test4", null, new WebLabel () ) );
 
-        pane.setPreferredSize ( new Dimension ( 500, 400 ) );
-        TestFrame.show ( pane );
+                pane.setPreferredSize ( new Dimension ( 500, 400 ) );
+                TestFrame.show ( pane );
+            }
+        } );
     }
 }
 ```
-And the result:<br>
-![WebDocumentPane](http://s7.hostingkartinok.com/uploads/images/2014/06/3013f09ca9f09bc3766d94c87dd44cd3.png)
+
+And the result:
+
+![WebDocumentPane](https://s8.hostingkartinok.com/uploads/images/2020/01/864d6248dfcc52c38a7afaec2e7645f1.png)
 
 `WebDocumentPane` behavior can be easily modified to fit your needs, here are some of the base settings:
 ```java
@@ -110,7 +113,7 @@ You can also customize tabbed panes:
 pane.setTabbedPaneCustomizer ( new Customizer<WebTabbedPane> ()
 {
     @Override
-    public void customize ( final WebTabbedPane tabbedPane )
+    public void customize ( @NotNull final WebTabbedPane tabbedPane )
     {
         // Customize it here
     }
@@ -140,6 +143,12 @@ pane.addDocumentListener ( new DocumentListener ()
     {
         // Document opened
     }
+    
+    @Override
+    public void selected ( final DocumentData document, final PaneData pane, final int index )
+    {
+        // Document selected
+    }
 
     @Override
     public boolean closing ( final DocumentData document, final PaneData pane, final int index )
@@ -158,7 +167,7 @@ pane.addDocumentListener ( new DocumentListener ()
 
 ***
 
-### Save/restore state [ since v1.2.9 ]
+### Save/restore state
 
 There are several options to save/restore `WebDocumentPane` state. Under state I mean opened documents position inside the `WebDocumentPane` components structure and some other visual settings.
 
@@ -180,17 +189,19 @@ pane.saveSettings ();
 ```
 Though that will work only if you have already registered your `WebDocumentPane` in `SettingsManager`.
 
-One more important thing about this feature - in case you are restoring the state - you might want to have all documents be already opened at that moment or set `DocumentDataProvider` into your `WebDocumentPane`, otherwise state won't be able to restore documents properly and you might not see some of them opened.
+One more important thing about this feature - in case you are restoring the state - you might want to have all documents be already opened at that moment or setup a document provider in `WebDocumentPane`, otherwise state won't be able to restore documents properly and you might not see some of them opened.
 
-Here is an example how you can set `DocumentDataProvider`:
+Here is an example of how you can setup a document provider:
 ```java
-pane.setDocumentsProvider ( new DocumentDataProvider ()
+pane.setDocumentsProvider ( new Function<String, DocumentData> ()
 {
     @Override
-    public DocumentData provide ( final String documentId )
+    public DocumentData apply ( final String documentId )
     {
         return new DocumentData ( documentId, ... );
     }
 } );
 ```
-Basically this provider can replace manual documents open process and will do that on its own. Though it is up to you to choose how you want to do that part.
+Basically this will provide `WebDocumentPane` with any missing `DocumentData` when you will try to restore state.
+
+Another valid use for document provider is streamlining document open operation. You can call `openDocument ( String )` on `WebDocumentPane` at any time to open `DocumentData` with the specified identifier if you have added a document provider.
