@@ -1,3 +1,8 @@
+Updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **Java 6 update 30** or any later to run
+
+***
+
 ### Step 1: Download source code
 
 First of all you need to download source code by either using available GitHub features or by downloading sources ZIP archive from the latest release directly:<br>
