@@ -111,4 +111,4 @@ That state can only exist if link is `visitable` and was `visited` once:
 </decoration>
 ```
 
-These are the specifics of `WebLink` default styling which are important to know and take into account when modifying default or creating new style for `WebLink`, rest of the style settings were taken from `WebStyleLabel` default style and only provide some default text view for normal and disabled states.
+These are the specifics of `WebLink` default styling which are important to know and take into account when modifying default or creating new style for `WebLink`, rest of the style settings were taken from `WebStyledLabel` default style and only provide some default text view for normal and disabled states.
