@@ -1,6 +1,5 @@
-Available since: **[WebLaF v1.2.9 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.9)**<br>
-Required Java version: **Java 6 update 30 or any later**<br>
-Module: **[ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)**
+Available since **[WebLaF v1.2.9 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.9)**, updated for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)** module and **Java 6 update 30** or any later to run
 
 ***
 
@@ -92,10 +91,11 @@ Let's create a custom-looking popup with a larger shadow and some more colors.
 
 First of all we will need a skin extension with our custom style:
 ```xml
-<skin>
+<skin xmlns="http://weblookandfeel.com/XmlSkinExtension">
 
+    <!-- Extension settings -->
     <id>weblaf.wiki.popup</id>
-    <extends>weblaf.web.skin</extends>
+    <extends>weblaf.light.skin</extends>
     <extends>weblaf.dark.skin</extends>
 
     <style type="popup" id="styled">
@@ -123,7 +123,9 @@ public class StyledPopup
     public static void main ( final String[] args )
     {
         WebLookAndFeel.install ();
-        StyleManager.addExtensions ( new XmlSkinExtension ( StyledPopup.class, "extension.xml" ) );
+        StyleManager.addExtensions ( new XmlSkinExtension ( 
+                new ClassResource ( StyledPopup.class, "extension.xml" ) 
+        ) );
 
         final WebPopup popup = new WebPopup ( StyleId.of ( "styled" ) );
         popup.setFollowInvoker ( true );
