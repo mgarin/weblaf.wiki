@@ -34,35 +34,35 @@ This is the heart of the `WebAsyncTree` - this interface provide methods which y
 List of `AsyncTreeDataProvider` available methods:<br>
 (E is a simple AsyncUniqueNode type reference here)
 
-`@NotNull public String getThreadGroupId ()`<br>
+- `@NotNull public String getThreadGroupId ()`<br>
 Returns identifier of a `ThreadGroup` registered within `TaskManager`.<br>
 It is used by `AsyncTreeModel` to perform asynchronous nodes loading.
 
-`@NotNull public N getRoot ()`<br>
+- `@NotNull public N getRoot ()`<br>
 Returns root `AsyncUniqueNode`.<br>
 This operation is always performed on EDT and should not take excessive amounts of time.<br>
 Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-`public void loadChildren ( @NotNull N parent, @NotNull NodesLoadCallback<N> listener )`<br>
+- `public void loadChildren ( @NotNull N parent, @NotNull NodesLoadCallback<N> listener )`<br>
 Starts loading child `AsyncUniqueNode`s for the specified parent `AsyncUniqueNode`.<br>
 When children loading is finished or failed you must inform the `NodesLoadCallback` about result.<br>
 This operation is executed outside of EDT and can take as much time as it needs to complete.
 
-`public boolean isLeaf ( @NotNull N node )`<br>
+- `public boolean isLeaf ( @NotNull N node )`<br>
 Returns whether or not specified `AsyncUniqueNode` doesn't have any children.<br>
 If you are not sure if the node is leaf or not - simply return false, that will allow the tree to expand this node.<br>
 This method is created to avoid meaningless children requests for nodes which you are sure will never have children.<br>
 This operation is always performed on EDT and should not take excessive amounts of time.<br>
 Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-`@Nullable public Filter<N> getChildrenFilter ( @NotNull N parent, @NotNull List<N> children )`<br>
+- `@Nullable public Filter<N> getChildrenFilter ( @NotNull N parent, @NotNull List<N> children )`<br>
 Returns `Filter` that will be used for the specified `AsyncUniqueNode` children.<br>
 Specific `List` of child `AsyncUniqueNode`s is given for every separate filter operation.<br>
 No filtering applied to children in case `null` is returned.<br>
 This operation is always performed on EDT and should not take excessive amounts of time.<br>
 Check [Event Dispatch Thread](https://github.com/mgarin/weblaf/wiki/Event-Dispatch-Thread) wiki article for more information.
 
-`@Nullable public Comparator<N> getChildrenComparator ( @NotNull N parent, @NotNull List<N> children )`<br>
+- `@Nullable public Comparator<N> getChildrenComparator ( @NotNull N parent, @NotNull List<N> children )`<br>
 Returns `Comparator` that will be used for the specified `AsyncUniqueNode` children.<br>
 Specific `List` of child `AsyncUniqueNode`s is given for every separate comparison operation.<br>
 No sorting applied to children in case `null` is returned.<br>
