@@ -83,6 +83,8 @@ That way it will always keep itself relative to its invoker.
 
 ### How to style it?
 
+If you are new to WebLaF styling system - I recommend reading [Styling Introduction](https://github.com/mgarin/weblaf/wiki/Styling-introduction) wiki article first. It explains how styling works in WebLaF and has a bunch of code examples for you to try out.
+
 `WebPopup` only has two default styles - `StyleId.popup` and `StyleId.popupUndecorated`. Those are enough for most general cases, but some additional styling would never hurt.
 
 `WebPopup` has its own type for the style - `popup` - which you need to specify in any style you will be attaching to the popup. Style for `WebPopup` itself is the same as a style for any plain panel.
