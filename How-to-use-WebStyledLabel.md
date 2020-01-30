@@ -36,14 +36,21 @@ public class StyleRanges
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
+        SwingUtilities.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
 
-        final WebStyledLabel styledLabel = new WebStyledLabel ( "Custom styled text" );
-        styledLabel.addStyleRange ( new StyleRange ( 0, 6, Font.BOLD ) );
-        styledLabel.addStyleRange ( new StyleRange ( 7, 6, Color.RED, CustomStyle.waved ) );
-        styledLabel.addStyleRange ( new StyleRange ( 14, 4, CustomStyle.strikeThrough ) );
+                final WebStyledLabel styledLabel = new WebStyledLabel ( "Custom styled text" );
+                styledLabel.addStyleRange ( new StyleRange ( 0, 6, Font.BOLD ) );
+                styledLabel.addStyleRange ( new StyleRange ( 7, 6, Color.RED, CustomStyle.waved ) );
+                styledLabel.addStyleRange ( new StyleRange ( 14, 4, CustomStyle.strikeThrough ) );
 
-        TestFrame.show ( styledLabel, 150 );
+                TestFrame.show ( styledLabel, 150 );
+            }
+        } );
     }
 }
 ```
@@ -57,32 +64,39 @@ public class StyleRangesModification
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
-
-        final WebStyledLabel styledLabel = new WebStyledLabel ( "Custom styled text" );
-        styledLabel.addStyleRange ( new StyleRange ( 0, 6, Font.BOLD ) );
-        styledLabel.addStyleRange ( new StyleRange ( 7, 6, Color.RED, CustomStyle.waved ) );
-        styledLabel.addStyleRange ( new StyleRange ( 14, 4, CustomStyle.strikeThrough ) );
-
-        final WebButton remove = new WebButton ( "Remove style", new ActionListener ()
+        SwingUtilities.invokeLater ( new Runnable ()
         {
             @Override
-            public void actionPerformed ( final ActionEvent e )
+            public void run ()
             {
-                styledLabel.removeStyleRange ( new StyleRange ( 7, 6 ) );
+                WebLookAndFeel.install ();
+
+                final WebStyledLabel styledLabel = new WebStyledLabel ( "Custom styled text" );
+                styledLabel.addStyleRange ( new StyleRange ( 0, 6, Font.BOLD ) );
+                styledLabel.addStyleRange ( new StyleRange ( 7, 6, Color.RED, CustomStyle.waved ) );
+                styledLabel.addStyleRange ( new StyleRange ( 14, 4, CustomStyle.strikeThrough ) );
+
+                final WebButton remove = new WebButton ( "Remove style", new ActionListener ()
+                {
+                    @Override
+                    public void actionPerformed ( final ActionEvent e )
+                    {
+                        styledLabel.removeStyleRange ( new StyleRange ( 7, 6 ) );
+                    }
+                } );
+
+                final WebButton add = new WebButton ( "Add style", new ActionListener ()
+                {
+                    @Override
+                    public void actionPerformed ( final ActionEvent e )
+                    {
+                        styledLabel.addStyleRange ( new StyleRange ( 7, 6, CustomStyle.superscript ) );
+                    }
+                } );
+
+                TestFrame.show ( false, 100, styledLabel, remove, add );
             }
         } );
-
-        final WebButton add = new WebButton ( "Add style", new ActionListener ()
-        {
-            @Override
-            public void actionPerformed ( final ActionEvent e )
-            {
-                styledLabel.addStyleRange ( new StyleRange ( 7, 6, CustomStyle.superscript ) );
-            }
-        } );
-
-        TestFrame.show ( false, 100, styledLabel, remove, add );
     }
 }
 ```
