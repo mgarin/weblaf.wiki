@@ -1,3 +1,8 @@
+Written for **[WebLaF v1.2.12 release](https://github.com/mgarin/weblaf/releases/tag/v1.2.12)**<br>
+Requires **Java 6 update 30** or any later to run
+
+***
+
 ### WebLaF modules
 
 Before starting with WebLaF - you need to understand which modules you will need for your project. Here is a small breakdown of currently available modules:
