@@ -69,7 +69,9 @@ You can always add multiple actions to the same link if you want to perform mult
 
 ### How to style it?
 
-Even though link isn't a lot different from a common styled label visually it comes with quite complex default style which defines a few important visual behaviors I would like to mention.
+If you are new to WebLaF styling system - I recommend reading [Styling Introduction](https://github.com/mgarin/weblaf/wiki/Styling-introduction) wiki article first. It explains how styling works in WebLaF and has a bunch of code examples for you to try out.
+
+Now, regarding `WebLink` - even though it isn't a lot different from a common `WebStyledLabel` visually, it comes with quite complex default style which defines a few important visual behaviors I would like to mention.
 
 **It takes advantage of `AbstractStyledTextContent` `globalStyle` and `ignoreStyleColors` settings.**
 
