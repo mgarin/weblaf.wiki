@@ -308,7 +308,7 @@ public final class ExampleSkin extends XmlSkin
 {
     public ExampleSkin ()
     {
-        super ( ExampleSkin.class, "ExampleSkin.xml" );
+        super ( new ClassResource ( ExampleSkin.class, "ExampleSkin.xml" ) );
     }
 }
 ```
