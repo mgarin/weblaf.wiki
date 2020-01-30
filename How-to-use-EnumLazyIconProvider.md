@@ -21,8 +21,6 @@ There are a few simple things you should know:
 
 Imagine you have an enumeration you want to attach usable icons to:
 ```java
-package com.my.test;
-
 public enum MyEnum
 {
     floor,
