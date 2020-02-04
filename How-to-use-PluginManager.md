@@ -36,7 +36,7 @@ First of all - `Plugin` and `PluginManager` are abstract classes and you will ha
 
 So let's make our own `Plugin` extension now, first of all an abstract one to provide some core methods we want to see implemented in each specific plugin - this basically our custom plugin API:
 ```java
-public abstract class MyPlugin extends Plugin
+public abstract class MyAbstractPlugin extends Plugin
 {
     public abstract void applicationStart ();
 
