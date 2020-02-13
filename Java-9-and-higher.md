@@ -75,3 +75,13 @@ Also note that some new warnings might appear at some point if you would be acce
 This will force JVM to throw an exception whenever Reflection API is used illegally anywhere with a full stack trace that can be used to track down the source and add aother JVM option for the module access.
 
 If you would find any JVM modules that I've missed in the list above - I would appreciate if you can post an issue here or contact me directly so I could update the information for other WebLaF users.
+
+### Possible future changes?
+
+In a perfect case scenario Reflection wouldn't be needed or at least WebLaF wouldn't access private fields or try to modify any final values, but unfortunately it isn't possible at the moment. So it is very unlikely that Reflection usage will go anywhere, at least in the foreseeable future.
+
+I will do my best to reduce the amount of questionable Reflection usage (some of these changes are coming in v1.3.0 update), but in the current styling implementation it is simply not possible not to use it all. Partially due to being able to provide any settings through XML, partially due to how inconsistent and hard to use Swing UI code is.
+
+There are also some features like native `Font` that are not available at all without Reflection usage. Some features like various `Window` settings are also inconsistent between Java versions and are mapped through Reflection in WebLaF.
+
+The list goes on, but you probably got the general idea by now, so I'll stop here.
