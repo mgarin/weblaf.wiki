@@ -12,6 +12,9 @@ Short guide how you should install WebLaF
 - [How to build WebLaF binaries](./How-to-build-WebLaF-binaries)<br>
 Short guide about building WebLaF binaries
 
+- [Java 9 and higher](./Java-9-and-higher)<br>
+Caveats of using WebLaF under Java 9+
+
 - [Event Dispatch Thread](./Event-Dispatch-Thread)<br>
 How and why you should use Event Dispatch Thread
 
