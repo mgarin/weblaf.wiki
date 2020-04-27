@@ -51,7 +51,7 @@ In case you are working with a Maven project (or any other tool that supports Ma
 ```xml
 <dependency>
   <groupId>com.weblookandfeel</groupId>
-  <artifactId>weblaf-ui</artifactId>
+  <artifactId>weblaf-core</artifactId>
   <version>x.x.x</version>
 </dependency>
 ```
