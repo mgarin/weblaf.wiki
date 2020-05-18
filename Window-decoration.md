@@ -15,10 +15,17 @@ public class SimpleFrame
 {
     public static void main ( final String[] args )
     {
-        final JFrame frame = new JFrame ();
-        frame.setSize ( 200, 200 );
-        frame.setLocationRelativeTo ( null );
-        frame.setVisible ( true );
+        CoreSwingUtils.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                final JFrame frame = new JFrame ();
+                frame.setSize ( 200, 200 );
+                frame.setLocationRelativeTo ( null );
+                frame.setVisible ( true );
+            }
+        } );
     }
 }
 ```
@@ -54,11 +61,18 @@ public class SimpleFrame
 {
     public static void main ( final String[] args )
     {
-        final JFrame frame = new JFrame ();
-        frame.setUndecorated ( true );
-        frame.setSize ( 200, 200 );
-        frame.setLocationRelativeTo ( null );
-        frame.setVisible ( true );
+        CoreSwingUtils.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                final JFrame frame = new JFrame ();
+                frame.setUndecorated ( true );
+                frame.setSize ( 200, 200 );
+                frame.setLocationRelativeTo ( null );
+                frame.setVisible ( true );
+            }
+        } );
     }
 }
 ```
@@ -300,29 +314,36 @@ public class SimpleDecoration
 {
     public static void main ( final String[] args )
     {
-        // Installing L&F
-        WebLookAndFeel.install ( WebDarkSkin.class );
+        CoreSwingUtils.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                // Installing L&F
+                WebLookAndFeel.install ( WebDarkSkin.class );
 
-        // Installing our extension for default skin
-        StyleManager.addExtensions ( new XmlSkinExtension (
-                new ClassResource ( SimpleDecoration.class, "SimpleExtension.xml" )
-        ) );
+                // Installing our extension for default skin
+                StyleManager.addExtensions ( new XmlSkinExtension (
+                        new ClassResource ( SimpleDecoration.class, "SimpleExtension.xml" )
+                ) );
 
-        // Creating decorated frame
-        final WebFrame frame = new WebFrame ( StyleId.of ( "dark" ), "Authorize" );
-        frame.setLayout ( new FormLayout ( 10, 5 ) );
-        frame.add ( new WebLabel ( StyleId.of ( "form", frame ), "Login:" ) );
-        frame.add ( new WebTextField ( 15 ) );
-        frame.add ( new WebLabel ( StyleId.of ( "form", frame ), "Password:" ) );
-        frame.add ( new WebPasswordField ( 15 ) );
-        final WebPanel buttons = new WebPanel ( new FlowLayout ( FlowLayout.CENTER, 5, 0 ) );
-        buttons.add ( new WebButton ( StyleId.of ( "form", frame ), "Enter" ) );
-        buttons.add ( new WebButton ( StyleId.of ( "form", frame ), "Exit" ) );
-        frame.add ( buttons.equalizeComponentsWidth (), FormLayout.LINE );
-        frame.setDefaultCloseOperation ( WindowConstants.EXIT_ON_CLOSE );
-        frame.pack ();
-        frame.setLocationRelativeTo ( null );
-        frame.setVisible ( true );
+                // Creating decorated frame
+                final WebFrame frame = new WebFrame ( StyleId.of ( "dark" ), "Authorize" );
+                frame.setLayout ( new FormLayout ( 10, 5 ) );
+                frame.add ( new WebLabel ( StyleId.of ( "form", frame ), "Login:" ) );
+                frame.add ( new WebTextField ( 15 ) );
+                frame.add ( new WebLabel ( StyleId.of ( "form", frame ), "Password:" ) );
+                frame.add ( new WebPasswordField ( 15 ) );
+                final WebPanel buttons = new WebPanel ( new FlowLayout ( FlowLayout.CENTER, 5, 0 ) );
+                buttons.add ( new WebButton ( StyleId.of ( "form", frame ), "Enter" ) );
+                buttons.add ( new WebButton ( StyleId.of ( "form", frame ), "Exit" ) );
+                frame.add ( buttons.equalizeComponentsWidth (), FormLayout.LINE );
+                frame.setDefaultCloseOperation ( WindowConstants.EXIT_ON_CLOSE );
+                frame.pack ();
+                frame.setLocationRelativeTo ( null );
+                frame.setVisible ( true );
+            }
+        } );
     }
 }
 ```
@@ -470,18 +491,25 @@ public class MyFrame extends WebFrame
 
     public static void main ( final String[] args )
     {
-        // Process our custom alias first
-        XmlUtils.processAnnotations ( GalaxyBackground.class );
-        
-        // Initializing L&F
-        WebLookAndFeel.install ( WebDarkSkin.class );
-        StyleManager.addExtensions ( new XmlSkinExtension (
-                new ClassResource ( MyFrame.class, "MyExtension.xml" )
-        ) );
+        CoreSwingUtils.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                // Process our custom alias first
+                XmlUtils.processAnnotations ( GalaxyBackground.class );
 
-        // Starting application
-        final MyFrame app = new MyFrame ();
-        app.setVisible ( true );
+                // Initializing L&F
+                WebLookAndFeel.install ( WebDarkSkin.class );
+                StyleManager.addExtensions ( new XmlSkinExtension (
+                        new ClassResource ( MyFrame.class, "MyExtension.xml" )
+                ) );
+
+                // Starting application
+                final MyFrame app = new MyFrame ();
+                app.setVisible ( true );
+            }
+        } );
     }
 }
 ```
