@@ -5,16 +5,14 @@ Requires **[weblaf-ui](https://github.com/mgarin/weblaf/tree/master/modules/ui)*
 
 Starting with v1.2.9 update WebLaF provides proper styling support for each Swing and extended WebLaF component. New styling system allows you to style any component within your application using predefined skins and styles or custom ones which you can easily define on your own.
 
-Styling system consists of three key elements:
+Styling system consists of four key elements:
 
 - **Skins**
 - **Skin Extensions**
 - **Styles**
 - **Painters**
 
-To fully understand how this system works you need to understand each of these key parts, so first of all I will shortly explain how they function. Links for extensive guide on each specific part will also be provided at the end of each section.
-
-I will also explain how `StyleManager` functions and provide some practical examples for styles and skins usage with explanations and illustrations.
+To fully understand how this system works you need to understand each of these key parts, so first of all let's look at what each of them does and how they can be used.
 
 ### Skins
 
