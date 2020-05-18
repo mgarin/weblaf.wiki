@@ -221,21 +221,28 @@ public class Example
 {
     public static void main ( final String[] args )
     {
-        WebLookAndFeel.install ();
+        CoreSwingUtils.invokeLater ( new Runnable ()
+        {
+            @Override
+            public void run ()
+            {
+                WebLookAndFeel.install ();
 
-        final WebPanel panel = new WebPanel ( new VerticalFlowLayout ( true, true ) );
+                final WebPanel panel = new WebPanel ( new VerticalFlowLayout ( true, true ) );
 
-        final WebLabel title = new WebLabel ( "Panel Title" );
-        panel.add ( title );
+                final WebLabel title = new WebLabel ( "Panel Title" );
+                panel.add ( title );
 
-        final WebSeparator separator = new WebSeparator ();
-        panel.add ( separator );
+                final WebSeparator separator = new WebSeparator ();
+                panel.add ( separator );
 
-        final WebTextArea textArea = new WebTextArea ( 3, 20 );
-        final WebScrollPane scrollPane = new WebScrollPane ( textArea );
-        panel.add ( scrollPane );
+                final WebTextArea textArea = new WebTextArea ( 3, 20 );
+                final WebScrollPane scrollPane = new WebScrollPane ( textArea );
+                panel.add ( scrollPane );
 
-        TestFrame.show ( panel );
+                TestFrame.show ( panel );
+            }
+        } );
     }
 }
 ```
@@ -251,7 +258,7 @@ public final class Example
 {
     public static void main ( final String[] args )
     {
-        SwingUtilities.invokeLater ( new Runnable ()
+        CoreSwingUtils.invokeLater ( new Runnable ()
         {
             @Override
             public void run ()
@@ -415,7 +422,7 @@ public final class Example
 {
     public static void main ( final String[] args )
     {
-        SwingUtilities.invokeLater ( new Runnable ()
+        CoreSwingUtils.invokeLater ( new Runnable ()
         {
             @Override
             public void run ()
@@ -492,7 +499,7 @@ public final class Example
 {
     public static void main ( final String[] args )
     {
-        SwingUtilities.invokeLater ( new Runnable ()
+        CoreSwingUtils.invokeLater ( new Runnable ()
         {
             @Override
             public void run ()
@@ -539,7 +546,7 @@ public final class Example
 {
     public static void main ( final String[] args )
     {
-        SwingUtilities.invokeLater ( new Runnable ()
+        CoreSwingUtils.invokeLater ( new Runnable ()
         {
             @Override
             public void run ()
@@ -775,7 +782,7 @@ public final class Example
 {
     public static void main ( final String[] args )
     {
-        SwingUtilities.invokeLater ( new Runnable ()
+        CoreSwingUtils.invokeLater ( new Runnable ()
         {
             @Override
             public void run ()
