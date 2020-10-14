@@ -219,16 +219,10 @@ Once this method is called - you can freely use any features like `LanguageManag
 
 If you want to use custom WebLaF components or Swing components with WebLaF styling you will have to initialize WebLaF managers instead of installing WebLaF as your application L&F.
 
-There are two ways to initialize them - through the L&F class:
+To do this you simply need to call a separate method in `WebLookAndFeel` class:
 
 ```java
 WebLookAndFeel.initializeManagers ();
-```
-
-Or through the separate `UIManagers` class (it does the same thing):
-
-```java
-UIManagers.initialize ();
 ```
 
 This is how it could be done in the context of an application:
